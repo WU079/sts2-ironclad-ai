@@ -41,6 +41,7 @@ from combat.net import (  # noqa: E402
     Net,
     loss as hard_loss,
 )
+from combat.data import BUCKETS, POTION_GROUPS, potion_group  # noqa: E402
 from common import LearnError  # noqa: E402
 from weights import out_path  # noqa: E402
 from workers import built  # noqa: E402
@@ -65,6 +66,38 @@ def param_breakdown(model: torch.nn.Module) -> dict[str, int]:
         else:
             core += c
     return {"total": emb + core, "embeddings": emb, "core": core}
+
+
+def build_group_matrix(device: torch.device) -> torch.Tensor:
+    """Matrix M of shape (1 + BUCKETS, POTION_GROUPS) mapping winning bucket c -> its potion group."""
+    m = torch.zeros(1 + BUCKETS, POTION_GROUPS, device=device)
+    for c in range(1, 1 + BUCKETS):
+        m[c, int(potion_group(torch.tensor(c)))] = 1.0
+    return m
+
+
+def combat_distill_loss(
+    s_out: tuple[torch.Tensor, torch.Tensor],
+    t_probs: torch.Tensor,
+    t_pot_probs: torch.Tensor,
+    t_group_w: torch.Tensor,
+    b: Batch,
+) -> torch.Tensor:
+    """Per-sample soft distillation loss on the same scale as combat.net.loss.
+
+    Matches both the (1 + BUCKETS) ending distribution and every potion group's held-potion
+    use probabilities weighted by the teacher's probability mass in each winning bucket group.
+    """
+    s_logits, s_potions = s_out
+    s_log_probs = F.log_softmax(s_logits, dim=1)
+    ce_soft = -(t_probs * s_log_probs).sum(1)
+    g_cnt = s_potions.shape[1]
+    idx = b.potions[:, None, :].expand(-1, g_cnt, -1)
+    s_p = s_potions.gather(2, idx)
+    t_p = t_pot_probs.gather(2, idx)
+    pot_bce = F.binary_cross_entropy_with_logits(s_p, t_p, reduction="none")
+    pot_soft = (pot_bce * b.potion_mask[:, None, :] * t_group_w[:, :, None]).sum(dim=(1, 2))
+    return ce_soft + POTION_WEIGHT * pot_soft
 
 
 def dynamics_step_loss(step_preds: list[torch.Tensor], samples: list[dict]) -> torch.Tensor:
@@ -144,6 +177,9 @@ def main(
     encoder: Annotated[str, typer.Option(help="encoder command")],
     arch: Annotated[str, typer.Option("--arch", help="tiny-loop | tiny-untied | tiny-flat | big-flat")] = "tiny-loop",
     out: Annotated[str | None, typer.Option(help="output JSON path (also writes .json.gz)")] = None,
+    distill_c: Annotated[str | None, typer.Option("--distill-c", help="optional teacher combat net (.json/.json.gz) for soft distillation")] = None,
+    distill_weight: Annotated[float, typer.Option("--distill-weight", help="weight of soft teacher distillation vs real labels (0..1)")] = 0.85,
+    asc_upsample: Annotated[int, typer.Option("--asc-upsample", help="post-split train upsampling factor for ascension>0 samples")] = 1,
     eval_list: Annotated[str | None, typer.Option("--eval-list", help="fixed external eval list prefix")] = None,
     max_runs: Annotated[int, typer.Option("--max-runs", help="optional cap on unique runs from --list (0=all)")] = 0,
     dim: int = 24,
@@ -187,6 +223,12 @@ def main(
         samples = [s for s in samples if s["key"] in keep_set]
     train = [s for s in samples if not data.held_out(s["run"])]
     test = [s for s in samples if data.held_out(s["run"])]
+    test_a10 = [s for s in test if s.get("ascension", 0) > 0]
+    if asc_upsample > 1:
+        a10_tr = [s for s in train if s.get("ascension", 0) > 0]
+        if a10_tr:
+            train = train + a10_tr * (asc_upsample - 1)
+            logger.info("upsampled {} A10 train samples {}x -> train={}, test_a10={}", len(a10_tr), asc_upsample, len(train), len(test_a10))
     if not train or not test:
         raise LearnError(f"{len(train)} train and {len(test)} held-out samples: too few runs")
     logger.info(
@@ -210,13 +252,52 @@ def main(
         parts = ([part[k] for k in order[i : i + batch_size]] for i in range(0, len(order), batch_size))
         yield from built(build, parts, device, workers)
 
-    def eval_hard_loss(m, part):
+    teacher_c = None
+    teacher_c_name = None
+    group_mat = build_group_matrix(torch.device(device))
+    if distill_c:
+        tp = Path(distill_c)
+        raw_t = gzip.decompress(tp.read_bytes()) if tp.suffix == ".gz" else tp.read_bytes()
+        t_meta = json.loads(raw_t.decode("utf-8"))
+        if t_meta["vocab"] != tables:
+            raise LearnError(f"--distill-c {distill_c} vocab mismatch")
+        ts = t_meta.get("trained", {}).get("settings", {})
+        teacher_c = Net(sizes, dim=ts.get("dim"), hidden=ts.get("hidden"), body=ts.get("body"))
+        teacher_c.load_state_dict(export.weights(t_meta, teacher_c), strict=True)
+        teacher_c.eval().to(device)
+        for p in teacher_c.parameters():
+            p.requires_grad_(False)
+        teacher_c_name = t_meta["name"]
+        logger.info("loaded distill teacher C: {} (params={:,}, weight={})", teacher_c_name, sum(p.numel() for p in teacher_c.parameters()), distill_weight)
+
+    def eval_losses(m, part):
         m.eval()
-        tot = 0.0
+        tot_h = 0.0
+        tot_d = 0.0
         with torch.no_grad():
             for b in batches(part, False):
-                tot += float(hard_loss(m(*b.inputs()), b).sum())
-        return tot / len(part)
+                inp = b.inputs()
+                out_m = m(*inp)
+                tot_h += float(hard_loss(out_m, b).sum())
+                if teacher_c is not None:
+                    tl, tp_l = teacher_c(*inp)
+                    t_pr = torch.softmax(tl, dim=1)
+                    t_pp = torch.sigmoid(tp_l)
+                    t_gw = t_pr @ group_mat
+                    tot_d += float(combat_distill_loss(out_m, t_pr, t_pp, t_gw, b).sum())
+        n = len(part)
+        return tot_h / n, (tot_d / n if teacher_c is not None else 0.0)
+
+    def eval_hard_loss(m, part):
+        return eval_losses(m, part)[0]
+
+    if teacher_c is not None:
+        t_valid_h, t_valid_ent = eval_losses(teacher_c, test)
+        t_msg = f"TEACHER C ({teacher_c_name}) valid hard={t_valid_h:.4f} self_ent={t_valid_ent:.4f}"
+        if eval_samples is not None:
+            t_ext_h, _ = eval_losses(teacher_c, eval_samples)
+            t_msg += f" | ext hard={t_ext_h:.4f}"
+        logger.info(t_msg)
 
     model = build_model(arch, sizes, dim=dim, hidden=hidden, body=body, loop_hidden=loop_hidden, steps=steps, dropout=dropout).to(device)
     pinfo = param_breakdown(model)
@@ -259,18 +340,33 @@ def main(
             b = Batch(chunk, index, device)
             inp = b.inputs()
             player = b.tensors[player_idx]
+            t_pr = t_pp = t_gw = None
+            if teacher_c is not None and distill_weight > 0.0:
+                with torch.no_grad():
+                    tl, tp_l = teacher_c(*inp)
+                    t_pr = torch.softmax(tl, dim=1)
+                    t_pp = torch.sigmoid(tp_l)
+                    t_gw = t_pr @ group_mat
+
+            def step_obj(out_pred):
+                hl = hard_loss(out_pred, b)
+                if t_pr is not None:
+                    dl = combat_distill_loss(out_pred, t_pr, t_pp, t_gw, b)
+                    return (1.0 - distill_weight) * hl + distill_weight * dl
+                return hl
+
             if is_stepped:
                 h_list = model.encode_steps(*inp)
                 if step_weights is not None:
-                    per_s = sum(w * hard_loss(model.predictions(h_k, player), b) for w, h_k in zip(step_weights, h_list, strict=True))
+                    per_s = sum(w * step_obj(model.predictions(h_k, player)) for w, h_k in zip(step_weights, h_list, strict=True))
                 else:
-                    per_s = hard_loss(model.predictions(h_list[-1], player), b)
+                    per_s = step_obj(model.predictions(h_list[-1], player))
                 if dyn_head is not None:
                     dyn_preds = [dyn_head(h_k) for h_k in h_list]
                     per_s = per_s + aux_weight * dynamics_step_loss(dyn_preds, chunk)
             else:
                 out_preds = flat_forward_with_dropout(model, dropout, *inp)
-                per_s = hard_loss(out_preds, b)
+                per_s = step_obj(out_preds)
 
             step_loss = per_s.mean()
             opt.zero_grad()
@@ -285,16 +381,22 @@ def main(
                 for pe, pm in zip(ema_model.parameters(), model.parameters()):
                     pe.mul_(d).add_(pm, alpha=1.0 - d)
 
-        raw_loss = eval_hard_loss(model, test)
-        ema_loss = eval_hard_loss(ema_model, test)
+        raw_loss, raw_dist = eval_losses(model, test)
+        ema_loss, ema_dist = eval_losses(ema_model, test)
+        raw_sel = (1.0 - distill_weight) * raw_loss + distill_weight * raw_dist if teacher_c is not None else raw_loss
+        ema_sel = (1.0 - distill_weight) * ema_loss + distill_weight * ema_dist if teacher_c is not None else ema_loss
+        dist_msg = f" (dist raw={raw_dist:.4f} ema={ema_dist:.4f})" if teacher_c is not None else ""
         ext_msg = ""
         if eval_samples is not None:
             er = eval_hard_loss(model, eval_samples)
             ee = eval_hard_loss(ema_model, eval_samples)
             ext_msg = f" | ext raw={er:.4f} ema={ee:.4f}"
-        logger.info("epoch {:2d} (lr={:.2e}): valid raw={:.4f} ema={:.4f}{}", epoch, sched.get_last_lr()[0], raw_loss, ema_loss, ext_msg)
+        if test_a10:
+            a10_h, a10_d = eval_losses(ema_model, test_a10)
+            ext_msg += f" | a10 hard={a10_h:.4f} dist={a10_d:.4f}"
+        logger.info("epoch {:2d} (lr={:.2e}): valid raw={:.4f} ema={:.4f}{}{}", epoch, sched.get_last_lr()[0], raw_loss, ema_loss, dist_msg, ext_msg)
 
-        for tag, cand, val in (("raw", model, raw_loss), ("ema", ema_model, ema_loss)):
+        for tag, cand, val in (("raw", model, raw_sel), ("ema", ema_model, ema_sel)):
             if val < best - 1e-4:
                 best = val
                 best_tag = f"e{epoch}-{tag}"
@@ -380,6 +482,7 @@ def main(
         "dim": model.dim, "hidden": model.hidden, "body": model.body_dim,
         "steps": steps if is_stepped else 1, "loop_hidden": loop_hidden if is_stepped else 0,
         "aux_weight": aux_weight if dyn_steps > 0 else 0.0, "deep_sup": deep_sup if is_stepped else False,
+        "distill_c": teacher_c_name, "distill_weight": distill_weight if teacher_c is not None else 0.0,
         "max_runs": max_runs,
     }
     trained = common.trained(list_, None, seed, max_epochs, settings, reader)

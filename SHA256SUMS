@@ -6,3 +6,9 @@ a61d9e65f36f6eb8124acab24459524418f5afe8e5456b826ca67da7355d6f51  runs/a0-ironcl
 e6982e3402af4b03315ca6a9a5ddd2398e5725690e494a563f15110995e0c220  runs/a0-ironclad/compact-loop-3585/c-compact-loop-3585.json.gz
 7a1d0653b3405df4b8e4935f27f4810ac69f395b1891b6b3e203f28f1a18cd65  runs/a0-ironclad/compact-loop-3585/f-compact-loop-3585.json.gz
 adbac4b68bf5ffa0f86490cfcd456283942a72c85c5a03f589beabe5e6041044  runs/a0-ironclad/compact-loop-3585/v-distill-loop-3585.json.gz
+3d2a30b77b53551db41a8420c77c863472cd780c19f915b9c4238fb9fecd4903  runs/a0-ironclad/sz-distill-compact-loop/c-sz-tiny-a0a10.json.gz
+c4ef8f5325568624137e6efdda30ea167474977f770b0ed953de65680eeb83bb  runs/a0-ironclad/sz-distill-compact-loop/f-sz-tiny-a0a10.json.gz
+18d33940c7ced7a820760c2255760d9f61f9a42d1205393527aabd5e7eb03af1  runs/a0-ironclad/sz-distill-compact-loop/v-sz-tiny-a0a10-cf.json.gz
+29339400cb162e2f66ce2261cef0a1374b1eb4c03b81c5fe889462bdaea22bce  runs/a0-ironclad/sz-distill-compact-loop/c-sz-ultra-loop.json.gz
+c454f5317f0994fc2132e86bf10004b1637a75dd21cd2dcd2861251d5cf33a66  runs/a0-ironclad/sz-distill-compact-loop/f-sz-ultra-loop.json.gz
+d0b5940dc7ff1182b83d9eb2548fabf5aeade278c82cf3e6cb2c1b53c1b8a0a3  runs/a0-ironclad/sz-distill-compact-loop/v-sz-ultra-loop.json.gz

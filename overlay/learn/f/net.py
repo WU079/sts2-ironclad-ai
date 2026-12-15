@@ -42,10 +42,9 @@ class Batch:
 
 
 class Net(Body):
-    def __init__(self, sizes: dict[str, int]):
-        super().__init__(sizes)
-        d, h = self.DIM, self.HIDDEN
-        self.head = nn.Sequential(nn.Linear(self.BODY + d, h), nn.ReLU(), nn.Linear(h, 1))
+    def __init__(self, sizes: dict[str, int], *, dim: int | None = None, hidden: int | None = None, body: int | None = None):
+        super().__init__(sizes, dim=dim, hidden=hidden, body=body)
+        self.head = nn.Sequential(nn.Linear(self.body_dim + self.dim, self.hidden), nn.ReLU(), nn.Linear(self.hidden, 1))
         self.register_buffer("seen", torch.tensor([float(n not in BLIND) for n in spec.STATE]))
 
     def forward(self, *inputs):

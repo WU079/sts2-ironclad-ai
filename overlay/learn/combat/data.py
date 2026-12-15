@@ -214,7 +214,7 @@ def read_log(i: int, log: str, runs: dict, encoder, *, future: bool = False, dyn
             labels = future_targets(fight["starts"], end) if future else None
             dyn = dynamics_targets(fight["starts"], end, dynamics_steps) if dynamics_steps > 0 else None
             for j, start in enumerate(fight["starts"]):
-                row = sample(run, start, end, fight["after"]) | {"key": (i, run)}
+                row = sample(run, start, end, fight["after"]) | {"key": (i, run), "ascension": int(r.get("ascension", 0))}
                 if labels is not None:
                     row["future"] = labels[j]
                 if dyn is not None:

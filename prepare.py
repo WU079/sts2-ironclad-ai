@@ -13,8 +13,8 @@ COMMIT = "fdbfe56b538d7b9323aa55ea25ab401b61a857d4"
 
 def verify():
     entries = (ROOT / "SHA256SUMS").read_text(encoding="ascii").splitlines()
-    if len(entries) != 8:
-        raise SystemExit(f"Expected eight models in SHA256SUMS, got {len(entries)}")
+    if len(entries) != 14:
+        raise SystemExit(f"Expected 14 models in SHA256SUMS, got {len(entries)}")
     for line in entries:
         expected, rel = line.split("  ", 1)
         if hashlib.sha256((ROOT / rel).read_bytes()).hexdigest() != expected:
@@ -32,7 +32,7 @@ def verify():
             raise SystemExit("Invalid paired 32-seed count")
         print("32-seed", tag, wins, "/", row["games"])
 
-    # Verify CompactLoop 128-seed paired report
+    # Verify teacher-free CompactLoop 128-seed paired report
     report128 = json.loads((ROOT / "results/compact-loop-128.json").read_text(encoding="utf-8"))
     seeds128 = (ROOT / "runs/a0-ironclad/compact-loop-3585/seeds.txt").read_text().splitlines()
     if len(set(seeds128)) != 128 or [g["seed"] for g in report128["games"]] != seeds128:
@@ -43,6 +43,23 @@ def verify():
         if wins != row["wins"] or fails != row["failed"] or len(seeds128) != row["games"]:
             raise SystemExit(f"Invalid paired 128-seed count for {tag}")
         print("128-seed", tag, wins, "/", row["games"], f"(failed={fails})")
+
+    # Verify Spire Zero distilled A0 (127-seed) + A10 (128-seed) paired benchmark
+    bench = json.loads((ROOT / "results/sz-distill-benchmark.json").read_text(encoding="utf-8"))
+    for key, seed_path, expected_n in (
+        ("a0_127", "runs/a0-ironclad/sz-distill-compact-loop/seeds-a0-127.txt", 127),
+        ("a10_128", "runs/a0-ironclad/sz-distill-compact-loop/seeds-a10-128.txt", 128),
+    ):
+        part = bench[key]
+        s_list = (ROOT / seed_path).read_text().splitlines()
+        if len(set(s_list)) != expected_n or [g["seed"] for g in part["games"]] != s_list:
+            raise SystemExit(f"Seed list mismatch for {key}")
+        for tag, row in part["summary"].items():
+            wins = sum(g[tag]["outcome"] == "won" for g in part["games"])
+            fails = sum(bool(g[tag]["failed"]) for g in part["games"])
+            if wins != row["wins"] or fails != row["failed"] or expected_n != row["games"]:
+                raise SystemExit(f"Invalid count for {key}/{tag}")
+            print(key, tag, wins, "/", row["games"], f"(failed={fails})")
 
 
 def prepare(source):
