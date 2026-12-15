@@ -1,0 +1,4597 @@
+{
+  "config": {
+    "control": {
+      "game": "v0.115.0",
+      "commit": "fdbfe56b538d7b9323aa55ea25ab401b61a857d4-dirty",
+      "champion": "combat pimc c-ours-2177-reg + f-ours-2177 4x180, combat prompts first, macro l0 v-ours-r2c-mix2177 early card rewards low HP upgrade penalty 0.15, macro prompts l0 v-ours-r2c-mix2177 early card rewards low HP upgrade penalty 0.15",
+      "env": "NoSL"
+    },
+    "loop": {
+      "game": "v0.115.0",
+      "commit": "fdbfe56b538d7b9323aa55ea25ab401b61a857d4-dirty",
+      "champion": "combat pimc c-loop-115 + f-ours-2177 4x180, combat prompts first, macro l0 v-ours-r2c-mix2177 early card rewards low HP upgrade penalty 0.15, macro prompts l0 v-ours-r2c-mix2177 early card rewards low HP upgrade penalty 0.15",
+      "env": "NoSL"
+    },
+    "light": {
+      "game": "v0.115.0",
+      "commit": "fdbfe56b538d7b9323aa55ea25ab401b61a857d4-dirty",
+      "champion": "combat pimc c-loop-light-115 + f-ours-2177 4x180, combat prompts first, macro l0 v-ours-r2c-mix2177 early card rewards low HP upgrade penalty 0.15, macro prompts l0 v-ours-r2c-mix2177 early card rewards low HP upgrade penalty 0.15",
+      "env": "NoSL"
+    }
+  },
+  "seed_check": {
+    "seed_base": 2612153,
+    "seed_count": 32,
+    "history": 23185,
+    "overlap": 0
+  },
+  "summary": {
+    "control": {
+      "games": 32,
+      "wins": 8,
+      "win_rate": 0.25,
+      "avg_floor": 34.8125,
+      "bosses": [
+        {
+          "reached": 29,
+          "won": 25
+        },
+        {
+          "reached": 21,
+          "won": 17
+        },
+        {
+          "reached": 13,
+          "won": 8
+        }
+      ],
+      "elapsed_mean_s": 16.450022140625002,
+      "combat_decisions": 11581,
+      "failed_encounters": {
+        "SLUDGE_SPINNER_WEAK": 1,
+        "SEWER_CLAM_NORMAL": 1,
+        "MECHA_KNIGHT_ELITE": 1,
+        "VANTOM_BOSS": 2,
+        "INFESTED_PRISMS_ELITE": 1,
+        "HAUNTED_SHIP_NORMAL": 1,
+        "EXOSKELETONS_WEAK": 1,
+        "AEONGLASS_BOSS": 3,
+        "KNIGHTS_ELITE": 1,
+        "CONSTRUCT_MENAGERIE_NORMAL": 2,
+        "THE_INSATIABLE_BOSS": 2,
+        "TEST_SUBJECT_BOSS": 2,
+        "KNOWLEDGE_DEMON_BOSS": 2,
+        "WATERFALL_GIANT_BOSS": 1,
+        "BOWLBUGS_NORMAL": 1,
+        "LAGAVULIN_MATRIARCH_BOSS": 1,
+        "MYSTERIOUS_KNIGHT_EVENT_ENCOUNTER": 1
+      },
+      "errors": 0
+    },
+    "loop": {
+      "games": 32,
+      "wins": 11,
+      "win_rate": 0.34375,
+      "avg_floor": 36.75,
+      "bosses": [
+        {
+          "reached": 29,
+          "won": 26
+        },
+        {
+          "reached": 22,
+          "won": 19
+        },
+        {
+          "reached": 18,
+          "won": 11
+        }
+      ],
+      "elapsed_mean_s": 18.852431259375,
+      "combat_decisions": 12575,
+      "failed_encounters": {
+        "SLUDGE_SPINNER_WEAK": 1,
+        "SEAPUNK_NORMAL": 1,
+        "TEST_SUBJECT_BOSS": 3,
+        "KAISER_CRAB_BOSS": 1,
+        "HAUNTED_SHIP_NORMAL": 1,
+        "EXOSKELETONS_WEAK": 1,
+        "AEONGLASS_BOSS": 2,
+        "OVICOPTER_NORMAL": 2,
+        "QUEEN_BOSS": 2,
+        "CONSTRUCT_MENAGERIE_NORMAL": 1,
+        "THE_INSATIABLE_BOSS": 1,
+        "VANTOM_BOSS": 1,
+        "WATERFALL_GIANT_BOSS": 1,
+        "KNOWLEDGE_DEMON_BOSS": 1,
+        "LAGAVULIN_MATRIARCH_BOSS": 1,
+        "MYSTERIOUS_KNIGHT_EVENT_ENCOUNTER": 1
+      },
+      "errors": 0
+    },
+    "light": {
+      "games": 32,
+      "wins": 10,
+      "win_rate": 0.3125,
+      "avg_floor": 35.9375,
+      "bosses": [
+        {
+          "reached": 29,
+          "won": 25
+        },
+        {
+          "reached": 22,
+          "won": 18
+        },
+        {
+          "reached": 16,
+          "won": 10
+        }
+      ],
+      "elapsed_mean_s": 16.403843896875003,
+      "combat_decisions": 12025,
+      "failed_encounters": {
+        "SLUDGE_SPINNER_WEAK": 1,
+        "SEWER_CLAM_NORMAL": 1,
+        "TEST_SUBJECT_BOSS": 2,
+        "VANTOM_BOSS": 2,
+        "QUEEN_BOSS": 1,
+        "HAUNTED_SHIP_NORMAL": 1,
+        "EXOSKELETONS_WEAK": 1,
+        "AEONGLASS_BOSS": 3,
+        "CONSTRUCT_MENAGERIE_NORMAL": 1,
+        "THE_INSATIABLE_BOSS": 2,
+        "MECHA_KNIGHT_ELITE": 1,
+        "KNOWLEDGE_DEMON_BOSS": 2,
+        "WATERFALL_GIANT_BOSS": 1,
+        "BOWLBUGS_NORMAL": 1,
+        "LAGAVULIN_MATRIARCH_BOSS": 1,
+        "MYSTERIOUS_KNIGHT_EVENT_ENCOUNTER": 1
+      },
+      "errors": 0
+    }
+  },
+  "paired": {
+    "control_to_loop": {
+      "gained": [
+        "7PNQ74L6BH3X",
+        "PHBYA9EQWS3U",
+        "YX3APJW6M7L1",
+        "4X4TSK1CQ8NZ",
+        "93UG0Q37P4A1"
+      ],
+      "dropped": [
+        "21603DFX6MPJ",
+        "308DJT30X33S"
+      ],
+      "retained": 6,
+      "net_wins": 3,
+      "exact_p": 0.453125,
+      "avg_floor_delta": 1.9375,
+      "both_reached_final": 12,
+      "old_wins_on_common": 7,
+      "new_wins_on_common": 7,
+      "old_only_final": 1,
+      "new_only_final": 6,
+      "same_combat_records": 3
+    },
+    "control_to_light": {
+      "gained": [
+        "E7T0T8XSQY2F",
+        "YZDQU593V8TM"
+      ],
+      "dropped": [],
+      "retained": 8,
+      "net_wins": 2,
+      "exact_p": 0.5,
+      "avg_floor_delta": 1.125,
+      "both_reached_final": 13,
+      "old_wins_on_common": 8,
+      "new_wins_on_common": 9,
+      "old_only_final": 0,
+      "new_only_final": 3,
+      "same_combat_records": 17
+    },
+    "loop_to_light": {
+      "gained": [
+        "21603DFX6MPJ",
+        "E7T0T8XSQY2F",
+        "YZDQU593V8TM",
+        "308DJT30X33S"
+      ],
+      "dropped": [
+        "7PNQ74L6BH3X",
+        "PHBYA9EQWS3U",
+        "YX3APJW6M7L1",
+        "4X4TSK1CQ8NZ",
+        "93UG0Q37P4A1"
+      ],
+      "retained": 6,
+      "net_wins": -1,
+      "exact_p": 1.0,
+      "avg_floor_delta": -0.8125,
+      "both_reached_final": 15,
+      "old_wins_on_common": 8,
+      "new_wins_on_common": 9,
+      "old_only_final": 3,
+      "new_only_final": 1,
+      "same_combat_records": 3
+    }
+  },
+  "light_gating": {
+    "eligible_runs": 30,
+    "eligible_encounters": 128,
+    "prefix_mismatches": [],
+    "mismatch": []
+  },
+  "light_settings": {
+    "epochs": 4,
+    "batch": 256,
+    "lr": 0.0005,
+    "min_lr": 2e-05,
+    "weight_decay": 0.01,
+    "dropout": 0.1,
+    "sigma": 0.0,
+    "ema_decay": 0.995,
+    "boss_weight": 1.0,
+    "best_tag": "e0-ema",
+    "potion_weight": 1,
+    "dim": 64,
+    "hidden": 128,
+    "body": 512,
+    "loop": true,
+    "ordinary_steps": 0,
+    "boss_steps": 4,
+    "bottleneck": 64,
+    "frozen_base": true,
+    "aux_weight": 0.2,
+    "future_rounds": [
+      1,
+      2,
+      3
+    ],
+    "targets": [
+      "net_hp_loss",
+      "death"
+    ],
+    "hard_strength": 0.25,
+    "elite_steps": 2
+  },
+  "offline": {
+    "runs": 64,
+    "loss": {
+      "all": {
+        "round_starts": 5852,
+        "control": 1.92236061665652,
+        "loop": 1.9173458596395134,
+        "light": 1.9206710912270857
+      },
+      "Monster": {
+        "round_starts": 3847,
+        "control": 1.6310198713357391,
+        "loop": 1.6282292430849212,
+        "light": 1.6310198713357391
+      },
+      "Elite": {
+        "round_starts": 651,
+        "control": 2.511300713134309,
+        "loop": 2.5090242921798196,
+        "light": 2.5097832282999395
+      },
+      "Boss": {
+        "round_starts": 1354,
+        "control": 2.4669602063478075,
+        "loop": 2.45430964420508,
+        "light": 2.460387665590145
+      }
+    }
+  },
+  "games": [
+    {
+      "seed": "5AYA2SLDCCSC",
+      "control": {
+        "outcome": "lost",
+        "floor": 6,
+        "elapsed_ms": 2833.8072,
+        "final_boss": null,
+        "last_fight": {
+          "act": 0,
+          "floor": 6,
+          "encounter": "SLUDGE_SPINNER_WEAK",
+          "room": "Monster",
+          "hp": 2,
+          "max_hp": 104,
+          "potions": 1,
+          "end": {
+            "died": true,
+            "hp": 0,
+            "max_hp": 104,
+            "potions": 1
+          }
+        }
+      },
+      "loop": {
+        "outcome": "lost",
+        "floor": 6,
+        "elapsed_ms": 2315.1545,
+        "final_boss": null,
+        "last_fight": {
+          "act": 0,
+          "floor": 6,
+          "encounter": "SLUDGE_SPINNER_WEAK",
+          "room": "Monster",
+          "hp": 2,
+          "max_hp": 104,
+          "potions": 1,
+          "end": {
+            "died": true,
+            "hp": 0,
+            "max_hp": 104,
+            "potions": 1
+          }
+        }
+      },
+      "light": {
+        "outcome": "lost",
+        "floor": 6,
+        "elapsed_ms": 2257.9382,
+        "final_boss": null,
+        "last_fight": {
+          "act": 0,
+          "floor": 6,
+          "encounter": "SLUDGE_SPINNER_WEAK",
+          "room": "Monster",
+          "hp": 2,
+          "max_hp": 104,
+          "potions": 1,
+          "end": {
+            "died": true,
+            "hp": 0,
+            "max_hp": 104,
+            "potions": 1
+          }
+        }
+      },
+      "first_different_record": {
+        "loop": null,
+        "light": null
+      }
+    },
+    {
+      "seed": "WHYJWYD5ALDX",
+      "control": {
+        "outcome": "won",
+        "floor": 48,
+        "elapsed_ms": 26522.2927,
+        "final_boss": {
+          "act": 2,
+          "floor": 48,
+          "encounter": "TEST_SUBJECT_BOSS",
+          "room": "Boss",
+          "hp": 121,
+          "max_hp": 121,
+          "potions": 2,
+          "end": {
+            "died": false,
+            "hp": 47,
+            "max_hp": 121,
+            "potions": 0
+          }
+        },
+        "last_fight": {
+          "act": 2,
+          "floor": 48,
+          "encounter": "TEST_SUBJECT_BOSS",
+          "room": "Boss",
+          "hp": 121,
+          "max_hp": 121,
+          "potions": 2,
+          "end": {
+            "died": false,
+            "hp": 47,
+            "max_hp": 121,
+            "potions": 0
+          }
+        }
+      },
+      "loop": {
+        "outcome": "won",
+        "floor": 48,
+        "elapsed_ms": 27676.5442,
+        "final_boss": {
+          "act": 2,
+          "floor": 48,
+          "encounter": "TEST_SUBJECT_BOSS",
+          "room": "Boss",
+          "hp": 111,
+          "max_hp": 111,
+          "potions": 3,
+          "end": {
+            "died": false,
+            "hp": 48,
+            "max_hp": 111,
+            "potions": 0
+          }
+        },
+        "last_fight": {
+          "act": 2,
+          "floor": 48,
+          "encounter": "TEST_SUBJECT_BOSS",
+          "room": "Boss",
+          "hp": 111,
+          "max_hp": 111,
+          "potions": 3,
+          "end": {
+            "died": false,
+            "hp": 48,
+            "max_hp": 111,
+            "potions": 0
+          }
+        }
+      },
+      "light": {
+        "outcome": "won",
+        "floor": 48,
+        "elapsed_ms": 24113.7534,
+        "final_boss": {
+          "act": 2,
+          "floor": 48,
+          "encounter": "TEST_SUBJECT_BOSS",
+          "room": "Boss",
+          "hp": 101,
+          "max_hp": 121,
+          "potions": 2,
+          "end": {
+            "died": false,
+            "hp": 18,
+            "max_hp": 121,
+            "potions": 0
+          }
+        },
+        "last_fight": {
+          "act": 2,
+          "floor": 48,
+          "encounter": "TEST_SUBJECT_BOSS",
+          "room": "Boss",
+          "hp": 101,
+          "max_hp": 121,
+          "potions": 2,
+          "end": {
+            "died": false,
+            "hp": 18,
+            "max_hp": 121,
+            "potions": 0
+          }
+        }
+      },
+      "first_different_record": {
+        "loop": {
+          "floor": 7,
+          "original": {
+            "act": 0,
+            "floor": 7,
+            "encounter": "SEAPUNK_NORMAL",
+            "room": "Monster",
+            "hp": 80,
+            "max_hp": 80,
+            "potions": 3,
+            "end": {
+              "died": false,
+              "hp": 77,
+              "max_hp": 80,
+              "potions": 1
+            }
+          },
+          "candidate": {
+            "act": 0,
+            "floor": 7,
+            "encounter": "SEAPUNK_NORMAL",
+            "room": "Monster",
+            "hp": 80,
+            "max_hp": 80,
+            "potions": 3,
+            "end": {
+              "died": false,
+              "hp": 78,
+              "max_hp": 80,
+              "potions": 1
+            }
+          }
+        },
+        "light": {
+          "floor": 42,
+          "original": {
+            "act": 2,
+            "floor": 42,
+            "encounter": "MECHA_KNIGHT_ELITE",
+            "room": "Elite",
+            "hp": 121,
+            "max_hp": 121,
+            "potions": 1,
+            "end": {
+              "died": false,
+              "hp": 87,
+              "max_hp": 121,
+              "potions": 0
+            }
+          },
+          "candidate": {
+            "act": 2,
+            "floor": 42,
+            "encounter": "MECHA_KNIGHT_ELITE",
+            "room": "Elite",
+            "hp": 121,
+            "max_hp": 121,
+            "potions": 1,
+            "end": {
+              "died": false,
+              "hp": 101,
+              "max_hp": 121,
+              "potions": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "seed": "XZLYMGGQFLHA",
+      "control": {
+        "outcome": "lost",
+        "floor": 14,
+        "elapsed_ms": 2676.0226,
+        "final_boss": null,
+        "last_fight": {
+          "act": 0,
+          "floor": 14,
+          "encounter": "SEWER_CLAM_NORMAL",
+          "room": "Monster",
+          "hp": 3,
+          "max_hp": 102,
+          "potions": 0,
+          "end": {
+            "died": true,
+            "hp": 0,
+            "max_hp": 102,
+            "potions": 0
+          }
+        }
+      },
+      "loop": {
+        "outcome": "lost",
+        "floor": 15,
+        "elapsed_ms": 3260.538,
+        "final_boss": null,
+        "last_fight": {
+          "act": 0,
+          "floor": 15,
+          "encounter": "SEAPUNK_NORMAL",
+          "room": "Monster",
+          "hp": 7,
+          "max_hp": 100,
+          "potions": 0,
+          "end": {
+            "died": true,
+            "hp": 0,
+            "max_hp": 100,
+            "potions": 0
+          }
+        }
+      },
+      "light": {
+        "outcome": "lost",
+        "floor": 14,
+        "elapsed_ms": 2529.4506,
+        "final_boss": null,
+        "last_fight": {
+          "act": 0,
+          "floor": 14,
+          "encounter": "SEWER_CLAM_NORMAL",
+          "room": "Monster",
+          "hp": 3,
+          "max_hp": 102,
+          "potions": 0,
+          "end": {
+            "died": true,
+            "hp": 0,
+            "max_hp": 102,
+            "potions": 0
+          }
+        }
+      },
+      "first_different_record": {
+        "loop": {
+          "floor": 11,
+          "original": {
+            "act": 0,
+            "floor": 11,
+            "encounter": "FOSSIL_STALKER_NORMAL",
+            "room": "Monster",
+            "hp": 75,
+            "max_hp": 80,
+            "potions": 0,
+            "end": {
+              "died": false,
+              "hp": 69,
+              "max_hp": 80,
+              "potions": 0
+            }
+          },
+          "candidate": {
+            "act": 0,
+            "floor": 11,
+            "encounter": "FOSSIL_STALKER_NORMAL",
+            "room": "Monster",
+            "hp": 75,
+            "max_hp": 80,
+            "potions": 0,
+            "end": {
+              "died": false,
+              "hp": 65,
+              "max_hp": 80,
+              "potions": 0
+            }
+          }
+        },
+        "light": null
+      }
+    },
+    {
+      "seed": "ANFD1F4V9AGR",
+      "control": {
+        "outcome": "lost",
+        "floor": 40,
+        "elapsed_ms": 49330.2876,
+        "final_boss": null,
+        "last_fight": {
+          "act": 2,
+          "floor": 40,
+          "encounter": "MECHA_KNIGHT_ELITE",
+          "room": "Elite",
+          "hp": 63,
+          "max_hp": 80,
+          "potions": 2,
+          "end": {
+            "died": true,
+            "hp": 0,
+            "max_hp": 80,
+            "potions": 2
+          }
+        }
+      },
+      "loop": {
+        "outcome": "lost",
+        "floor": 48,
+        "elapsed_ms": 61340.077,
+        "final_boss": {
+          "act": 2,
+          "floor": 48,
+          "encounter": "TEST_SUBJECT_BOSS",
+          "room": "Boss",
+          "hp": 63,
+          "max_hp": 78,
+          "potions": 3,
+          "end": {
+            "died": true,
+            "hp": 0,
+            "max_hp": 78,
+            "potions": 2
+          }
+        },
+        "last_fight": {
+          "act": 2,
+          "floor": 48,
+          "encounter": "TEST_SUBJECT_BOSS",
+          "room": "Boss",
+          "hp": 63,
+          "max_hp": 78,
+          "potions": 3,
+          "end": {
+            "died": true,
+            "hp": 0,
+            "max_hp": 78,
+            "potions": 2
+          }
+        }
+      },
+      "light": {
+        "outcome": "lost",
+        "floor": 48,
+        "elapsed_ms": 56801.7832,
+        "final_boss": {
+          "act": 2,
+          "floor": 48,
+          "encounter": "TEST_SUBJECT_BOSS",
+          "room": "Boss",
+          "hp": 43,
+          "max_hp": 70,
+          "potions": 1,
+          "end": {
+            "died": true,
+            "hp": 0,
+            "max_hp": 70,
+            "potions": 0
+          }
+        },
+        "last_fight": {
+          "act": 2,
+          "floor": 48,
+          "encounter": "TEST_SUBJECT_BOSS",
+          "room": "Boss",
+          "hp": 43,
+          "max_hp": 70,
+          "potions": 1,
+          "end": {
+            "died": true,
+            "hp": 0,
+            "max_hp": 70,
+            "potions": 0
+          }
+        }
+      },
+      "first_different_record": {
+        "loop": {
+          "floor": 5,
+          "original": {
+            "act": 0,
+            "floor": 5,
+            "encounter": "FOGMOG_NORMAL",
+            "room": "Monster",
+            "hp": 79,
+            "max_hp": 80,
+            "potions": 2,
+            "end": {
+              "died": false,
+              "hp": 79,
+              "max_hp": 80,
+              "potions": 1
+            }
+          },
+          "candidate": {
+            "act": 0,
+            "floor": 5,
+            "encounter": "FOGMOG_NORMAL",
+            "room": "Monster",
+            "hp": 79,
+            "max_hp": 80,
+            "potions": 2,
+            "end": {
+              "died": false,
+              "hp": 79,
+              "max_hp": 80,
+              "potions": 0
+            }
+          }
+        },
+        "light": {
+          "floor": 17,
+          "original": {
+            "act": 0,
+            "floor": 17,
+            "encounter": "THE_KIN_BOSS",
+            "room": "Boss",
+            "hp": 54,
+            "max_hp": 80,
+            "potions": 3,
+            "end": {
+              "died": false,
+              "hp": 32,
+              "max_hp": 80,
+              "potions": 2
+            }
+          },
+          "candidate": {
+            "act": 0,
+            "floor": 17,
+            "encounter": "THE_KIN_BOSS",
+            "room": "Boss",
+            "hp": 54,
+            "max_hp": 80,
+            "potions": 3,
+            "end": {
+              "died": false,
+              "hp": 22,
+              "max_hp": 80,
+              "potions": 2
+            }
+          }
+        }
+      }
+    },
+    {
+      "seed": "GGPGDYSEE9GC",
+      "control": {
+        "outcome": "lost",
+        "floor": 17,
+        "elapsed_ms": 3628.5178,
+        "final_boss": null,
+        "last_fight": {
+          "act": 0,
+          "floor": 17,
+          "encounter": "VANTOM_BOSS",
+          "room": "Boss",
+          "hp": 65,
+          "max_hp": 80,
+          "potions": 1,
+          "end": {
+            "died": true,
+            "hp": 0,
+            "max_hp": 80,
+            "potions": 0
+          }
+        }
+      },
+      "loop": {
+        "outcome": "lost",
+        "floor": 33,
+        "elapsed_ms": 9234.9531,
+        "final_boss": null,
+        "last_fight": {
+          "act": 1,
+          "floor": 33,
+          "encounter": "KAISER_CRAB_BOSS",
+          "room": "Boss",
+          "hp": 83,
+          "max_hp": 83,
+          "potions": 0,
+          "end": {
+            "died": true,
+            "hp": 0,
+            "max_hp": 83,
+            "potions": 0
+          }
+        }
+      },
+      "light": {
+        "outcome": "lost",
+        "floor": 17,
+        "elapsed_ms": 3402.8638,
+        "final_boss": null,
+        "last_fight": {
+          "act": 0,
+          "floor": 17,
+          "encounter": "VANTOM_BOSS",
+          "room": "Boss",
+          "hp": 65,
+          "max_hp": 80,
+          "potions": 1,
+          "end": {
+            "died": true,
+            "hp": 0,
+            "max_hp": 80,
+            "potions": 0
+          }
+        }
+      },
+      "first_different_record": {
+        "loop": {
+          "floor": 9,
+          "original": {
+            "act": 0,
+            "floor": 9,
+            "encounter": "OVERGROWTH_CRAWLERS",
+            "room": "Monster",
+            "hp": 61,
+            "max_hp": 80,
+            "potions": 1,
+            "end": {
+              "died": false,
+              "hp": 48,
+              "max_hp": 80,
+              "potions": 1
+            }
+          },
+          "candidate": {
+            "act": 0,
+            "floor": 9,
+            "encounter": "OVERGROWTH_CRAWLERS",
+            "room": "Monster",
+            "hp": 61,
+            "max_hp": 80,
+            "potions": 1,
+            "end": {
+              "died": false,
+              "hp": 56,
+              "max_hp": 80,
+              "potions": 1
+            }
+          }
+        },
+        "light": null
+      }
+    },
+    {
+      "seed": "7PNQ74L6BH3X",
+      "control": {
+        "outcome": "lost",
+        "floor": 31,
+        "elapsed_ms": 7606.6915,
+        "final_boss": null,
+        "last_fight": {
+          "act": 1,
+          "floor": 31,
+          "encounter": "INFESTED_PRISMS_ELITE",
+          "room": "Elite",
+          "hp": 1,
+          "max_hp": 80,
+          "potions": 4,
+          "end": {
+            "died": true,
+            "hp": 0,
+            "max_hp": 80,
+            "potions": 0
+          }
+        }
+      },
+      "loop": {
+        "outcome": "won",
+        "floor": 48,
+        "elapsed_ms": 20247.7431,
+        "final_boss": {
+          "act": 2,
+          "floor": 48,
+          "encounter": "QUEEN_BOSS",
+          "room": "Boss",
+          "hp": 72,
+          "max_hp": 72,
+          "potions": 1,
+          "end": {
+            "died": false,
+            "hp": 27,
+            "max_hp": 72,
+            "potions": 0
+          }
+        },
+        "last_fight": {
+          "act": 2,
+          "floor": 48,
+          "encounter": "QUEEN_BOSS",
+          "room": "Boss",
+          "hp": 72,
+          "max_hp": 72,
+          "potions": 1,
+          "end": {
+            "died": false,
+            "hp": 27,
+            "max_hp": 72,
+            "potions": 0
+          }
+        }
+      },
+      "light": {
+        "outcome": "lost",
+        "floor": 48,
+        "elapsed_ms": 18056.2317,
+        "final_boss": {
+          "act": 2,
+          "floor": 48,
+          "encounter": "QUEEN_BOSS",
+          "room": "Boss",
+          "hp": 62,
+          "max_hp": 62,
+          "potions": 0,
+          "end": {
+            "died": true,
+            "hp": 0,
+            "max_hp": 62,
+            "potions": 0
+          }
+        },
+        "last_fight": {
+          "act": 2,
+          "floor": 48,
+          "encounter": "QUEEN_BOSS",
+          "room": "Boss",
+          "hp": 62,
+          "max_hp": 62,
+          "potions": 0,
+          "end": {
+            "died": true,
+            "hp": 0,
+            "max_hp": 62,
+            "potions": 0
+          }
+        }
+      },
+      "first_different_record": {
+        "loop": {
+          "floor": 17,
+          "original": {
+            "act": 0,
+            "floor": 17,
+            "encounter": "THE_KIN_BOSS",
+            "room": "Boss",
+            "hp": 80,
+            "max_hp": 80,
+            "potions": 1,
+            "end": {
+              "died": false,
+              "hp": 23,
+              "max_hp": 80,
+              "potions": 0
+            }
+          },
+          "candidate": {
+            "act": 0,
+            "floor": 17,
+            "encounter": "THE_KIN_BOSS",
+            "room": "Boss",
+            "hp": 80,
+            "max_hp": 80,
+            "potions": 1,
+            "end": {
+              "died": false,
+              "hp": 43,
+              "max_hp": 80,
+              "potions": 1
+            }
+          }
+        },
+        "light": {
+          "floor": 17,
+          "original": {
+            "act": 0,
+            "floor": 17,
+            "encounter": "THE_KIN_BOSS",
+            "room": "Boss",
+            "hp": 80,
+            "max_hp": 80,
+            "potions": 1,
+            "end": {
+              "died": false,
+              "hp": 23,
+              "max_hp": 80,
+              "potions": 0
+            }
+          },
+          "candidate": {
+            "act": 0,
+            "floor": 17,
+            "encounter": "THE_KIN_BOSS",
+            "room": "Boss",
+            "hp": 80,
+            "max_hp": 80,
+            "potions": 1,
+            "end": {
+              "died": false,
+              "hp": 29,
+              "max_hp": 80,
+              "potions": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "seed": "74B4YNNRGH69",
+      "control": {
+        "outcome": "lost",
+        "floor": 8,
+        "elapsed_ms": 794.9096,
+        "final_boss": null,
+        "last_fight": {
+          "act": 0,
+          "floor": 8,
+          "encounter": "HAUNTED_SHIP_NORMAL",
+          "room": "Monster",
+          "hp": 10,
+          "max_hp": 108,
+          "potions": 1,
+          "end": {
+            "died": true,
+            "hp": 0,
+            "max_hp": 108,
+            "potions": 0
+          }
+        }
+      },
+      "loop": {
+        "outcome": "lost",
+        "floor": 8,
+        "elapsed_ms": 818.8061,
+        "final_boss": null,
+        "last_fight": {
+          "act": 0,
+          "floor": 8,
+          "encounter": "HAUNTED_SHIP_NORMAL",
+          "room": "Monster",
+          "hp": 10,
+          "max_hp": 108,
+          "potions": 1,
+          "end": {
+            "died": true,
+            "hp": 0,
+            "max_hp": 108,
+            "potions": 0
+          }
+        }
+      },
+      "light": {
+        "outcome": "lost",
+        "floor": 8,
+        "elapsed_ms": 763.144,
+        "final_boss": null,
+        "last_fight": {
+          "act": 0,
+          "floor": 8,
+          "encounter": "HAUNTED_SHIP_NORMAL",
+          "room": "Monster",
+          "hp": 10,
+          "max_hp": 108,
+          "potions": 1,
+          "end": {
+            "died": true,
+            "hp": 0,
+            "max_hp": 108,
+            "potions": 0
+          }
+        }
+      },
+      "first_different_record": {
+        "loop": null,
+        "light": null
+      }
+    },
+    {
+      "seed": "312UH1QRN1CF",
+      "control": {
+        "outcome": "lost",
+        "floor": 23,
+        "elapsed_ms": 7343.8017,
+        "final_boss": null,
+        "last_fight": {
+          "act": 1,
+          "floor": 23,
+          "encounter": "EXOSKELETONS_WEAK",
+          "room": "Monster",
+          "hp": 4,
+          "max_hp": 80,
+          "potions": 1,
+          "end": {
+            "died": true,
+            "hp": 0,
+            "max_hp": 80,
+            "potions": 1
+          }
+        }
+      },
+      "loop": {
+        "outcome": "lost",
+        "floor": 23,
+        "elapsed_ms": 6432.409,
+        "final_boss": null,
+        "last_fight": {
+          "act": 1,
+          "floor": 23,
+          "encounter": "EXOSKELETONS_WEAK",
+          "room": "Monster",
+          "hp": 2,
+          "max_hp": 80,
+          "potions": 1,
+          "end": {
+            "died": true,
+            "hp": 0,
+            "max_hp": 80,
+            "potions": 1
+          }
+        }
+      },
+      "light": {
+        "outcome": "lost",
+        "floor": 23,
+        "elapsed_ms": 6880.312,
+        "final_boss": null,
+        "last_fight": {
+          "act": 1,
+          "floor": 23,
+          "encounter": "EXOSKELETONS_WEAK",
+          "room": "Monster",
+          "hp": 4,
+          "max_hp": 80,
+          "potions": 1,
+          "end": {
+            "died": true,
+            "hp": 0,
+            "max_hp": 80,
+            "potions": 1
+          }
+        }
+      },
+      "first_different_record": {
+        "loop": {
+          "floor": 17,
+          "original": {
+            "act": 0,
+            "floor": 17,
+            "encounter": "THE_KIN_BOSS",
+            "room": "Boss",
+            "hp": 77,
+            "max_hp": 80,
+            "potions": 2,
+            "end": {
+              "died": false,
+              "hp": 48,
+              "max_hp": 80,
+              "potions": 2
+            }
+          },
+          "candidate": {
+            "act": 0,
+            "floor": 17,
+            "encounter": "THE_KIN_BOSS",
+            "room": "Boss",
+            "hp": 77,
+            "max_hp": 80,
+            "potions": 2,
+            "end": {
+              "died": false,
+              "hp": 45,
+              "max_hp": 80,
+              "potions": 1
+            }
+          }
+        },
+        "light": null
+      }
+    },
+    {
+      "seed": "BDJDJPKL4DZM",
+      "control": {
+        "outcome": "lost",
+        "floor": 48,
+        "elapsed_ms": 22949.3049,
+        "final_boss": {
+          "act": 2,
+          "floor": 48,
+          "encounter": "AEONGLASS_BOSS",
+          "room": "Boss",
+          "hp": 85,
+          "max_hp": 85,
+          "potions": 1,
+          "end": {
+            "died": true,
+            "hp": 0,
+            "max_hp": 85,
+            "potions": 0
+          }
+        },
+        "last_fight": {
+          "act": 2,
+          "floor": 48,
+          "encounter": "AEONGLASS_BOSS",
+          "room": "Boss",
+          "hp": 85,
+          "max_hp": 85,
+          "potions": 1,
+          "end": {
+            "died": true,
+            "hp": 0,
+            "max_hp": 85,
+            "potions": 0
+          }
+        }
+      },
+      "loop": {
+        "outcome": "lost",
+        "floor": 48,
+        "elapsed_ms": 23456.7191,
+        "final_boss": {
+          "act": 2,
+          "floor": 48,
+          "encounter": "AEONGLASS_BOSS",
+          "room": "Boss",
+          "hp": 85,
+          "max_hp": 85,
+          "potions": 0,
+          "end": {
+            "died": true,
+            "hp": 0,
+            "max_hp": 85,
+            "potions": 0
+          }
+        },
+        "last_fight": {
+          "act": 2,
+          "floor": 48,
+          "encounter": "AEONGLASS_BOSS",
+          "room": "Boss",
+          "hp": 85,
+          "max_hp": 85,
+          "potions": 0,
+          "end": {
+            "died": true,
+            "hp": 0,
+            "max_hp": 85,
+            "potions": 0
+          }
+        }
+      },
+      "light": {
+        "outcome": "lost",
+        "floor": 48,
+        "elapsed_ms": 20836.2433,
+        "final_boss": {
+          "act": 2,
+          "floor": 48,
+          "encounter": "AEONGLASS_BOSS",
+          "room": "Boss",
+          "hp": 85,
+          "max_hp": 85,
+          "potions": 1,
+          "end": {
+            "died": true,
+            "hp": 0,
+            "max_hp": 85,
+            "potions": 0
+          }
+        },
+        "last_fight": {
+          "act": 2,
+          "floor": 48,
+          "encounter": "AEONGLASS_BOSS",
+          "room": "Boss",
+          "hp": 85,
+          "max_hp": 85,
+          "potions": 1,
+          "end": {
+            "died": true,
+            "hp": 0,
+            "max_hp": 85,
+            "potions": 0
+          }
+        }
+      },
+      "first_different_record": {
+        "loop": {
+          "floor": 8,
+          "original": {
+            "act": 0,
+            "floor": 8,
+            "encounter": "CORPSE_SLUGS_NORMAL",
+            "room": "Monster",
+            "hp": 66,
+            "max_hp": 80,
+            "potions": 1,
+            "end": {
+              "died": false,
+              "hp": 72,
+              "max_hp": 80,
+              "potions": 0
+            }
+          },
+          "candidate": {
+            "act": 0,
+            "floor": 8,
+            "encounter": "CORPSE_SLUGS_NORMAL",
+            "room": "Monster",
+            "hp": 66,
+            "max_hp": 80,
+            "potions": 1,
+            "end": {
+              "died": false,
+              "hp": 66,
+              "max_hp": 80,
+              "potions": 0
+            }
+          }
+        },
+        "light": null
+      }
+    },
+    {
+      "seed": "1296PR63R7ZM",
+      "control": {
+        "outcome": "won",
+        "floor": 48,
+        "elapsed_ms": 19807.5143,
+        "final_boss": {
+          "act": 2,
+          "floor": 48,
+          "encounter": "QUEEN_BOSS",
+          "room": "Boss",
+          "hp": 78,
+          "max_hp": 80,
+          "potions": 0,
+          "end": {
+            "died": false,
+            "hp": 39,
+            "max_hp": 80,
+            "potions": 0
+          }
+        },
+        "last_fight": {
+          "act": 2,
+          "floor": 48,
+          "encounter": "QUEEN_BOSS",
+          "room": "Boss",
+          "hp": 78,
+          "max_hp": 80,
+          "potions": 0,
+          "end": {
+            "died": false,
+            "hp": 39,
+            "max_hp": 80,
+            "potions": 0
+          }
+        }
+      },
+      "loop": {
+        "outcome": "won",
+        "floor": 48,
+        "elapsed_ms": 22327.3673,
+        "final_boss": {
+          "act": 2,
+          "floor": 48,
+          "encounter": "QUEEN_BOSS",
+          "room": "Boss",
+          "hp": 76,
+          "max_hp": 80,
+          "potions": 0,
+          "end": {
+            "died": false,
+            "hp": 46,
+            "max_hp": 80,
+            "potions": 0
+          }
+        },
+        "last_fight": {
+          "act": 2,
+          "floor": 48,
+          "encounter": "QUEEN_BOSS",
+          "room": "Boss",
+          "hp": 76,
+          "max_hp": 80,
+          "potions": 0,
+          "end": {
+            "died": false,
+            "hp": 46,
+            "max_hp": 80,
+            "potions": 0
+          }
+        }
+      },
+      "light": {
+        "outcome": "won",
+        "floor": 48,
+        "elapsed_ms": 18275.1331,
+        "final_boss": {
+          "act": 2,
+          "floor": 48,
+          "encounter": "QUEEN_BOSS",
+          "room": "Boss",
+          "hp": 80,
+          "max_hp": 80,
+          "potions": 0,
+          "end": {
+            "died": false,
+            "hp": 61,
+            "max_hp": 80,
+            "potions": 0
+          }
+        },
+        "last_fight": {
+          "act": 2,
+          "floor": 48,
+          "encounter": "QUEEN_BOSS",
+          "room": "Boss",
+          "hp": 80,
+          "max_hp": 80,
+          "potions": 0,
+          "end": {
+            "died": false,
+            "hp": 61,
+            "max_hp": 80,
+            "potions": 0
+          }
+        }
+      },
+      "first_different_record": {
+        "loop": {
+          "floor": 14,
+          "original": {
+            "act": 0,
+            "floor": 14,
+            "encounter": "SKULKING_COLONY_ELITE",
+            "room": "Elite",
+            "hp": 80,
+            "max_hp": 80,
+            "potions": 2,
+            "end": {
+              "died": false,
+              "hp": 71,
+              "max_hp": 80,
+              "potions": 2
+            }
+          },
+          "candidate": {
+            "act": 0,
+            "floor": 14,
+            "encounter": "SKULKING_COLONY_ELITE",
+            "room": "Elite",
+            "hp": 80,
+            "max_hp": 80,
+            "potions": 2,
+            "end": {
+              "died": false,
+              "hp": 78,
+              "max_hp": 80,
+              "potions": 2
+            }
+          }
+        },
+        "light": {
+          "floor": 17,
+          "original": {
+            "act": 0,
+            "floor": 17,
+            "encounter": "LAGAVULIN_MATRIARCH_BOSS",
+            "room": "Boss",
+            "hp": 71,
+            "max_hp": 80,
+            "potions": 3,
+            "end": {
+              "died": false,
+              "hp": 52,
+              "max_hp": 80,
+              "potions": 0
+            }
+          },
+          "candidate": {
+            "act": 0,
+            "floor": 17,
+            "encounter": "LAGAVULIN_MATRIARCH_BOSS",
+            "room": "Boss",
+            "hp": 71,
+            "max_hp": 80,
+            "potions": 3,
+            "end": {
+              "died": false,
+              "hp": 56,
+              "max_hp": 80,
+              "potions": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "seed": "21603DFX6MPJ",
+      "control": {
+        "outcome": "won",
+        "floor": 48,
+        "elapsed_ms": 18227.2313,
+        "final_boss": {
+          "act": 2,
+          "floor": 48,
+          "encounter": "TEST_SUBJECT_BOSS",
+          "room": "Boss",
+          "hp": 80,
+          "max_hp": 87,
+          "potions": 3,
+          "end": {
+            "died": false,
+            "hp": 53,
+            "max_hp": 87,
+            "potions": 0
+          }
+        },
+        "last_fight": {
+          "act": 2,
+          "floor": 48,
+          "encounter": "TEST_SUBJECT_BOSS",
+          "room": "Boss",
+          "hp": 80,
+          "max_hp": 87,
+          "potions": 3,
+          "end": {
+            "died": false,
+            "hp": 53,
+            "max_hp": 87,
+            "potions": 0
+          }
+        }
+      },
+      "loop": {
+        "outcome": "lost",
+        "floor": 24,
+        "elapsed_ms": 7488.0217,
+        "final_boss": null,
+        "last_fight": {
+          "act": 1,
+          "floor": 24,
+          "encounter": "OVICOPTER_NORMAL",
+          "room": "Monster",
+          "hp": 2,
+          "max_hp": 80,
+          "potions": 1,
+          "end": {
+            "died": true,
+            "hp": 0,
+            "max_hp": 80,
+            "potions": 1
+          }
+        }
+      },
+      "light": {
+        "outcome": "won",
+        "floor": 48,
+        "elapsed_ms": 16722.3962,
+        "final_boss": {
+          "act": 2,
+          "floor": 48,
+          "encounter": "TEST_SUBJECT_BOSS",
+          "room": "Boss",
+          "hp": 79,
+          "max_hp": 87,
+          "potions": 3,
+          "end": {
+            "died": false,
+            "hp": 64,
+            "max_hp": 87,
+            "potions": 0
+          }
+        },
+        "last_fight": {
+          "act": 2,
+          "floor": 48,
+          "encounter": "TEST_SUBJECT_BOSS",
+          "room": "Boss",
+          "hp": 79,
+          "max_hp": 87,
+          "potions": 3,
+          "end": {
+            "died": false,
+            "hp": 64,
+            "max_hp": 87,
+            "potions": 0
+          }
+        }
+      },
+      "first_different_record": {
+        "loop": {
+          "floor": 6,
+          "original": {
+            "act": 0,
+            "floor": 6,
+            "encounter": "LIVING_FOG_NORMAL",
+            "room": "Monster",
+            "hp": 80,
+            "max_hp": 80,
+            "potions": 0,
+            "end": {
+              "died": false,
+              "hp": 78,
+              "max_hp": 80,
+              "potions": 0
+            }
+          },
+          "candidate": {
+            "act": 0,
+            "floor": 6,
+            "encounter": "LIVING_FOG_NORMAL",
+            "room": "Monster",
+            "hp": 80,
+            "max_hp": 80,
+            "potions": 0,
+            "end": {
+              "died": false,
+              "hp": 80,
+              "max_hp": 80,
+              "potions": 0
+            }
+          }
+        },
+        "light": {
+          "floor": 46,
+          "original": {
+            "act": 2,
+            "floor": 46,
+            "encounter": "SOUL_NEXUS_ELITE",
+            "room": "Elite",
+            "hp": 87,
+            "max_hp": 87,
+            "potions": 3,
+            "end": {
+              "died": false,
+              "hp": 80,
+              "max_hp": 87,
+              "potions": 2
+            }
+          },
+          "candidate": {
+            "act": 2,
+            "floor": 46,
+            "encounter": "SOUL_NEXUS_ELITE",
+            "room": "Elite",
+            "hp": 87,
+            "max_hp": 87,
+            "potions": 3,
+            "end": {
+              "died": false,
+              "hp": 79,
+              "max_hp": 87,
+              "potions": 2
+            }
+          }
+        }
+      }
+    },
+    {
+      "seed": "E7T0T8XSQY2F",
+      "control": {
+        "outcome": "lost",
+        "floor": 43,
+        "elapsed_ms": 17895.1745,
+        "final_boss": null,
+        "last_fight": {
+          "act": 2,
+          "floor": 43,
+          "encounter": "KNIGHTS_ELITE",
+          "room": "Elite",
+          "hp": 59,
+          "max_hp": 88,
+          "potions": 0,
+          "end": {
+            "died": true,
+            "hp": 0,
+            "max_hp": 88,
+            "potions": 0
+          }
+        }
+      },
+      "loop": {
+        "outcome": "lost",
+        "floor": 48,
+        "elapsed_ms": 20611.3389,
+        "final_boss": {
+          "act": 2,
+          "floor": 48,
+          "encounter": "QUEEN_BOSS",
+          "room": "Boss",
+          "hp": 90,
+          "max_hp": 90,
+          "potions": 1,
+          "end": {
+            "died": true,
+            "hp": 0,
+            "max_hp": 90,
+            "potions": 0
+          }
+        },
+        "last_fight": {
+          "act": 2,
+          "floor": 48,
+          "encounter": "QUEEN_BOSS",
+          "room": "Boss",
+          "hp": 90,
+          "max_hp": 90,
+          "potions": 1,
+          "end": {
+            "died": true,
+            "hp": 0,
+            "max_hp": 90,
+            "potions": 0
+          }
+        }
+      },
+      "light": {
+        "outcome": "won",
+        "floor": 48,
+        "elapsed_ms": 15827.0608,
+        "final_boss": {
+          "act": 2,
+          "floor": 48,
+          "encounter": "QUEEN_BOSS",
+          "room": "Boss",
+          "hp": 87,
+          "max_hp": 87,
+          "potions": 2,
+          "end": {
+            "died": false,
+            "hp": 30,
+            "max_hp": 88,
+            "potions": 0
+          }
+        },
+        "last_fight": {
+          "act": 2,
+          "floor": 48,
+          "encounter": "QUEEN_BOSS",
+          "room": "Boss",
+          "hp": 87,
+          "max_hp": 87,
+          "potions": 2,
+          "end": {
+            "died": false,
+            "hp": 30,
+            "max_hp": 88,
+            "potions": 0
+          }
+        }
+      },
+      "first_different_record": {
+        "loop": {
+          "floor": 13,
+          "original": {
+            "act": 0,
+            "floor": 13,
+            "encounter": "BYRDONIS_ELITE",
+            "room": "Elite",
+            "hp": 71,
+            "max_hp": 71,
+            "potions": 2,
+            "end": {
+              "died": false,
+              "hp": 70,
+              "max_hp": 72,
+              "potions": 1
+            }
+          },
+          "candidate": {
+            "act": 0,
+            "floor": 13,
+            "encounter": "BYRDONIS_ELITE",
+            "room": "Elite",
+            "hp": 71,
+            "max_hp": 71,
+            "potions": 2,
+            "end": {
+              "died": false,
+              "hp": 61,
+              "max_hp": 72,
+              "potions": 2
+            }
+          }
+        },
+        "light": {
+          "floor": 13,
+          "original": {
+            "act": 0,
+            "floor": 13,
+            "encounter": "BYRDONIS_ELITE",
+            "room": "Elite",
+            "hp": 71,
+            "max_hp": 71,
+            "potions": 2,
+            "end": {
+              "died": false,
+              "hp": 70,
+              "max_hp": 72,
+              "potions": 1
+            }
+          },
+          "candidate": {
+            "act": 0,
+            "floor": 13,
+            "encounter": "BYRDONIS_ELITE",
+            "room": "Elite",
+            "hp": 71,
+            "max_hp": 71,
+            "potions": 2,
+            "end": {
+              "died": false,
+              "hp": 64,
+              "max_hp": 72,
+              "potions": 2
+            }
+          }
+        }
+      }
+    },
+    {
+      "seed": "CXND9U4P438L",
+      "control": {
+        "outcome": "lost",
+        "floor": 48,
+        "elapsed_ms": 22211.6156,
+        "final_boss": {
+          "act": 2,
+          "floor": 48,
+          "encounter": "AEONGLASS_BOSS",
+          "room": "Boss",
+          "hp": 84,
+          "max_hp": 84,
+          "potions": 2,
+          "end": {
+            "died": true,
+            "hp": 0,
+            "max_hp": 84,
+            "potions": 0
+          }
+        },
+        "last_fight": {
+          "act": 2,
+          "floor": 48,
+          "encounter": "AEONGLASS_BOSS",
+          "room": "Boss",
+          "hp": 84,
+          "max_hp": 84,
+          "potions": 2,
+          "end": {
+            "died": true,
+            "hp": 0,
+            "max_hp": 84,
+            "potions": 0
+          }
+        }
+      },
+      "loop": {
+        "outcome": "lost",
+        "floor": 48,
+        "elapsed_ms": 35426.5508,
+        "final_boss": {
+          "act": 2,
+          "floor": 48,
+          "encounter": "AEONGLASS_BOSS",
+          "room": "Boss",
+          "hp": 80,
+          "max_hp": 80,
+          "potions": 3,
+          "end": {
+            "died": true,
+            "hp": 0,
+            "max_hp": 80,
+            "potions": 0
+          }
+        },
+        "last_fight": {
+          "act": 2,
+          "floor": 48,
+          "encounter": "AEONGLASS_BOSS",
+          "room": "Boss",
+          "hp": 80,
+          "max_hp": 80,
+          "potions": 3,
+          "end": {
+            "died": true,
+            "hp": 0,
+            "max_hp": 80,
+            "potions": 0
+          }
+        }
+      },
+      "light": {
+        "outcome": "lost",
+        "floor": 48,
+        "elapsed_ms": 20461.442,
+        "final_boss": {
+          "act": 2,
+          "floor": 48,
+          "encounter": "AEONGLASS_BOSS",
+          "room": "Boss",
+          "hp": 84,
+          "max_hp": 84,
+          "potions": 2,
+          "end": {
+            "died": true,
+            "hp": 0,
+            "max_hp": 84,
+            "potions": 0
+          }
+        },
+        "last_fight": {
+          "act": 2,
+          "floor": 48,
+          "encounter": "AEONGLASS_BOSS",
+          "room": "Boss",
+          "hp": 84,
+          "max_hp": 84,
+          "potions": 2,
+          "end": {
+            "died": true,
+            "hp": 0,
+            "max_hp": 84,
+            "potions": 0
+          }
+        }
+      },
+      "first_different_record": {
+        "loop": {
+          "floor": 2,
+          "original": {
+            "act": 0,
+            "floor": 2,
+            "encounter": "TOADPOLES_WEAK",
+            "room": "Monster",
+            "hp": 80,
+            "max_hp": 80,
+            "potions": 0,
+            "end": {
+              "died": false,
+              "hp": 79,
+              "max_hp": 80,
+              "potions": 0
+            }
+          },
+          "candidate": {
+            "act": 0,
+            "floor": 2,
+            "encounter": "TOADPOLES_WEAK",
+            "room": "Monster",
+            "hp": 80,
+            "max_hp": 80,
+            "potions": 0,
+            "end": {
+              "died": false,
+              "hp": 80,
+              "max_hp": 80,
+              "potions": 0
+            }
+          }
+        },
+        "light": null
+      }
+    },
+    {
+      "seed": "MUNJJZ22UB3M",
+      "control": {
+        "outcome": "won",
+        "floor": 48,
+        "elapsed_ms": 22506.7879,
+        "final_boss": {
+          "act": 2,
+          "floor": 48,
+          "encounter": "TEST_SUBJECT_BOSS",
+          "room": "Boss",
+          "hp": 96,
+          "max_hp": 96,
+          "potions": 3,
+          "end": {
+            "died": false,
+            "hp": 94,
+            "max_hp": 96,
+            "potions": 1
+          }
+        },
+        "last_fight": {
+          "act": 2,
+          "floor": 48,
+          "encounter": "TEST_SUBJECT_BOSS",
+          "room": "Boss",
+          "hp": 96,
+          "max_hp": 96,
+          "potions": 3,
+          "end": {
+            "died": false,
+            "hp": 94,
+            "max_hp": 96,
+            "potions": 1
+          }
+        }
+      },
+      "loop": {
+        "outcome": "won",
+        "floor": 48,
+        "elapsed_ms": 18555.7633,
+        "final_boss": {
+          "act": 2,
+          "floor": 48,
+          "encounter": "TEST_SUBJECT_BOSS",
+          "room": "Boss",
+          "hp": 80,
+          "max_hp": 96,
+          "potions": 0,
+          "end": {
+            "died": false,
+            "hp": 66,
+            "max_hp": 96,
+            "potions": 0
+          }
+        },
+        "last_fight": {
+          "act": 2,
+          "floor": 48,
+          "encounter": "TEST_SUBJECT_BOSS",
+          "room": "Boss",
+          "hp": 80,
+          "max_hp": 96,
+          "potions": 0,
+          "end": {
+            "died": false,
+            "hp": 66,
+            "max_hp": 96,
+            "potions": 0
+          }
+        }
+      },
+      "light": {
+        "outcome": "won",
+        "floor": 48,
+        "elapsed_ms": 22503.9767,
+        "final_boss": {
+          "act": 2,
+          "floor": 48,
+          "encounter": "TEST_SUBJECT_BOSS",
+          "room": "Boss",
+          "hp": 96,
+          "max_hp": 96,
+          "potions": 3,
+          "end": {
+            "died": false,
+            "hp": 94,
+            "max_hp": 96,
+            "potions": 1
+          }
+        },
+        "last_fight": {
+          "act": 2,
+          "floor": 48,
+          "encounter": "TEST_SUBJECT_BOSS",
+          "room": "Boss",
+          "hp": 96,
+          "max_hp": 96,
+          "potions": 3,
+          "end": {
+            "died": false,
+            "hp": 94,
+            "max_hp": 96,
+            "potions": 1
+          }
+        }
+      },
+      "first_different_record": {
+        "loop": {
+          "floor": 17,
+          "original": {
+            "act": 0,
+            "floor": 17,
+            "encounter": "SOUL_FYSH_BOSS",
+            "room": "Boss",
+            "hp": 93,
+            "max_hp": 96,
+            "potions": 3,
+            "end": {
+              "died": false,
+              "hp": 92,
+              "max_hp": 96,
+              "potions": 1
+            }
+          },
+          "candidate": {
+            "act": 0,
+            "floor": 17,
+            "encounter": "SOUL_FYSH_BOSS",
+            "room": "Boss",
+            "hp": 93,
+            "max_hp": 96,
+            "potions": 3,
+            "end": {
+              "died": false,
+              "hp": 74,
+              "max_hp": 96,
+              "potions": 0
+            }
+          }
+        },
+        "light": null
+      }
+    },
+    {
+      "seed": "3L91UJ007BYH",
+      "control": {
+        "outcome": "lost",
+        "floor": 40,
+        "elapsed_ms": 18222.0791,
+        "final_boss": null,
+        "last_fight": {
+          "act": 2,
+          "floor": 40,
+          "encounter": "CONSTRUCT_MENAGERIE_NORMAL",
+          "room": "Monster",
+          "hp": 20,
+          "max_hp": 100,
+          "potions": 1,
+          "end": {
+            "died": true,
+            "hp": 0,
+            "max_hp": 100,
+            "potions": 0
+          }
+        }
+      },
+      "loop": {
+        "outcome": "lost",
+        "floor": 40,
+        "elapsed_ms": 17964.3011,
+        "final_boss": null,
+        "last_fight": {
+          "act": 2,
+          "floor": 40,
+          "encounter": "CONSTRUCT_MENAGERIE_NORMAL",
+          "room": "Monster",
+          "hp": 11,
+          "max_hp": 100,
+          "potions": 0,
+          "end": {
+            "died": true,
+            "hp": 0,
+            "max_hp": 100,
+            "potions": 0
+          }
+        }
+      },
+      "light": {
+        "outcome": "lost",
+        "floor": 40,
+        "elapsed_ms": 16242.045,
+        "final_boss": null,
+        "last_fight": {
+          "act": 2,
+          "floor": 40,
+          "encounter": "CONSTRUCT_MENAGERIE_NORMAL",
+          "room": "Monster",
+          "hp": 20,
+          "max_hp": 100,
+          "potions": 1,
+          "end": {
+            "died": true,
+            "hp": 0,
+            "max_hp": 100,
+            "potions": 0
+          }
+        }
+      },
+      "first_different_record": {
+        "loop": {
+          "floor": 11,
+          "original": {
+            "act": 0,
+            "floor": 11,
+            "encounter": "PHROG_PARASITE_ELITE",
+            "room": "Elite",
+            "hp": 79,
+            "max_hp": 80,
+            "potions": 1,
+            "end": {
+              "died": false,
+              "hp": 63,
+              "max_hp": 80,
+              "potions": 0
+            }
+          },
+          "candidate": {
+            "act": 0,
+            "floor": 11,
+            "encounter": "PHROG_PARASITE_ELITE",
+            "room": "Elite",
+            "hp": 79,
+            "max_hp": 80,
+            "potions": 1,
+            "end": {
+              "died": false,
+              "hp": 74,
+              "max_hp": 80,
+              "potions": 0
+            }
+          }
+        },
+        "light": null
+      }
+    },
+    {
+      "seed": "1Z5CNFTST16F",
+      "control": {
+        "outcome": "lost",
+        "floor": 33,
+        "elapsed_ms": 12635.6354,
+        "final_boss": null,
+        "last_fight": {
+          "act": 1,
+          "floor": 33,
+          "encounter": "THE_INSATIABLE_BOSS",
+          "room": "Boss",
+          "hp": 80,
+          "max_hp": 80,
+          "potions": 0,
+          "end": {
+            "died": true,
+            "hp": 0,
+            "max_hp": 80,
+            "potions": 0
+          }
+        }
+      },
+      "loop": {
+        "outcome": "lost",
+        "floor": 33,
+        "elapsed_ms": 12866.1392,
+        "final_boss": null,
+        "last_fight": {
+          "act": 1,
+          "floor": 33,
+          "encounter": "THE_INSATIABLE_BOSS",
+          "room": "Boss",
+          "hp": 80,
+          "max_hp": 80,
+          "potions": 0,
+          "end": {
+            "died": true,
+            "hp": 0,
+            "max_hp": 80,
+            "potions": 0
+          }
+        }
+      },
+      "light": {
+        "outcome": "lost",
+        "floor": 33,
+        "elapsed_ms": 11233.4517,
+        "final_boss": null,
+        "last_fight": {
+          "act": 1,
+          "floor": 33,
+          "encounter": "THE_INSATIABLE_BOSS",
+          "room": "Boss",
+          "hp": 80,
+          "max_hp": 80,
+          "potions": 0,
+          "end": {
+            "died": true,
+            "hp": 0,
+            "max_hp": 80,
+            "potions": 0
+          }
+        }
+      },
+      "first_different_record": {
+        "loop": {
+          "floor": 21,
+          "original": {
+            "act": 1,
+            "floor": 21,
+            "encounter": "TUNNELER_WEAK",
+            "room": "Monster",
+            "hp": 80,
+            "max_hp": 80,
+            "potions": 0,
+            "end": {
+              "died": false,
+              "hp": 66,
+              "max_hp": 80,
+              "potions": 0
+            }
+          },
+          "candidate": {
+            "act": 1,
+            "floor": 21,
+            "encounter": "TUNNELER_WEAK",
+            "room": "Monster",
+            "hp": 80,
+            "max_hp": 80,
+            "potions": 0,
+            "end": {
+              "died": false,
+              "hp": 79,
+              "max_hp": 80,
+              "potions": 0
+            }
+          }
+        },
+        "light": {
+          "floor": 14,
+          "original": {
+            "act": 0,
+            "floor": 14,
+            "encounter": "PHROG_PARASITE_ELITE",
+            "room": "Elite",
+            "hp": 78,
+            "max_hp": 80,
+            "potions": 2,
+            "end": {
+              "died": false,
+              "hp": 74,
+              "max_hp": 80,
+              "potions": 0
+            }
+          },
+          "candidate": {
+            "act": 0,
+            "floor": 14,
+            "encounter": "PHROG_PARASITE_ELITE",
+            "room": "Elite",
+            "hp": 78,
+            "max_hp": 80,
+            "potions": 2,
+            "end": {
+              "died": false,
+              "hp": 80,
+              "max_hp": 80,
+              "potions": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "seed": "P3CKL0AQ60XL",
+      "control": {
+        "outcome": "lost",
+        "floor": 40,
+        "elapsed_ms": 13892.1448,
+        "final_boss": null,
+        "last_fight": {
+          "act": 2,
+          "floor": 40,
+          "encounter": "CONSTRUCT_MENAGERIE_NORMAL",
+          "room": "Monster",
+          "hp": 27,
+          "max_hp": 99,
+          "potions": 1,
+          "end": {
+            "died": true,
+            "hp": 0,
+            "max_hp": 99,
+            "potions": 0
+          }
+        }
+      },
+      "loop": {
+        "outcome": "lost",
+        "floor": 17,
+        "elapsed_ms": 5418.9207,
+        "final_boss": null,
+        "last_fight": {
+          "act": 0,
+          "floor": 17,
+          "encounter": "VANTOM_BOSS",
+          "room": "Boss",
+          "hp": 55,
+          "max_hp": 82,
+          "potions": 1,
+          "end": {
+            "died": true,
+            "hp": 0,
+            "max_hp": 82,
+            "potions": 0
+          }
+        }
+      },
+      "light": {
+        "outcome": "lost",
+        "floor": 46,
+        "elapsed_ms": 16270.4081,
+        "final_boss": null,
+        "last_fight": {
+          "act": 2,
+          "floor": 46,
+          "encounter": "MECHA_KNIGHT_ELITE",
+          "room": "Elite",
+          "hp": 50,
+          "max_hp": 104,
+          "potions": 1,
+          "end": {
+            "died": true,
+            "hp": 0,
+            "max_hp": 104,
+            "potions": 0
+          }
+        }
+      },
+      "first_different_record": {
+        "loop": {
+          "floor": 15,
+          "original": {
+            "act": 0,
+            "floor": 15,
+            "encounter": "RUBY_RAIDERS_NORMAL",
+            "room": "Monster",
+            "hp": 36,
+            "max_hp": 81,
+            "potions": 2,
+            "end": {
+              "died": false,
+              "hp": 27,
+              "max_hp": 82,
+              "potions": 1
+            }
+          },
+          "candidate": {
+            "act": 0,
+            "floor": 15,
+            "encounter": "RUBY_RAIDERS_NORMAL",
+            "room": "Monster",
+            "hp": 36,
+            "max_hp": 81,
+            "potions": 2,
+            "end": {
+              "died": false,
+              "hp": 31,
+              "max_hp": 82,
+              "potions": 0
+            }
+          }
+        },
+        "light": {
+          "floor": 25,
+          "original": {
+            "act": 1,
+            "floor": 25,
+            "encounter": "SLUMBERING_BEETLE_NORMAL",
+            "room": "Monster",
+            "hp": 76,
+            "max_hp": 85,
+            "potions": 0,
+            "end": {
+              "died": false,
+              "hp": 41,
+              "max_hp": 86,
+              "potions": 0
+            }
+          },
+          "candidate": {
+            "act": 1,
+            "floor": 25,
+            "encounter": "SLUMBERING_BEETLE_NORMAL",
+            "room": "Monster",
+            "hp": 76,
+            "max_hp": 85,
+            "potions": 0,
+            "end": {
+              "died": false,
+              "hp": 79,
+              "max_hp": 86,
+              "potions": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "seed": "YZDQU593V8TM",
+      "control": {
+        "outcome": "lost",
+        "floor": 48,
+        "elapsed_ms": 45777.9898,
+        "final_boss": {
+          "act": 2,
+          "floor": 48,
+          "encounter": "TEST_SUBJECT_BOSS",
+          "room": "Boss",
+          "hp": 73,
+          "max_hp": 87,
+          "potions": 1,
+          "end": {
+            "died": true,
+            "hp": 0,
+            "max_hp": 87,
+            "potions": 0
+          }
+        },
+        "last_fight": {
+          "act": 2,
+          "floor": 48,
+          "encounter": "TEST_SUBJECT_BOSS",
+          "room": "Boss",
+          "hp": 73,
+          "max_hp": 87,
+          "potions": 1,
+          "end": {
+            "died": true,
+            "hp": 0,
+            "max_hp": 87,
+            "potions": 0
+          }
+        }
+      },
+      "loop": {
+        "outcome": "lost",
+        "floor": 48,
+        "elapsed_ms": 48688.8753,
+        "final_boss": {
+          "act": 2,
+          "floor": 48,
+          "encounter": "TEST_SUBJECT_BOSS",
+          "room": "Boss",
+          "hp": 84,
+          "max_hp": 87,
+          "potions": 2,
+          "end": {
+            "died": true,
+            "hp": 0,
+            "max_hp": 87,
+            "potions": 0
+          }
+        },
+        "last_fight": {
+          "act": 2,
+          "floor": 48,
+          "encounter": "TEST_SUBJECT_BOSS",
+          "room": "Boss",
+          "hp": 84,
+          "max_hp": 87,
+          "potions": 2,
+          "end": {
+            "died": true,
+            "hp": 0,
+            "max_hp": 87,
+            "potions": 0
+          }
+        }
+      },
+      "light": {
+        "outcome": "won",
+        "floor": 48,
+        "elapsed_ms": 43875.5011,
+        "final_boss": {
+          "act": 2,
+          "floor": 48,
+          "encounter": "TEST_SUBJECT_BOSS",
+          "room": "Boss",
+          "hp": 87,
+          "max_hp": 87,
+          "potions": 2,
+          "end": {
+            "died": false,
+            "hp": 12,
+            "max_hp": 87,
+            "potions": 0
+          }
+        },
+        "last_fight": {
+          "act": 2,
+          "floor": 48,
+          "encounter": "TEST_SUBJECT_BOSS",
+          "room": "Boss",
+          "hp": 87,
+          "max_hp": 87,
+          "potions": 2,
+          "end": {
+            "died": false,
+            "hp": 12,
+            "max_hp": 87,
+            "potions": 0
+          }
+        }
+      },
+      "first_different_record": {
+        "loop": {
+          "floor": 11,
+          "original": {
+            "act": 0,
+            "floor": 11,
+            "encounter": "PHANTASMAL_GARDENERS_ELITE",
+            "room": "Elite",
+            "hp": 80,
+            "max_hp": 80,
+            "potions": 1,
+            "end": {
+              "died": false,
+              "hp": 75,
+              "max_hp": 80,
+              "potions": 0
+            }
+          },
+          "candidate": {
+            "act": 0,
+            "floor": 11,
+            "encounter": "PHANTASMAL_GARDENERS_ELITE",
+            "room": "Elite",
+            "hp": 80,
+            "max_hp": 80,
+            "potions": 1,
+            "end": {
+              "died": false,
+              "hp": 65,
+              "max_hp": 80,
+              "potions": 0
+            }
+          }
+        },
+        "light": {
+          "floor": 17,
+          "original": {
+            "act": 0,
+            "floor": 17,
+            "encounter": "LAGAVULIN_MATRIARCH_BOSS",
+            "room": "Boss",
+            "hp": 80,
+            "max_hp": 80,
+            "potions": 1,
+            "end": {
+              "died": false,
+              "hp": 67,
+              "max_hp": 80,
+              "potions": 0
+            }
+          },
+          "candidate": {
+            "act": 0,
+            "floor": 17,
+            "encounter": "LAGAVULIN_MATRIARCH_BOSS",
+            "room": "Boss",
+            "hp": 80,
+            "max_hp": 80,
+            "potions": 1,
+            "end": {
+              "died": false,
+              "hp": 72,
+              "max_hp": 80,
+              "potions": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "seed": "ER075Q7188NH",
+      "control": {
+        "outcome": "lost",
+        "floor": 48,
+        "elapsed_ms": 24873.0146,
+        "final_boss": {
+          "act": 2,
+          "floor": 48,
+          "encounter": "TEST_SUBJECT_BOSS",
+          "room": "Boss",
+          "hp": 65,
+          "max_hp": 86,
+          "potions": 2,
+          "end": {
+            "died": true,
+            "hp": 0,
+            "max_hp": 86,
+            "potions": 1
+          }
+        },
+        "last_fight": {
+          "act": 2,
+          "floor": 48,
+          "encounter": "TEST_SUBJECT_BOSS",
+          "room": "Boss",
+          "hp": 65,
+          "max_hp": 86,
+          "potions": 2,
+          "end": {
+            "died": true,
+            "hp": 0,
+            "max_hp": 86,
+            "potions": 1
+          }
+        }
+      },
+      "loop": {
+        "outcome": "lost",
+        "floor": 48,
+        "elapsed_ms": 24818.5753,
+        "final_boss": {
+          "act": 2,
+          "floor": 48,
+          "encounter": "TEST_SUBJECT_BOSS",
+          "room": "Boss",
+          "hp": 82,
+          "max_hp": 86,
+          "potions": 3,
+          "end": {
+            "died": true,
+            "hp": 0,
+            "max_hp": 86,
+            "potions": 2
+          }
+        },
+        "last_fight": {
+          "act": 2,
+          "floor": 48,
+          "encounter": "TEST_SUBJECT_BOSS",
+          "room": "Boss",
+          "hp": 82,
+          "max_hp": 86,
+          "potions": 3,
+          "end": {
+            "died": true,
+            "hp": 0,
+            "max_hp": 86,
+            "potions": 2
+          }
+        }
+      },
+      "light": {
+        "outcome": "lost",
+        "floor": 48,
+        "elapsed_ms": 23203.5633,
+        "final_boss": {
+          "act": 2,
+          "floor": 48,
+          "encounter": "TEST_SUBJECT_BOSS",
+          "room": "Boss",
+          "hp": 57,
+          "max_hp": 86,
+          "potions": 2,
+          "end": {
+            "died": true,
+            "hp": 0,
+            "max_hp": 86,
+            "potions": 1
+          }
+        },
+        "last_fight": {
+          "act": 2,
+          "floor": 48,
+          "encounter": "TEST_SUBJECT_BOSS",
+          "room": "Boss",
+          "hp": 57,
+          "max_hp": 86,
+          "potions": 2,
+          "end": {
+            "died": true,
+            "hp": 0,
+            "max_hp": 86,
+            "potions": 1
+          }
+        }
+      },
+      "first_different_record": {
+        "loop": {
+          "floor": 17,
+          "original": {
+            "act": 0,
+            "floor": 17,
+            "encounter": "LAGAVULIN_MATRIARCH_BOSS",
+            "room": "Boss",
+            "hp": 77,
+            "max_hp": 86,
+            "potions": 2,
+            "end": {
+              "died": false,
+              "hp": 52,
+              "max_hp": 86,
+              "potions": 1
+            }
+          },
+          "candidate": {
+            "act": 0,
+            "floor": 17,
+            "encounter": "LAGAVULIN_MATRIARCH_BOSS",
+            "room": "Boss",
+            "hp": 77,
+            "max_hp": 86,
+            "potions": 2,
+            "end": {
+              "died": false,
+              "hp": 46,
+              "max_hp": 86,
+              "potions": 2
+            }
+          }
+        },
+        "light": {
+          "floor": 45,
+          "original": {
+            "act": 2,
+            "floor": 45,
+            "encounter": "MECHA_KNIGHT_ELITE",
+            "room": "Elite",
+            "hp": 79,
+            "max_hp": 86,
+            "potions": 2,
+            "end": {
+              "died": false,
+              "hp": 49,
+              "max_hp": 86,
+              "potions": 1
+            }
+          },
+          "candidate": {
+            "act": 2,
+            "floor": 45,
+            "encounter": "MECHA_KNIGHT_ELITE",
+            "room": "Elite",
+            "hp": 79,
+            "max_hp": 86,
+            "potions": 2,
+            "end": {
+              "died": false,
+              "hp": 41,
+              "max_hp": 86,
+              "potions": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "seed": "308DJT30X33S",
+      "control": {
+        "outcome": "won",
+        "floor": 48,
+        "elapsed_ms": 21995.9311,
+        "final_boss": {
+          "act": 2,
+          "floor": 48,
+          "encounter": "QUEEN_BOSS",
+          "room": "Boss",
+          "hp": 73,
+          "max_hp": 77,
+          "potions": 3,
+          "end": {
+            "died": false,
+            "hp": 44,
+            "max_hp": 77,
+            "potions": 1
+          }
+        },
+        "last_fight": {
+          "act": 2,
+          "floor": 48,
+          "encounter": "QUEEN_BOSS",
+          "room": "Boss",
+          "hp": 73,
+          "max_hp": 77,
+          "potions": 3,
+          "end": {
+            "died": false,
+            "hp": 44,
+            "max_hp": 77,
+            "potions": 1
+          }
+        }
+      },
+      "loop": {
+        "outcome": "lost",
+        "floor": 48,
+        "elapsed_ms": 18534.797,
+        "final_boss": {
+          "act": 2,
+          "floor": 48,
+          "encounter": "QUEEN_BOSS",
+          "room": "Boss",
+          "hp": 69,
+          "max_hp": 72,
+          "potions": 0,
+          "end": {
+            "died": true,
+            "hp": 0,
+            "max_hp": 72,
+            "potions": 0
+          }
+        },
+        "last_fight": {
+          "act": 2,
+          "floor": 48,
+          "encounter": "QUEEN_BOSS",
+          "room": "Boss",
+          "hp": 69,
+          "max_hp": 72,
+          "potions": 0,
+          "end": {
+            "died": true,
+            "hp": 0,
+            "max_hp": 72,
+            "potions": 0
+          }
+        }
+      },
+      "light": {
+        "outcome": "won",
+        "floor": 48,
+        "elapsed_ms": 20675.8953,
+        "final_boss": {
+          "act": 2,
+          "floor": 48,
+          "encounter": "QUEEN_BOSS",
+          "room": "Boss",
+          "hp": 73,
+          "max_hp": 77,
+          "potions": 3,
+          "end": {
+            "died": false,
+            "hp": 44,
+            "max_hp": 77,
+            "potions": 1
+          }
+        },
+        "last_fight": {
+          "act": 2,
+          "floor": 48,
+          "encounter": "QUEEN_BOSS",
+          "room": "Boss",
+          "hp": 73,
+          "max_hp": 77,
+          "potions": 3,
+          "end": {
+            "died": false,
+            "hp": 44,
+            "max_hp": 77,
+            "potions": 1
+          }
+        }
+      },
+      "first_different_record": {
+        "loop": {
+          "floor": 17,
+          "original": {
+            "act": 0,
+            "floor": 17,
+            "encounter": "CEREMONIAL_BEAST_BOSS",
+            "room": "Boss",
+            "hp": 29,
+            "max_hp": 77,
+            "potions": 3,
+            "end": {
+              "died": false,
+              "hp": 28,
+              "max_hp": 77,
+              "potions": 0
+            }
+          },
+          "candidate": {
+            "act": 0,
+            "floor": 17,
+            "encounter": "CEREMONIAL_BEAST_BOSS",
+            "room": "Boss",
+            "hp": 29,
+            "max_hp": 77,
+            "potions": 3,
+            "end": {
+              "died": false,
+              "hp": 30,
+              "max_hp": 77,
+              "potions": 0
+            }
+          }
+        },
+        "light": null
+      }
+    },
+    {
+      "seed": "LVWPR8K58A1C",
+      "control": {
+        "outcome": "lost",
+        "floor": 33,
+        "elapsed_ms": 12473.4145,
+        "final_boss": null,
+        "last_fight": {
+          "act": 1,
+          "floor": 33,
+          "encounter": "KNOWLEDGE_DEMON_BOSS",
+          "room": "Boss",
+          "hp": 72,
+          "max_hp": 72,
+          "potions": 0,
+          "end": {
+            "died": true,
+            "hp": 0,
+            "max_hp": 72,
+            "potions": 0
+          }
+        }
+      },
+      "loop": {
+        "outcome": "lost",
+        "floor": 17,
+        "elapsed_ms": 5186.9665,
+        "final_boss": null,
+        "last_fight": {
+          "act": 0,
+          "floor": 17,
+          "encounter": "WATERFALL_GIANT_BOSS",
+          "room": "Boss",
+          "hp": 63,
+          "max_hp": 68,
+          "potions": 1,
+          "end": {
+            "died": true,
+            "hp": 0,
+            "max_hp": 68,
+            "potions": 0
+          }
+        }
+      },
+      "light": {
+        "outcome": "lost",
+        "floor": 33,
+        "elapsed_ms": 10225.8682,
+        "final_boss": null,
+        "last_fight": {
+          "act": 1,
+          "floor": 33,
+          "encounter": "KNOWLEDGE_DEMON_BOSS",
+          "room": "Boss",
+          "hp": 66,
+          "max_hp": 72,
+          "potions": 0,
+          "end": {
+            "died": true,
+            "hp": 0,
+            "max_hp": 72,
+            "potions": 0
+          }
+        }
+      },
+      "first_different_record": {
+        "loop": {
+          "floor": 7,
+          "original": {
+            "act": 0,
+            "floor": 7,
+            "encounter": "SEAPUNK_NORMAL",
+            "room": "Monster",
+            "hp": 64,
+            "max_hp": 68,
+            "potions": 1,
+            "end": {
+              "died": false,
+              "hp": 67,
+              "max_hp": 68,
+              "potions": 0
+            }
+          },
+          "candidate": {
+            "act": 0,
+            "floor": 7,
+            "encounter": "SEAPUNK_NORMAL",
+            "room": "Monster",
+            "hp": 64,
+            "max_hp": 68,
+            "potions": 1,
+            "end": {
+              "died": false,
+              "hp": 66,
+              "max_hp": 68,
+              "potions": 0
+            }
+          }
+        },
+        "light": {
+          "floor": 17,
+          "original": {
+            "act": 0,
+            "floor": 17,
+            "encounter": "WATERFALL_GIANT_BOSS",
+            "room": "Boss",
+            "hp": 68,
+            "max_hp": 68,
+            "potions": 1,
+            "end": {
+              "died": false,
+              "hp": 38,
+              "max_hp": 68,
+              "potions": 0
+            }
+          },
+          "candidate": {
+            "act": 0,
+            "floor": 17,
+            "encounter": "WATERFALL_GIANT_BOSS",
+            "room": "Boss",
+            "hp": 68,
+            "max_hp": 68,
+            "potions": 1,
+            "end": {
+              "died": false,
+              "hp": 34,
+              "max_hp": 68,
+              "potions": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "seed": "PHBYA9EQWS3U",
+      "control": {
+        "outcome": "lost",
+        "floor": 17,
+        "elapsed_ms": 6279.0396,
+        "final_boss": null,
+        "last_fight": {
+          "act": 0,
+          "floor": 17,
+          "encounter": "WATERFALL_GIANT_BOSS",
+          "room": "Boss",
+          "hp": 36,
+          "max_hp": 80,
+          "potions": 3,
+          "end": {
+            "died": true,
+            "hp": 0,
+            "max_hp": 80,
+            "potions": 0
+          }
+        }
+      },
+      "loop": {
+        "outcome": "won",
+        "floor": 48,
+        "elapsed_ms": 21920.7726,
+        "final_boss": {
+          "act": 2,
+          "floor": 48,
+          "encounter": "QUEEN_BOSS",
+          "room": "Boss",
+          "hp": 80,
+          "max_hp": 80,
+          "potions": 2,
+          "end": {
+            "died": false,
+            "hp": 42,
+            "max_hp": 80,
+            "potions": 1
+          }
+        },
+        "last_fight": {
+          "act": 2,
+          "floor": 48,
+          "encounter": "QUEEN_BOSS",
+          "room": "Boss",
+          "hp": 80,
+          "max_hp": 80,
+          "potions": 2,
+          "end": {
+            "died": false,
+            "hp": 42,
+            "max_hp": 80,
+            "potions": 1
+          }
+        }
+      },
+      "light": {
+        "outcome": "lost",
+        "floor": 17,
+        "elapsed_ms": 5883.8377,
+        "final_boss": null,
+        "last_fight": {
+          "act": 0,
+          "floor": 17,
+          "encounter": "WATERFALL_GIANT_BOSS",
+          "room": "Boss",
+          "hp": 36,
+          "max_hp": 80,
+          "potions": 3,
+          "end": {
+            "died": true,
+            "hp": 0,
+            "max_hp": 80,
+            "potions": 0
+          }
+        }
+      },
+      "first_different_record": {
+        "loop": {
+          "floor": 17,
+          "original": {
+            "act": 0,
+            "floor": 17,
+            "encounter": "WATERFALL_GIANT_BOSS",
+            "room": "Boss",
+            "hp": 36,
+            "max_hp": 80,
+            "potions": 3,
+            "end": {
+              "died": true,
+              "hp": 0,
+              "max_hp": 80,
+              "potions": 0
+            }
+          },
+          "candidate": {
+            "act": 0,
+            "floor": 17,
+            "encounter": "WATERFALL_GIANT_BOSS",
+            "room": "Boss",
+            "hp": 36,
+            "max_hp": 80,
+            "potions": 3,
+            "end": {
+              "died": false,
+              "hp": 23,
+              "max_hp": 80,
+              "potions": 0
+            }
+          }
+        },
+        "light": null
+      }
+    },
+    {
+      "seed": "TSDMGDUBNBY0",
+      "control": {
+        "outcome": "lost",
+        "floor": 33,
+        "elapsed_ms": 8132.1308,
+        "final_boss": null,
+        "last_fight": {
+          "act": 1,
+          "floor": 33,
+          "encounter": "KNOWLEDGE_DEMON_BOSS",
+          "room": "Boss",
+          "hp": 80,
+          "max_hp": 80,
+          "potions": 0,
+          "end": {
+            "died": true,
+            "hp": 0,
+            "max_hp": 80,
+            "potions": 0
+          }
+        }
+      },
+      "loop": {
+        "outcome": "lost",
+        "floor": 33,
+        "elapsed_ms": 9221.2986,
+        "final_boss": null,
+        "last_fight": {
+          "act": 1,
+          "floor": 33,
+          "encounter": "KNOWLEDGE_DEMON_BOSS",
+          "room": "Boss",
+          "hp": 90,
+          "max_hp": 90,
+          "potions": 0,
+          "end": {
+            "died": true,
+            "hp": 0,
+            "max_hp": 90,
+            "potions": 0
+          }
+        }
+      },
+      "light": {
+        "outcome": "lost",
+        "floor": 33,
+        "elapsed_ms": 7098.8197,
+        "final_boss": null,
+        "last_fight": {
+          "act": 1,
+          "floor": 33,
+          "encounter": "KNOWLEDGE_DEMON_BOSS",
+          "room": "Boss",
+          "hp": 80,
+          "max_hp": 80,
+          "potions": 0,
+          "end": {
+            "died": true,
+            "hp": 0,
+            "max_hp": 80,
+            "potions": 0
+          }
+        }
+      },
+      "first_different_record": {
+        "loop": {
+          "floor": 17,
+          "original": {
+            "act": 0,
+            "floor": 17,
+            "encounter": "SOUL_FYSH_BOSS",
+            "room": "Boss",
+            "hp": 73,
+            "max_hp": 80,
+            "potions": 1,
+            "end": {
+              "died": false,
+              "hp": 16,
+              "max_hp": 80,
+              "potions": 0
+            }
+          },
+          "candidate": {
+            "act": 0,
+            "floor": 17,
+            "encounter": "SOUL_FYSH_BOSS",
+            "room": "Boss",
+            "hp": 73,
+            "max_hp": 80,
+            "potions": 1,
+            "end": {
+              "died": false,
+              "hp": 43,
+              "max_hp": 80,
+              "potions": 0
+            }
+          }
+        },
+        "light": null
+      }
+    },
+    {
+      "seed": "YX3APJW6M7L1",
+      "control": {
+        "outcome": "lost",
+        "floor": 33,
+        "elapsed_ms": 8431.2027,
+        "final_boss": null,
+        "last_fight": {
+          "act": 1,
+          "floor": 33,
+          "encounter": "THE_INSATIABLE_BOSS",
+          "room": "Boss",
+          "hp": 75,
+          "max_hp": 91,
+          "potions": 1,
+          "end": {
+            "died": true,
+            "hp": 0,
+            "max_hp": 91,
+            "potions": 0
+          }
+        }
+      },
+      "loop": {
+        "outcome": "won",
+        "floor": 48,
+        "elapsed_ms": 19250.9552,
+        "final_boss": {
+          "act": 2,
+          "floor": 48,
+          "encounter": "QUEEN_BOSS",
+          "room": "Boss",
+          "hp": 115,
+          "max_hp": 115,
+          "potions": 2,
+          "end": {
+            "died": false,
+            "hp": 67,
+            "max_hp": 115,
+            "potions": 0
+          }
+        },
+        "last_fight": {
+          "act": 2,
+          "floor": 48,
+          "encounter": "QUEEN_BOSS",
+          "room": "Boss",
+          "hp": 115,
+          "max_hp": 115,
+          "potions": 2,
+          "end": {
+            "died": false,
+            "hp": 67,
+            "max_hp": 115,
+            "potions": 0
+          }
+        }
+      },
+      "light": {
+        "outcome": "lost",
+        "floor": 33,
+        "elapsed_ms": 8201.8356,
+        "final_boss": null,
+        "last_fight": {
+          "act": 1,
+          "floor": 33,
+          "encounter": "THE_INSATIABLE_BOSS",
+          "room": "Boss",
+          "hp": 86,
+          "max_hp": 91,
+          "potions": 0,
+          "end": {
+            "died": true,
+            "hp": 0,
+            "max_hp": 91,
+            "potions": 0
+          }
+        }
+      },
+      "first_different_record": {
+        "loop": {
+          "floor": 17,
+          "original": {
+            "act": 0,
+            "floor": 17,
+            "encounter": "WATERFALL_GIANT_BOSS",
+            "room": "Boss",
+            "hp": 83,
+            "max_hp": 85,
+            "potions": 1,
+            "end": {
+              "died": false,
+              "hp": 42,
+              "max_hp": 85,
+              "potions": 0
+            }
+          },
+          "candidate": {
+            "act": 0,
+            "floor": 17,
+            "encounter": "WATERFALL_GIANT_BOSS",
+            "room": "Boss",
+            "hp": 83,
+            "max_hp": 85,
+            "potions": 1,
+            "end": {
+              "died": false,
+              "hp": 52,
+              "max_hp": 85,
+              "potions": 0
+            }
+          }
+        },
+        "light": {
+          "floor": 17,
+          "original": {
+            "act": 0,
+            "floor": 17,
+            "encounter": "WATERFALL_GIANT_BOSS",
+            "room": "Boss",
+            "hp": 83,
+            "max_hp": 85,
+            "potions": 1,
+            "end": {
+              "died": false,
+              "hp": 42,
+              "max_hp": 85,
+              "potions": 0
+            }
+          },
+          "candidate": {
+            "act": 0,
+            "floor": 17,
+            "encounter": "WATERFALL_GIANT_BOSS",
+            "room": "Boss",
+            "hp": 83,
+            "max_hp": 85,
+            "potions": 1,
+            "end": {
+              "died": false,
+              "hp": 29,
+              "max_hp": 85,
+              "potions": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "seed": "D8H57V52M0Y2",
+      "control": {
+        "outcome": "won",
+        "floor": 48,
+        "elapsed_ms": 19020.3753,
+        "final_boss": {
+          "act": 2,
+          "floor": 48,
+          "encounter": "AEONGLASS_BOSS",
+          "room": "Boss",
+          "hp": 98,
+          "max_hp": 98,
+          "potions": 3,
+          "end": {
+            "died": false,
+            "hp": 55,
+            "max_hp": 99,
+            "potions": 0
+          }
+        },
+        "last_fight": {
+          "act": 2,
+          "floor": 48,
+          "encounter": "AEONGLASS_BOSS",
+          "room": "Boss",
+          "hp": 98,
+          "max_hp": 98,
+          "potions": 3,
+          "end": {
+            "died": false,
+            "hp": 55,
+            "max_hp": 99,
+            "potions": 0
+          }
+        }
+      },
+      "loop": {
+        "outcome": "won",
+        "floor": 48,
+        "elapsed_ms": 19813.6026,
+        "final_boss": {
+          "act": 2,
+          "floor": 48,
+          "encounter": "AEONGLASS_BOSS",
+          "room": "Boss",
+          "hp": 91,
+          "max_hp": 98,
+          "potions": 2,
+          "end": {
+            "died": false,
+            "hp": 60,
+            "max_hp": 99,
+            "potions": 1
+          }
+        },
+        "last_fight": {
+          "act": 2,
+          "floor": 48,
+          "encounter": "AEONGLASS_BOSS",
+          "room": "Boss",
+          "hp": 91,
+          "max_hp": 98,
+          "potions": 2,
+          "end": {
+            "died": false,
+            "hp": 60,
+            "max_hp": 99,
+            "potions": 1
+          }
+        }
+      },
+      "light": {
+        "outcome": "won",
+        "floor": 48,
+        "elapsed_ms": 17280.672,
+        "final_boss": {
+          "act": 2,
+          "floor": 48,
+          "encounter": "AEONGLASS_BOSS",
+          "room": "Boss",
+          "hp": 94,
+          "max_hp": 98,
+          "potions": 2,
+          "end": {
+            "died": false,
+            "hp": 48,
+            "max_hp": 99,
+            "potions": 1
+          }
+        },
+        "last_fight": {
+          "act": 2,
+          "floor": 48,
+          "encounter": "AEONGLASS_BOSS",
+          "room": "Boss",
+          "hp": 94,
+          "max_hp": 98,
+          "potions": 2,
+          "end": {
+            "died": false,
+            "hp": 48,
+            "max_hp": 99,
+            "potions": 1
+          }
+        }
+      },
+      "first_different_record": {
+        "loop": {
+          "floor": 7,
+          "original": {
+            "act": 0,
+            "floor": 7,
+            "encounter": "BYRDONIS_ELITE",
+            "room": "Elite",
+            "hp": 67,
+            "max_hp": 82,
+            "potions": 1,
+            "end": {
+              "died": false,
+              "hp": 65,
+              "max_hp": 83,
+              "potions": 0
+            }
+          },
+          "candidate": {
+            "act": 0,
+            "floor": 7,
+            "encounter": "BYRDONIS_ELITE",
+            "room": "Elite",
+            "hp": 67,
+            "max_hp": 82,
+            "potions": 1,
+            "end": {
+              "died": false,
+              "hp": 52,
+              "max_hp": 83,
+              "potions": 0
+            }
+          }
+        },
+        "light": {
+          "floor": 7,
+          "original": {
+            "act": 0,
+            "floor": 7,
+            "encounter": "BYRDONIS_ELITE",
+            "room": "Elite",
+            "hp": 67,
+            "max_hp": 82,
+            "potions": 1,
+            "end": {
+              "died": false,
+              "hp": 65,
+              "max_hp": 83,
+              "potions": 0
+            }
+          },
+          "candidate": {
+            "act": 0,
+            "floor": 7,
+            "encounter": "BYRDONIS_ELITE",
+            "room": "Elite",
+            "hp": 67,
+            "max_hp": 82,
+            "potions": 1,
+            "end": {
+              "died": false,
+              "hp": 52,
+              "max_hp": 83,
+              "potions": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "seed": "JE6UF07WLWK3",
+      "control": {
+        "outcome": "won",
+        "floor": 48,
+        "elapsed_ms": 28762.9742,
+        "final_boss": {
+          "act": 2,
+          "floor": 48,
+          "encounter": "TEST_SUBJECT_BOSS",
+          "room": "Boss",
+          "hp": 76,
+          "max_hp": 102,
+          "potions": 1,
+          "end": {
+            "died": false,
+            "hp": 13,
+            "max_hp": 102,
+            "potions": 0
+          }
+        },
+        "last_fight": {
+          "act": 2,
+          "floor": 48,
+          "encounter": "TEST_SUBJECT_BOSS",
+          "room": "Boss",
+          "hp": 76,
+          "max_hp": 102,
+          "potions": 1,
+          "end": {
+            "died": false,
+            "hp": 13,
+            "max_hp": 102,
+            "potions": 0
+          }
+        }
+      },
+      "loop": {
+        "outcome": "won",
+        "floor": 48,
+        "elapsed_ms": 30862.9524,
+        "final_boss": {
+          "act": 2,
+          "floor": 48,
+          "encounter": "TEST_SUBJECT_BOSS",
+          "room": "Boss",
+          "hp": 98,
+          "max_hp": 98,
+          "potions": 1,
+          "end": {
+            "died": false,
+            "hp": 19,
+            "max_hp": 98,
+            "potions": 0
+          }
+        },
+        "last_fight": {
+          "act": 2,
+          "floor": 48,
+          "encounter": "TEST_SUBJECT_BOSS",
+          "room": "Boss",
+          "hp": 98,
+          "max_hp": 98,
+          "potions": 1,
+          "end": {
+            "died": false,
+            "hp": 19,
+            "max_hp": 98,
+            "potions": 0
+          }
+        }
+      },
+      "light": {
+        "outcome": "won",
+        "floor": 48,
+        "elapsed_ms": 26892.4747,
+        "final_boss": {
+          "act": 2,
+          "floor": 48,
+          "encounter": "TEST_SUBJECT_BOSS",
+          "room": "Boss",
+          "hp": 76,
+          "max_hp": 102,
+          "potions": 1,
+          "end": {
+            "died": false,
+            "hp": 13,
+            "max_hp": 102,
+            "potions": 0
+          }
+        },
+        "last_fight": {
+          "act": 2,
+          "floor": 48,
+          "encounter": "TEST_SUBJECT_BOSS",
+          "room": "Boss",
+          "hp": 76,
+          "max_hp": 102,
+          "potions": 1,
+          "end": {
+            "died": false,
+            "hp": 13,
+            "max_hp": 102,
+            "potions": 0
+          }
+        }
+      },
+      "first_different_record": {
+        "loop": {
+          "floor": 3,
+          "original": {
+            "act": 0,
+            "floor": 3,
+            "encounter": "TOADPOLES_WEAK",
+            "room": "Monster",
+            "hp": 80,
+            "max_hp": 80,
+            "potions": 0,
+            "end": {
+              "died": false,
+              "hp": 75,
+              "max_hp": 80,
+              "potions": 0
+            }
+          },
+          "candidate": {
+            "act": 0,
+            "floor": 3,
+            "encounter": "TOADPOLES_WEAK",
+            "room": "Monster",
+            "hp": 80,
+            "max_hp": 80,
+            "potions": 0,
+            "end": {
+              "died": false,
+              "hp": 78,
+              "max_hp": 80,
+              "potions": 0
+            }
+          }
+        },
+        "light": null
+      }
+    },
+    {
+      "seed": "4X4TSK1CQ8NZ",
+      "control": {
+        "outcome": "lost",
+        "floor": 17,
+        "elapsed_ms": 4820.8291,
+        "final_boss": null,
+        "last_fight": {
+          "act": 0,
+          "floor": 17,
+          "encounter": "VANTOM_BOSS",
+          "room": "Boss",
+          "hp": 32,
+          "max_hp": 72,
+          "potions": 2,
+          "end": {
+            "died": true,
+            "hp": 0,
+            "max_hp": 72,
+            "potions": 1
+          }
+        }
+      },
+      "loop": {
+        "outcome": "won",
+        "floor": 48,
+        "elapsed_ms": 14874.3447,
+        "final_boss": {
+          "act": 2,
+          "floor": 48,
+          "encounter": "QUEEN_BOSS",
+          "room": "Boss",
+          "hp": 83,
+          "max_hp": 87,
+          "potions": 0,
+          "end": {
+            "died": false,
+            "hp": 8,
+            "max_hp": 87,
+            "potions": 0
+          }
+        },
+        "last_fight": {
+          "act": 2,
+          "floor": 48,
+          "encounter": "QUEEN_BOSS",
+          "room": "Boss",
+          "hp": 83,
+          "max_hp": 87,
+          "potions": 0,
+          "end": {
+            "died": false,
+            "hp": 8,
+            "max_hp": 87,
+            "potions": 0
+          }
+        }
+      },
+      "light": {
+        "outcome": "lost",
+        "floor": 17,
+        "elapsed_ms": 4485.1352,
+        "final_boss": null,
+        "last_fight": {
+          "act": 0,
+          "floor": 17,
+          "encounter": "VANTOM_BOSS",
+          "room": "Boss",
+          "hp": 32,
+          "max_hp": 72,
+          "potions": 2,
+          "end": {
+            "died": true,
+            "hp": 0,
+            "max_hp": 72,
+            "potions": 1
+          }
+        }
+      },
+      "first_different_record": {
+        "loop": {
+          "floor": 6,
+          "original": {
+            "act": 0,
+            "floor": 6,
+            "encounter": "MAWLER_NORMAL",
+            "room": "Monster",
+            "hp": 80,
+            "max_hp": 80,
+            "potions": 1,
+            "end": {
+              "died": false,
+              "hp": 69,
+              "max_hp": 80,
+              "potions": 0
+            }
+          },
+          "candidate": {
+            "act": 0,
+            "floor": 6,
+            "encounter": "MAWLER_NORMAL",
+            "room": "Monster",
+            "hp": 80,
+            "max_hp": 80,
+            "potions": 1,
+            "end": {
+              "died": false,
+              "hp": 72,
+              "max_hp": 80,
+              "potions": 0
+            }
+          }
+        },
+        "light": null
+      }
+    },
+    {
+      "seed": "93UG0Q37P4A1",
+      "control": {
+        "outcome": "lost",
+        "floor": 48,
+        "elapsed_ms": 28198.5936,
+        "final_boss": {
+          "act": 2,
+          "floor": 48,
+          "encounter": "AEONGLASS_BOSS",
+          "room": "Boss",
+          "hp": 95,
+          "max_hp": 95,
+          "potions": 1,
+          "end": {
+            "died": true,
+            "hp": 0,
+            "max_hp": 95,
+            "potions": 1
+          }
+        },
+        "last_fight": {
+          "act": 2,
+          "floor": 48,
+          "encounter": "AEONGLASS_BOSS",
+          "room": "Boss",
+          "hp": 95,
+          "max_hp": 95,
+          "potions": 1,
+          "end": {
+            "died": true,
+            "hp": 0,
+            "max_hp": 95,
+            "potions": 1
+          }
+        }
+      },
+      "loop": {
+        "outcome": "won",
+        "floor": 48,
+        "elapsed_ms": 35626.8036,
+        "final_boss": {
+          "act": 2,
+          "floor": 48,
+          "encounter": "AEONGLASS_BOSS",
+          "room": "Boss",
+          "hp": 92,
+          "max_hp": 92,
+          "potions": 2,
+          "end": {
+            "died": false,
+            "hp": 43,
+            "max_hp": 92,
+            "potions": 0
+          }
+        },
+        "last_fight": {
+          "act": 2,
+          "floor": 48,
+          "encounter": "AEONGLASS_BOSS",
+          "room": "Boss",
+          "hp": 92,
+          "max_hp": 92,
+          "potions": 2,
+          "end": {
+            "died": false,
+            "hp": 43,
+            "max_hp": 92,
+            "potions": 0
+          }
+        }
+      },
+      "light": {
+        "outcome": "lost",
+        "floor": 48,
+        "elapsed_ms": 27808.9313,
+        "final_boss": {
+          "act": 2,
+          "floor": 48,
+          "encounter": "AEONGLASS_BOSS",
+          "room": "Boss",
+          "hp": 95,
+          "max_hp": 95,
+          "potions": 0,
+          "end": {
+            "died": true,
+            "hp": 0,
+            "max_hp": 95,
+            "potions": 0
+          }
+        },
+        "last_fight": {
+          "act": 2,
+          "floor": 48,
+          "encounter": "AEONGLASS_BOSS",
+          "room": "Boss",
+          "hp": 95,
+          "max_hp": 95,
+          "potions": 0,
+          "end": {
+            "died": true,
+            "hp": 0,
+            "max_hp": 95,
+            "potions": 0
+          }
+        }
+      },
+      "first_different_record": {
+        "loop": {
+          "floor": 22,
+          "original": {
+            "act": 1,
+            "floor": 22,
+            "encounter": "CHOMPERS_NORMAL",
+            "room": "Monster",
+            "hp": 80,
+            "max_hp": 80,
+            "potions": 3,
+            "end": {
+              "died": false,
+              "hp": 80,
+              "max_hp": 83,
+              "potions": 1
+            }
+          },
+          "candidate": {
+            "act": 1,
+            "floor": 22,
+            "encounter": "CHOMPERS_NORMAL",
+            "room": "Monster",
+            "hp": 80,
+            "max_hp": 80,
+            "potions": 3,
+            "end": {
+              "died": false,
+              "hp": 80,
+              "max_hp": 80,
+              "potions": 3
+            }
+          }
+        },
+        "light": {
+          "floor": 33,
+          "original": {
+            "act": 1,
+            "floor": 33,
+            "encounter": "KAISER_CRAB_BOSS",
+            "room": "Boss",
+            "hp": 92,
+            "max_hp": 92,
+            "potions": 1,
+            "end": {
+              "died": false,
+              "hp": 89,
+              "max_hp": 95,
+              "potions": 1
+            }
+          },
+          "candidate": {
+            "act": 1,
+            "floor": 33,
+            "encounter": "KAISER_CRAB_BOSS",
+            "room": "Boss",
+            "hp": 92,
+            "max_hp": 92,
+            "potions": 1,
+            "end": {
+              "died": false,
+              "hp": 86,
+              "max_hp": 92,
+              "potions": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "seed": "00VH2301Q422",
+      "control": {
+        "outcome": "won",
+        "floor": 48,
+        "elapsed_ms": 33298.4213,
+        "final_boss": {
+          "act": 2,
+          "floor": 48,
+          "encounter": "TEST_SUBJECT_BOSS",
+          "room": "Boss",
+          "hp": 78,
+          "max_hp": 78,
+          "potions": 3,
+          "end": {
+            "died": false,
+            "hp": 62,
+            "max_hp": 78,
+            "potions": 1
+          }
+        },
+        "last_fight": {
+          "act": 2,
+          "floor": 48,
+          "encounter": "TEST_SUBJECT_BOSS",
+          "room": "Boss",
+          "hp": 78,
+          "max_hp": 78,
+          "potions": 3,
+          "end": {
+            "died": false,
+            "hp": 62,
+            "max_hp": 78,
+            "potions": 1
+          }
+        }
+      },
+      "loop": {
+        "outcome": "won",
+        "floor": 48,
+        "elapsed_ms": 45867.1719,
+        "final_boss": {
+          "act": 2,
+          "floor": 48,
+          "encounter": "TEST_SUBJECT_BOSS",
+          "room": "Boss",
+          "hp": 78,
+          "max_hp": 78,
+          "potions": 3,
+          "end": {
+            "died": false,
+            "hp": 78,
+            "max_hp": 78,
+            "potions": 0
+          }
+        },
+        "last_fight": {
+          "act": 2,
+          "floor": 48,
+          "encounter": "TEST_SUBJECT_BOSS",
+          "room": "Boss",
+          "hp": 78,
+          "max_hp": 78,
+          "potions": 3,
+          "end": {
+            "died": false,
+            "hp": 78,
+            "max_hp": 78,
+            "potions": 0
+          }
+        }
+      },
+      "light": {
+        "outcome": "won",
+        "floor": 48,
+        "elapsed_ms": 43037.8594,
+        "final_boss": {
+          "act": 2,
+          "floor": 48,
+          "encounter": "TEST_SUBJECT_BOSS",
+          "room": "Boss",
+          "hp": 78,
+          "max_hp": 78,
+          "potions": 3,
+          "end": {
+            "died": false,
+            "hp": 33,
+            "max_hp": 78,
+            "potions": 0
+          }
+        },
+        "last_fight": {
+          "act": 2,
+          "floor": 48,
+          "encounter": "TEST_SUBJECT_BOSS",
+          "room": "Boss",
+          "hp": 78,
+          "max_hp": 78,
+          "potions": 3,
+          "end": {
+            "died": false,
+            "hp": 33,
+            "max_hp": 78,
+            "potions": 0
+          }
+        }
+      },
+      "first_different_record": {
+        "loop": {
+          "floor": 6,
+          "original": {
+            "act": 0,
+            "floor": 6,
+            "encounter": "FOSSIL_STALKER_NORMAL",
+            "room": "Monster",
+            "hp": 52,
+            "max_hp": 80,
+            "potions": 1,
+            "end": {
+              "died": false,
+              "hp": 57,
+              "max_hp": 80,
+              "potions": 0
+            }
+          },
+          "candidate": {
+            "act": 0,
+            "floor": 6,
+            "encounter": "FOSSIL_STALKER_NORMAL",
+            "room": "Monster",
+            "hp": 52,
+            "max_hp": 80,
+            "potions": 1,
+            "end": {
+              "died": false,
+              "hp": 58,
+              "max_hp": 80,
+              "potions": 0
+            }
+          }
+        },
+        "light": {
+          "floor": 17,
+          "original": {
+            "act": 0,
+            "floor": 17,
+            "encounter": "WATERFALL_GIANT_BOSS",
+            "room": "Boss",
+            "hp": 80,
+            "max_hp": 80,
+            "potions": 2,
+            "end": {
+              "died": false,
+              "hp": 26,
+              "max_hp": 80,
+              "potions": 0
+            }
+          },
+          "candidate": {
+            "act": 0,
+            "floor": 17,
+            "encounter": "WATERFALL_GIANT_BOSS",
+            "room": "Boss",
+            "hp": 80,
+            "max_hp": 80,
+            "potions": 2,
+            "end": {
+              "died": false,
+              "hp": 59,
+              "max_hp": 80,
+              "potions": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "seed": "KZAU65RZLLV3",
+      "control": {
+        "outcome": "lost",
+        "floor": 23,
+        "elapsed_ms": 4159.3809,
+        "final_boss": null,
+        "last_fight": {
+          "act": 1,
+          "floor": 23,
+          "encounter": "BOWLBUGS_NORMAL",
+          "room": "Monster",
+          "hp": 9,
+          "max_hp": 80,
+          "potions": 2,
+          "end": {
+            "died": true,
+            "hp": 0,
+            "max_hp": 80,
+            "potions": 1
+          }
+        }
+      },
+      "loop": {
+        "outcome": "lost",
+        "floor": 24,
+        "elapsed_ms": 5061.2442,
+        "final_boss": null,
+        "last_fight": {
+          "act": 1,
+          "floor": 24,
+          "encounter": "OVICOPTER_NORMAL",
+          "room": "Monster",
+          "hp": 15,
+          "max_hp": 80,
+          "potions": 2,
+          "end": {
+            "died": true,
+            "hp": 0,
+            "max_hp": 80,
+            "potions": 0
+          }
+        }
+      },
+      "light": {
+        "outcome": "lost",
+        "floor": 23,
+        "elapsed_ms": 3451.5127,
+        "final_boss": null,
+        "last_fight": {
+          "act": 1,
+          "floor": 23,
+          "encounter": "BOWLBUGS_NORMAL",
+          "room": "Monster",
+          "hp": 9,
+          "max_hp": 80,
+          "potions": 2,
+          "end": {
+            "died": true,
+            "hp": 0,
+            "max_hp": 80,
+            "potions": 1
+          }
+        }
+      },
+      "first_different_record": {
+        "loop": {
+          "floor": 20,
+          "original": {
+            "act": 1,
+            "floor": 20,
+            "encounter": "EXOSKELETONS_WEAK",
+            "room": "Monster",
+            "hp": 53,
+            "max_hp": 80,
+            "potions": 2,
+            "end": {
+              "died": false,
+              "hp": 61,
+              "max_hp": 80,
+              "potions": 2
+            }
+          },
+          "candidate": {
+            "act": 1,
+            "floor": 20,
+            "encounter": "EXOSKELETONS_WEAK",
+            "room": "Monster",
+            "hp": 53,
+            "max_hp": 80,
+            "potions": 2,
+            "end": {
+              "died": false,
+              "hp": 61,
+              "max_hp": 80,
+              "potions": 1
+            }
+          }
+        },
+        "light": null
+      }
+    },
+    {
+      "seed": "RPH4MTXCTCS0",
+      "control": {
+        "outcome": "lost",
+        "floor": 17,
+        "elapsed_ms": 4349.1485,
+        "final_boss": null,
+        "last_fight": {
+          "act": 0,
+          "floor": 17,
+          "encounter": "LAGAVULIN_MATRIARCH_BOSS",
+          "room": "Boss",
+          "hp": 80,
+          "max_hp": 80,
+          "potions": 0,
+          "end": {
+            "died": true,
+            "hp": 0,
+            "max_hp": 80,
+            "potions": 0
+          }
+        }
+      },
+      "loop": {
+        "outcome": "lost",
+        "floor": 17,
+        "elapsed_ms": 3756.7053,
+        "final_boss": null,
+        "last_fight": {
+          "act": 0,
+          "floor": 17,
+          "encounter": "LAGAVULIN_MATRIARCH_BOSS",
+          "room": "Boss",
+          "hp": 80,
+          "max_hp": 80,
+          "potions": 0,
+          "end": {
+            "died": true,
+            "hp": 0,
+            "max_hp": 80,
+            "potions": 0
+          }
+        }
+      },
+      "light": {
+        "outcome": "lost",
+        "floor": 17,
+        "elapsed_ms": 3782.1436,
+        "final_boss": null,
+        "last_fight": {
+          "act": 0,
+          "floor": 17,
+          "encounter": "LAGAVULIN_MATRIARCH_BOSS",
+          "room": "Boss",
+          "hp": 80,
+          "max_hp": 80,
+          "potions": 0,
+          "end": {
+            "died": true,
+            "hp": 0,
+            "max_hp": 80,
+            "potions": 0
+          }
+        }
+      },
+      "first_different_record": {
+        "loop": null,
+        "light": null
+      }
+    },
+    {
+      "seed": "AMXGRVMAPUK0",
+      "control": {
+        "outcome": "lost",
+        "floor": 22,
+        "elapsed_ms": 6744.444,
+        "final_boss": null,
+        "last_fight": {
+          "act": 1,
+          "floor": 22,
+          "encounter": "MYSTERIOUS_KNIGHT_EVENT_ENCOUNTER",
+          "room": "Monster",
+          "hp": 8,
+          "max_hp": 89,
+          "potions": 1,
+          "end": {
+            "died": true,
+            "hp": 0,
+            "max_hp": 89,
+            "potions": 0
+          }
+        }
+      },
+      "loop": {
+        "outcome": "lost",
+        "floor": 22,
+        "elapsed_ms": 4351.388,
+        "final_boss": null,
+        "last_fight": {
+          "act": 1,
+          "floor": 22,
+          "encounter": "MYSTERIOUS_KNIGHT_EVENT_ENCOUNTER",
+          "room": "Monster",
+          "hp": 8,
+          "max_hp": 89,
+          "potions": 1,
+          "end": {
+            "died": true,
+            "hp": 0,
+            "max_hp": 89,
+            "potions": 0
+          }
+        }
+      },
+      "light": {
+        "outcome": "lost",
+        "floor": 22,
+        "elapsed_ms": 5841.3211,
+        "final_boss": null,
+        "last_fight": {
+          "act": 1,
+          "floor": 22,
+          "encounter": "MYSTERIOUS_KNIGHT_EVENT_ENCOUNTER",
+          "room": "Monster",
+          "hp": 8,
+          "max_hp": 89,
+          "potions": 1,
+          "end": {
+            "died": true,
+            "hp": 0,
+            "max_hp": 89,
+            "potions": 0
+          }
+        }
+      },
+      "first_different_record": {
+        "loop": {
+          "floor": 5,
+          "original": {
+            "act": 0,
+            "floor": 5,
+            "encounter": "NIBBITS_WEAK",
+            "room": "Monster",
+            "hp": 65,
+            "max_hp": 80,
+            "potions": 3,
+            "end": {
+              "died": false,
+              "hp": 68,
+              "max_hp": 81,
+              "potions": 2
+            }
+          },
+          "candidate": {
+            "act": 0,
+            "floor": 5,
+            "encounter": "NIBBITS_WEAK",
+            "room": "Monster",
+            "hp": 65,
+            "max_hp": 80,
+            "potions": 3,
+            "end": {
+              "died": false,
+              "hp": 68,
+              "max_hp": 81,
+              "potions": 1
+            }
+          }
+        },
+        "light": null
+      }
+    }
+  ]
+}
