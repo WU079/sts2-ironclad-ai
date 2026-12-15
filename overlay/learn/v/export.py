@@ -4,6 +4,7 @@ the training report.
 """
 
 import base64
+import gzip
 import io
 import json
 import random
@@ -90,7 +91,10 @@ def write(net: dict, path: Path) -> None:
 
 
 def read(path: str) -> dict:
-    with open(path) as f:
+    p = Path(path)
+    if p.suffix == ".gz":
+        return json.loads(gzip.decompress(p.read_bytes()))
+    with open(p) as f:
         return json.load(f)
 
 

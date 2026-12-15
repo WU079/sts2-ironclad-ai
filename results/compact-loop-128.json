@@ -1,0 +1,6099 @@
+{
+  "config": {
+    "incumbent": {
+      "game": "v0.115.0",
+      "commit": "fdbfe56b538d7b9323aa55ea25ab401b61a857d4-dirty",
+      "champion": "combat pimc c-ours-2177-reg + f-ours-2177 4x180, combat prompts first, macro l0 v-ours-r2c-mix2177 early card rewards low HP upgrade penalty 0.15, macro prompts l0 v-ours-r2c-mix2177 early card rewards low HP upgrade penalty 0.15",
+      "env": "NoSL"
+    },
+    "compact-loop-3585": {
+      "game": "v0.115.0",
+      "commit": "fdbfe56b538d7b9323aa55ea25ab401b61a857d4-dirty",
+      "champion": "combat pimc c-compact-loop-3585 + f-ours-2177 4x180, combat prompts first, macro l0 v-ours-r2c-mix2177 early card rewards low HP upgrade penalty 0.15, macro prompts l0 v-ours-r2c-mix2177 early card rewards low HP upgrade penalty 0.15",
+      "env": "NoSL"
+    },
+    "c3585-f3585-oldv": {
+      "game": "v0.115.0",
+      "commit": "fdbfe56b538d7b9323aa55ea25ab401b61a857d4-dirty",
+      "champion": "combat pimc c-compact-loop-3585 + f-compact-loop-3585 4x180, combat prompts first, macro l0 v-ours-r2c-mix2177 early card rewards low HP upgrade penalty 0.15, macro prompts l0 v-ours-r2c-mix2177 early card rewards low HP upgrade penalty 0.15",
+      "env": "NoSL"
+    },
+    "c3585-f3585-v3585": {
+      "game": "v0.115.0",
+      "commit": "fdbfe56b538d7b9323aa55ea25ab401b61a857d4-dirty",
+      "champion": "combat pimc c-compact-loop-3585 + f-compact-loop-3585 4x180, combat prompts first, macro l0 v-compact-loop-3585 early card rewards low HP upgrade penalty 0.15, macro prompts l0 v-compact-loop-3585 early card rewards low HP upgrade penalty 0.15",
+      "env": "NoSL"
+    },
+    "c3585-f3585-vdistill": {
+      "game": "v0.115.0",
+      "commit": "fdbfe56b538d7b9323aa55ea25ab401b61a857d4-dirty",
+      "champion": "combat pimc c-compact-loop-3585 + f-compact-loop-3585 4x180, combat prompts first, macro l0 v-distill-loop-3585 early card rewards low HP upgrade penalty 0.15, macro prompts l0 v-distill-loop-3585 early card rewards low HP upgrade penalty 0.15",
+      "env": "NoSL"
+    },
+    "c3585-f3585-vdistill-noheur": {
+      "game": "v0.115.0",
+      "commit": "fdbfe56b538d7b9323aa55ea25ab401b61a857d4-dirty",
+      "champion": "combat pimc c-compact-loop-3585 + f-compact-loop-3585 4x180, combat prompts first, macro l0 v-distill-loop-3585 low HP upgrade penalty 0.15, macro prompts l0 v-distill-loop-3585 low HP upgrade penalty 0.15",
+      "env": "NoSL"
+    }
+  },
+  "seed_check": {
+    "seed_base": 2810001,
+    "seed_count": 128,
+    "train_runs_checked": 3549,
+    "overlap": 0
+  },
+  "summary": {
+    "incumbent": {
+      "games": 128,
+      "wins": 32,
+      "failed": 0,
+      "win_rate": 0.25,
+      "win_rate_completed": 0.25,
+      "avg_floor": 35.6328125,
+      "bosses": [
+        {
+          "reached": 118,
+          "won": 105
+        },
+        {
+          "reached": 91,
+          "won": 59
+        },
+        {
+          "reached": 56,
+          "won": 32
+        }
+      ],
+      "non_boss_deaths": 27,
+      "elapsed_mean_s": 13.4223497359375,
+      "card_skip_rate": 0.23609885260370697,
+      "avg_cards_picked": 13.5234375,
+      "avg_elites": 1.8515625,
+      "avg_end_gold": 180.359375
+    },
+    "compact-loop-3585": {
+      "games": 128,
+      "wins": 40,
+      "failed": 0,
+      "win_rate": 0.3125,
+      "win_rate_completed": 0.3125,
+      "avg_floor": 37.1875,
+      "bosses": [
+        {
+          "reached": 118,
+          "won": 102
+        },
+        {
+          "reached": 87,
+          "won": 72
+        },
+        {
+          "reached": 71,
+          "won": 40
+        }
+      ],
+      "non_boss_deaths": 26,
+      "elapsed_mean_s": 12.79001166953125,
+      "card_skip_rate": 0.2484130342784596,
+      "avg_cards_picked": 13.875,
+      "avg_elites": 1.9765625,
+      "avg_end_gold": 164.25
+    },
+    "c3585-f3585-oldv": {
+      "games": 128,
+      "wins": 38,
+      "failed": 0,
+      "win_rate": 0.296875,
+      "win_rate_completed": 0.296875,
+      "avg_floor": 37.53125,
+      "bosses": [
+        {
+          "reached": 118,
+          "won": 105
+        },
+        {
+          "reached": 92,
+          "won": 74
+        },
+        {
+          "reached": 68,
+          "won": 38
+        }
+      ],
+      "non_boss_deaths": 29,
+      "elapsed_mean_s": 12.406760333593748,
+      "card_skip_rate": 0.24452861952861954,
+      "avg_cards_picked": 14.0234375,
+      "avg_elites": 1.9921875,
+      "avg_end_gold": 166.203125
+    },
+    "c3585-f3585-v3585": {
+      "games": 128,
+      "wins": 26,
+      "failed": 1,
+      "win_rate": 0.203125,
+      "win_rate_completed": 0.2047244094488189,
+      "avg_floor": 35.578125,
+      "bosses": [
+        {
+          "reached": 122,
+          "won": 105
+        },
+        {
+          "reached": 95,
+          "won": 55
+        },
+        {
+          "reached": 45,
+          "won": 26
+        }
+      ],
+      "non_boss_deaths": 25,
+      "elapsed_mean_s": 19.20766818425197,
+      "card_skip_rate": 0.21929451763705907,
+      "avg_cards_picked": 14.464566929133857,
+      "avg_elites": 3.7007874015748032,
+      "avg_end_gold": 288.2204724409449
+    },
+    "c3585-f3585-vdistill": {
+      "games": 128,
+      "wins": 49,
+      "failed": 3,
+      "win_rate": 0.3828125,
+      "win_rate_completed": 0.392,
+      "avg_floor": 39.046875,
+      "bosses": [
+        {
+          "reached": 123,
+          "won": 112
+        },
+        {
+          "reached": 103,
+          "won": 74
+        },
+        {
+          "reached": 69,
+          "won": 49
+        }
+      ],
+      "non_boss_deaths": 16,
+      "elapsed_mean_s": 14.7882252624,
+      "card_skip_rate": 0.2370500438981563,
+      "avg_cards_picked": 13.904,
+      "avg_elites": 2.328,
+      "avg_end_gold": 147.312
+    },
+    "c3585-f3585-vdistill-noheur": {
+      "games": 128,
+      "wins": 58,
+      "failed": 1,
+      "win_rate": 0.453125,
+      "win_rate_completed": 0.4566929133858268,
+      "avg_floor": 37.3984375,
+      "bosses": [
+        {
+          "reached": 119,
+          "won": 97
+        },
+        {
+          "reached": 90,
+          "won": 78
+        },
+        {
+          "reached": 75,
+          "won": 58
+        }
+      ],
+      "non_boss_deaths": 19,
+      "elapsed_mean_s": 13.316725738582678,
+      "card_skip_rate": 0.45684591052869405,
+      "avg_cards_picked": 9.464566929133857,
+      "avg_elites": 2.251968503937008,
+      "avg_end_gold": 136.1811023622047
+    }
+  },
+  "paired": {
+    "incumbent -> compact-loop-3585": {
+      "all_128": {
+        "retained": 21,
+        "gained": 19,
+        "lost": 11,
+        "net": 8,
+        "p_mcnemar": 0.20049
+      },
+      "completed_only": {
+        "n": 128,
+        "retained": 21,
+        "gained": 19,
+        "lost": 11,
+        "net": 8,
+        "p_mcnemar": 0.20049
+      }
+    },
+    "incumbent -> c3585-f3585-oldv": {
+      "all_128": {
+        "retained": 17,
+        "gained": 21,
+        "lost": 15,
+        "net": 6,
+        "p_mcnemar": 0.40503
+      },
+      "completed_only": {
+        "n": 128,
+        "retained": 17,
+        "gained": 21,
+        "lost": 15,
+        "net": 6,
+        "p_mcnemar": 0.40503
+      }
+    },
+    "incumbent -> c3585-f3585-vdistill": {
+      "all_128": {
+        "retained": 23,
+        "gained": 26,
+        "lost": 9,
+        "net": 17,
+        "p_mcnemar": 0.00599
+      },
+      "completed_only": {
+        "n": 125,
+        "retained": 23,
+        "gained": 26,
+        "lost": 9,
+        "net": 17,
+        "p_mcnemar": 0.00599
+      }
+    },
+    "incumbent -> c3585-f3585-vdistill-noheur": {
+      "all_128": {
+        "retained": 23,
+        "gained": 35,
+        "lost": 9,
+        "net": 26,
+        "p_mcnemar": 0.00011
+      },
+      "completed_only": {
+        "n": 127,
+        "retained": 23,
+        "gained": 35,
+        "lost": 9,
+        "net": 26,
+        "p_mcnemar": 0.00011
+      }
+    },
+    "c3585-f3585-oldv -> c3585-f3585-vdistill": {
+      "all_128": {
+        "retained": 20,
+        "gained": 29,
+        "lost": 18,
+        "net": 11,
+        "p_mcnemar": 0.14387
+      },
+      "completed_only": {
+        "n": 125,
+        "retained": 20,
+        "gained": 29,
+        "lost": 17,
+        "net": 12,
+        "p_mcnemar": 0.10381
+      }
+    },
+    "c3585-f3585-oldv -> c3585-f3585-vdistill-noheur": {
+      "all_128": {
+        "retained": 21,
+        "gained": 37,
+        "lost": 17,
+        "net": 20,
+        "p_mcnemar": 0.00907
+      },
+      "completed_only": {
+        "n": 127,
+        "retained": 21,
+        "gained": 37,
+        "lost": 17,
+        "net": 20,
+        "p_mcnemar": 0.00907
+      }
+    },
+    "c3585-f3585-vdistill -> c3585-f3585-vdistill-noheur": {
+      "all_128": {
+        "retained": 33,
+        "gained": 25,
+        "lost": 16,
+        "net": 9,
+        "p_mcnemar": 0.21102
+      },
+      "completed_only": {
+        "n": 124,
+        "retained": 33,
+        "gained": 24,
+        "lost": 16,
+        "net": 8,
+        "p_mcnemar": 0.26819
+      }
+    }
+  },
+  "games": [
+    {
+      "seed": "LGL2V6J28VT5",
+      "incumbent": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "AEONGLASS_BOSS",
+        "failed": false
+      },
+      "compact-loop-3585": {
+        "outcome": "lost",
+        "floor": 45,
+        "act": 2,
+        "last_encounter": "MECHA_KNIGHT_ELITE",
+        "failed": false
+      },
+      "c3585-f3585-oldv": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "AEONGLASS_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-v3585": {
+        "outcome": "lost",
+        "floor": 17,
+        "act": 0,
+        "last_encounter": "CEREMONIAL_BEAST_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "AEONGLASS_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill-noheur": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "AEONGLASS_BOSS",
+        "failed": false
+      }
+    },
+    {
+      "seed": "WWVNTFNQ8H9R",
+      "incumbent": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "KAISER_CRAB_BOSS",
+        "failed": false
+      },
+      "compact-loop-3585": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "AEONGLASS_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-oldv": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "AEONGLASS_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-v3585": {
+        "outcome": "lost",
+        "floor": 17,
+        "act": 0,
+        "last_encounter": "SOUL_FYSH_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "KAISER_CRAB_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill-noheur": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "AEONGLASS_BOSS",
+        "failed": false
+      }
+    },
+    {
+      "seed": "B48QEXEDA3H2",
+      "incumbent": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "THE_INSATIABLE_BOSS",
+        "failed": false
+      },
+      "compact-loop-3585": {
+        "outcome": "lost",
+        "floor": 14,
+        "act": 0,
+        "last_encounter": "BYGONE_EFFIGY_ELITE",
+        "failed": false
+      },
+      "c3585-f3585-oldv": {
+        "outcome": "lost",
+        "floor": 14,
+        "act": 0,
+        "last_encounter": "BYGONE_EFFIGY_ELITE",
+        "failed": false
+      },
+      "c3585-f3585-v3585": {
+        "outcome": "lost",
+        "floor": 31,
+        "act": 1,
+        "last_encounter": "DECIMILLIPEDE_ELITE",
+        "failed": false
+      },
+      "c3585-f3585-vdistill": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "AEONGLASS_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill-noheur": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "AEONGLASS_BOSS",
+        "failed": false
+      }
+    },
+    {
+      "seed": "A1CGYXDE77CK",
+      "incumbent": {
+        "outcome": "lost",
+        "floor": 13,
+        "act": 0,
+        "last_encounter": "FOGMOG_NORMAL",
+        "failed": false
+      },
+      "compact-loop-3585": {
+        "outcome": "lost",
+        "floor": 17,
+        "act": 0,
+        "last_encounter": "THE_KIN_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-oldv": {
+        "outcome": "lost",
+        "floor": 17,
+        "act": 0,
+        "last_encounter": "THE_KIN_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-v3585": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill": {
+        "outcome": "lost",
+        "floor": 23,
+        "act": 1,
+        "last_encounter": "EXOSKELETONS_WEAK",
+        "failed": false
+      },
+      "c3585-f3585-vdistill-noheur": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      }
+    },
+    {
+      "seed": "78ZERED2BZX5",
+      "incumbent": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      },
+      "compact-loop-3585": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-oldv": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "THE_INSATIABLE_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-v3585": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "THE_INSATIABLE_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill-noheur": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      }
+    },
+    {
+      "seed": "YFYNKL7T87JQ",
+      "incumbent": {
+        "outcome": "lost",
+        "floor": 35,
+        "act": 1,
+        "last_encounter": "THE_INSATIABLE_BOSS",
+        "failed": false
+      },
+      "compact-loop-3585": {
+        "outcome": "lost",
+        "floor": 50,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-oldv": {
+        "outcome": "won",
+        "floor": 50,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-v3585": {
+        "outcome": "lost",
+        "floor": 17,
+        "act": 0,
+        "last_encounter": "WATERFALL_GIANT_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill": {
+        "outcome": "lost",
+        "floor": 50,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill-noheur": {
+        "outcome": "lost",
+        "floor": 15,
+        "act": 0,
+        "last_encounter": "PHANTASMAL_GARDENERS_ELITE",
+        "failed": false
+      }
+    },
+    {
+      "seed": "YWL2A49CD7N3",
+      "incumbent": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      },
+      "compact-loop-3585": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-oldv": {
+        "outcome": "lost",
+        "floor": 17,
+        "act": 0,
+        "last_encounter": "WATERFALL_GIANT_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-v3585": {
+        "outcome": "lost",
+        "floor": 17,
+        "act": 0,
+        "last_encounter": "WATERFALL_GIANT_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill-noheur": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      }
+    },
+    {
+      "seed": "CLGHP2XH8XMJ",
+      "incumbent": {
+        "outcome": "lost",
+        "floor": 17,
+        "act": 0,
+        "last_encounter": "CEREMONIAL_BEAST_BOSS",
+        "failed": false
+      },
+      "compact-loop-3585": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-oldv": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-v3585": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "KAISER_CRAB_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill": {
+        "outcome": "lost",
+        "floor": 17,
+        "act": 0,
+        "last_encounter": "CEREMONIAL_BEAST_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill-noheur": {
+        "outcome": "lost",
+        "floor": 23,
+        "act": 1,
+        "last_encounter": "SPINY_TOAD_NORMAL",
+        "failed": false
+      }
+    },
+    {
+      "seed": "41GJWNMHD91X",
+      "incumbent": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "KNOWLEDGE_DEMON_BOSS",
+        "failed": false
+      },
+      "compact-loop-3585": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "KNOWLEDGE_DEMON_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-oldv": {
+        "outcome": "lost",
+        "floor": 27,
+        "act": 1,
+        "last_encounter": "HUNTER_KILLER_NORMAL",
+        "failed": false
+      },
+      "c3585-f3585-v3585": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "KNOWLEDGE_DEMON_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "KNOWLEDGE_DEMON_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill-noheur": {
+        "outcome": "lost",
+        "floor": 45,
+        "act": 2,
+        "last_encounter": "GLOBE_HEAD_NORMAL",
+        "failed": false
+      }
+    },
+    {
+      "seed": "PZXW0QCF9RUY",
+      "incumbent": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      },
+      "compact-loop-3585": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-oldv": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-v3585": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "KNOWLEDGE_DEMON_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill-noheur": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      }
+    },
+    {
+      "seed": "VP46FCHTGHRV",
+      "incumbent": {
+        "outcome": "lost",
+        "floor": 30,
+        "act": 1,
+        "last_encounter": "INFESTED_PRISMS_ELITE",
+        "failed": false
+      },
+      "compact-loop-3585": {
+        "outcome": "lost",
+        "floor": 30,
+        "act": 1,
+        "last_encounter": "INFESTED_PRISMS_ELITE",
+        "failed": false
+      },
+      "c3585-f3585-oldv": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-v3585": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "KAISER_CRAB_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill-noheur": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      }
+    },
+    {
+      "seed": "EMJJKE8SCZJV",
+      "incumbent": {
+        "outcome": "lost",
+        "floor": 9,
+        "act": 0,
+        "last_encounter": "MAWLER_NORMAL",
+        "failed": false
+      },
+      "compact-loop-3585": {
+        "outcome": "lost",
+        "floor": 12,
+        "act": 0,
+        "last_encounter": "SLIMES_NORMAL",
+        "failed": false
+      },
+      "c3585-f3585-oldv": {
+        "outcome": "lost",
+        "floor": 12,
+        "act": 0,
+        "last_encounter": "SLIMES_NORMAL",
+        "failed": false
+      },
+      "c3585-f3585-v3585": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill": {
+        "outcome": "lost",
+        "floor": 13,
+        "act": 0,
+        "last_encounter": "OVERGROWTH_CRAWLERS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill-noheur": {
+        "outcome": "lost",
+        "floor": 17,
+        "act": 0,
+        "last_encounter": "CEREMONIAL_BEAST_BOSS",
+        "failed": false
+      }
+    },
+    {
+      "seed": "F67R7UUJF6QX",
+      "incumbent": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      },
+      "compact-loop-3585": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-oldv": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-v3585": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill-noheur": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      }
+    },
+    {
+      "seed": "04N2AWKGBNHX",
+      "incumbent": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "AEONGLASS_BOSS",
+        "failed": false
+      },
+      "compact-loop-3585": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "AEONGLASS_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-oldv": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "AEONGLASS_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-v3585": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "THE_INSATIABLE_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "AEONGLASS_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill-noheur": {
+        "outcome": "lost",
+        "floor": 29,
+        "act": 1,
+        "last_encounter": "DECIMILLIPEDE_ELITE",
+        "failed": false
+      }
+    },
+    {
+      "seed": "6UVCSJQUJEFU",
+      "incumbent": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      },
+      "compact-loop-3585": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-oldv": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-v3585": {
+        "outcome": "lost",
+        "floor": 17,
+        "act": 0,
+        "last_encounter": "CEREMONIAL_BEAST_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill-noheur": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      }
+    },
+    {
+      "seed": "705Z11VNRPFK",
+      "incumbent": {
+        "outcome": "lost",
+        "floor": 6,
+        "act": 0,
+        "last_encounter": "SEAPUNK_WEAK",
+        "failed": false
+      },
+      "compact-loop-3585": {
+        "outcome": "lost",
+        "floor": 6,
+        "act": 0,
+        "last_encounter": "SEAPUNK_WEAK",
+        "failed": false
+      },
+      "c3585-f3585-oldv": {
+        "outcome": "lost",
+        "floor": 6,
+        "act": 0,
+        "last_encounter": "SEAPUNK_WEAK",
+        "failed": false
+      },
+      "c3585-f3585-v3585": {
+        "outcome": "lost",
+        "floor": 8,
+        "act": 0,
+        "last_encounter": "TERROR_EEL_ELITE",
+        "failed": false
+      },
+      "c3585-f3585-vdistill": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "AEONGLASS_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill-noheur": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "AEONGLASS_BOSS",
+        "failed": false
+      }
+    },
+    {
+      "seed": "932MCKMQ5976",
+      "incumbent": {
+        "outcome": "lost",
+        "floor": 17,
+        "act": 0,
+        "last_encounter": "WATERFALL_GIANT_BOSS",
+        "failed": false
+      },
+      "compact-loop-3585": {
+        "outcome": "lost",
+        "floor": 17,
+        "act": 0,
+        "last_encounter": "WATERFALL_GIANT_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-oldv": {
+        "outcome": "lost",
+        "floor": 17,
+        "act": 0,
+        "last_encounter": "WATERFALL_GIANT_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-v3585": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "THE_INSATIABLE_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "THE_INSATIABLE_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill-noheur": {
+        "outcome": "lost",
+        "floor": 17,
+        "act": 0,
+        "last_encounter": "WATERFALL_GIANT_BOSS",
+        "failed": false
+      }
+    },
+    {
+      "seed": "TH8JSH5DQCEN",
+      "incumbent": {
+        "outcome": "lost",
+        "floor": 17,
+        "act": 0,
+        "last_encounter": "THE_KIN_BOSS",
+        "failed": false
+      },
+      "compact-loop-3585": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-oldv": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "THE_INSATIABLE_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-v3585": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill-noheur": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "THE_INSATIABLE_BOSS",
+        "failed": false
+      }
+    },
+    {
+      "seed": "0SQ9X9H07JX4",
+      "incumbent": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "AEONGLASS_BOSS",
+        "failed": false
+      },
+      "compact-loop-3585": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "AEONGLASS_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-oldv": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "AEONGLASS_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-v3585": {
+        "outcome": "lost",
+        "floor": 28,
+        "act": 1,
+        "last_encounter": "HUNTER_KILLER_NORMAL",
+        "failed": false
+      },
+      "c3585-f3585-vdistill": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "AEONGLASS_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill-noheur": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "AEONGLASS_BOSS",
+        "failed": false
+      }
+    },
+    {
+      "seed": "J6W5C72PTL4K",
+      "incumbent": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      },
+      "compact-loop-3585": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-oldv": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-v3585": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill": {
+        "outcome": "lost",
+        "floor": 46,
+        "act": 2,
+        "last_encounter": "OWL_MAGISTRATE_NORMAL",
+        "failed": false
+      },
+      "c3585-f3585-vdistill-noheur": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      }
+    },
+    {
+      "seed": "AN6M3Q5T50G5",
+      "incumbent": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      },
+      "compact-loop-3585": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-oldv": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-v3585": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill": {
+        "outcome": "lost",
+        "floor": 17,
+        "act": 0,
+        "last_encounter": "LAGAVULIN_MATRIARCH_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill-noheur": {
+        "outcome": "lost",
+        "floor": 7,
+        "act": 0,
+        "last_encounter": "PHANTASMAL_GARDENERS_ELITE",
+        "failed": false
+      }
+    },
+    {
+      "seed": "E9MWNR1CTGJN",
+      "incumbent": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "KNOWLEDGE_DEMON_BOSS",
+        "failed": false
+      },
+      "compact-loop-3585": {
+        "outcome": "lost",
+        "floor": 17,
+        "act": 0,
+        "last_encounter": "SOUL_FYSH_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-oldv": {
+        "outcome": "lost",
+        "floor": 45,
+        "act": 2,
+        "last_encounter": "SOUL_NEXUS_ELITE",
+        "failed": false
+      },
+      "c3585-f3585-v3585": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "KNOWLEDGE_DEMON_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "KNOWLEDGE_DEMON_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill-noheur": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "KNOWLEDGE_DEMON_BOSS",
+        "failed": false
+      }
+    },
+    {
+      "seed": "2AT9NE138873",
+      "incumbent": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "KNOWLEDGE_DEMON_BOSS",
+        "failed": false
+      },
+      "compact-loop-3585": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-oldv": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-v3585": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill": {
+        "outcome": "lost",
+        "floor": 13,
+        "act": 0,
+        "last_encounter": "PHROG_PARASITE_ELITE",
+        "failed": false
+      },
+      "c3585-f3585-vdistill-noheur": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      }
+    },
+    {
+      "seed": "5Y8H7FXPWQ8K",
+      "incumbent": {
+        "outcome": "lost",
+        "floor": 17,
+        "act": 0,
+        "last_encounter": "SOUL_FYSH_BOSS",
+        "failed": false
+      },
+      "compact-loop-3585": {
+        "outcome": "lost",
+        "floor": 17,
+        "act": 0,
+        "last_encounter": "SOUL_FYSH_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-oldv": {
+        "outcome": "lost",
+        "floor": 17,
+        "act": 0,
+        "last_encounter": "SOUL_FYSH_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-v3585": {
+        "outcome": "lost",
+        "floor": 45,
+        "act": 2,
+        "last_encounter": "SOUL_NEXUS_ELITE",
+        "failed": false
+      },
+      "c3585-f3585-vdistill": {
+        "outcome": "lost",
+        "floor": 17,
+        "act": 0,
+        "last_encounter": "SOUL_FYSH_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill-noheur": {
+        "outcome": "lost",
+        "floor": 17,
+        "act": 0,
+        "last_encounter": "SOUL_FYSH_BOSS",
+        "failed": false
+      }
+    },
+    {
+      "seed": "MTXTEWCU7X65",
+      "incumbent": {
+        "outcome": "won",
+        "floor": 50,
+        "act": 2,
+        "last_encounter": "AEONGLASS_BOSS",
+        "failed": false
+      },
+      "compact-loop-3585": {
+        "outcome": "lost",
+        "floor": 50,
+        "act": 2,
+        "last_encounter": "AEONGLASS_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-oldv": {
+        "outcome": "won",
+        "floor": 50,
+        "act": 2,
+        "last_encounter": "AEONGLASS_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-v3585": {
+        "outcome": "lost",
+        "floor": 35,
+        "act": 1,
+        "last_encounter": "KNOWLEDGE_DEMON_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill": {
+        "outcome": "won",
+        "floor": 50,
+        "act": 2,
+        "last_encounter": "AEONGLASS_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill-noheur": {
+        "outcome": "won",
+        "floor": 50,
+        "act": 2,
+        "last_encounter": "AEONGLASS_BOSS",
+        "failed": false
+      }
+    },
+    {
+      "seed": "REC2YX8DVD8N",
+      "incumbent": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "AEONGLASS_BOSS",
+        "failed": false
+      },
+      "compact-loop-3585": {
+        "outcome": "lost",
+        "floor": 17,
+        "act": 0,
+        "last_encounter": "WATERFALL_GIANT_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-oldv": {
+        "outcome": "lost",
+        "floor": 17,
+        "act": 0,
+        "last_encounter": "WATERFALL_GIANT_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-v3585": {
+        "outcome": "won",
+        "floor": 50,
+        "act": 2,
+        "last_encounter": "AEONGLASS_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill": {
+        "outcome": "won",
+        "floor": 50,
+        "act": 2,
+        "last_encounter": "AEONGLASS_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill-noheur": {
+        "outcome": "won",
+        "floor": 50,
+        "act": 2,
+        "last_encounter": "AEONGLASS_BOSS",
+        "failed": false
+      }
+    },
+    {
+      "seed": "CGJFZL8495W2",
+      "incumbent": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      },
+      "compact-loop-3585": {
+        "outcome": "lost",
+        "floor": 30,
+        "act": 1,
+        "last_encounter": "DECIMILLIPEDE_ELITE",
+        "failed": false
+      },
+      "c3585-f3585-oldv": {
+        "outcome": "lost",
+        "floor": 31,
+        "act": 1,
+        "last_encounter": "SLUMBERING_BEETLE_NORMAL",
+        "failed": false
+      },
+      "c3585-f3585-v3585": {
+        "outcome": "lost",
+        "floor": 17,
+        "act": 0,
+        "last_encounter": "SOUL_FYSH_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill-noheur": {
+        "outcome": "lost",
+        "floor": 7,
+        "act": 0,
+        "last_encounter": "PHANTASMAL_GARDENERS_ELITE",
+        "failed": false
+      }
+    },
+    {
+      "seed": "G3ZPHM4QXMYK",
+      "incumbent": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "KNOWLEDGE_DEMON_BOSS",
+        "failed": false
+      },
+      "compact-loop-3585": {
+        "outcome": "lost",
+        "floor": 31,
+        "act": 1,
+        "last_encounter": "ENTOMANCER_ELITE",
+        "failed": false
+      },
+      "c3585-f3585-oldv": {
+        "outcome": "lost",
+        "floor": 30,
+        "act": 1,
+        "last_encounter": "BOWLBUGS_NORMAL",
+        "failed": false
+      },
+      "c3585-f3585-v3585": {
+        "outcome": "lost",
+        "floor": 25,
+        "act": 1,
+        "last_encounter": "INFESTED_PRISMS_ELITE",
+        "failed": false
+      },
+      "c3585-f3585-vdistill": {
+        "outcome": "lost",
+        "floor": 22,
+        "act": 1,
+        "last_encounter": "HUNTER_KILLER_NORMAL",
+        "failed": false
+      },
+      "c3585-f3585-vdistill-noheur": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "AEONGLASS_BOSS",
+        "failed": false
+      }
+    },
+    {
+      "seed": "YYNZQ2KV8UW5",
+      "incumbent": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "THE_INSATIABLE_BOSS",
+        "failed": false
+      },
+      "compact-loop-3585": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "THE_INSATIABLE_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-oldv": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "THE_INSATIABLE_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-v3585": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "THE_INSATIABLE_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "THE_INSATIABLE_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill-noheur": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      }
+    },
+    {
+      "seed": "1L3893EEWAXM",
+      "incumbent": {
+        "outcome": "lost",
+        "floor": 35,
+        "act": 2,
+        "last_encounter": "DEVOTED_SCULPTOR_WEAK",
+        "failed": false
+      },
+      "compact-loop-3585": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-oldv": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-v3585": {
+        "outcome": "lost",
+        "floor": 7,
+        "act": 0,
+        "last_encounter": "BYGONE_EFFIGY_ELITE",
+        "failed": false
+      },
+      "c3585-f3585-vdistill": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill-noheur": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      }
+    },
+    {
+      "seed": "6V5XF7V1PVTT",
+      "incumbent": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "THE_INSATIABLE_BOSS",
+        "failed": false
+      },
+      "compact-loop-3585": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "THE_INSATIABLE_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-oldv": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "AEONGLASS_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-v3585": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "AEONGLASS_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "AEONGLASS_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill-noheur": {
+        "outcome": "lost",
+        "floor": 17,
+        "act": 0,
+        "last_encounter": "THE_KIN_BOSS",
+        "failed": false
+      }
+    },
+    {
+      "seed": "A0ULNCXWMRFU",
+      "incumbent": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "THE_INSATIABLE_BOSS",
+        "failed": false
+      },
+      "compact-loop-3585": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "AEONGLASS_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-oldv": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "AEONGLASS_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-v3585": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "AEONGLASS_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "THE_INSATIABLE_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill-noheur": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "AEONGLASS_BOSS",
+        "failed": false
+      }
+    },
+    {
+      "seed": "SB8F6P5RMJSV",
+      "incumbent": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      },
+      "compact-loop-3585": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-oldv": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-v3585": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill-noheur": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      }
+    },
+    {
+      "seed": "WHY4DU7LLEEW",
+      "incumbent": {
+        "outcome": "lost",
+        "floor": 17,
+        "act": 0,
+        "last_encounter": "WATERFALL_GIANT_BOSS",
+        "failed": false
+      },
+      "compact-loop-3585": {
+        "outcome": "lost",
+        "floor": 17,
+        "act": 0,
+        "last_encounter": "WATERFALL_GIANT_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-oldv": {
+        "outcome": "lost",
+        "floor": 17,
+        "act": 0,
+        "last_encounter": "WATERFALL_GIANT_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-v3585": {
+        "outcome": "lost",
+        "floor": 23,
+        "act": 1,
+        "last_encounter": "THE_OBSCURA_NORMAL",
+        "failed": false
+      },
+      "c3585-f3585-vdistill": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "THE_INSATIABLE_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill-noheur": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      }
+    },
+    {
+      "seed": "H0W3RD22QSHS",
+      "incumbent": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      },
+      "compact-loop-3585": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-oldv": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-v3585": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "THE_INSATIABLE_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill-noheur": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      }
+    },
+    {
+      "seed": "M6KSZJ4XPN4U",
+      "incumbent": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "KAISER_CRAB_BOSS",
+        "failed": false
+      },
+      "compact-loop-3585": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "KAISER_CRAB_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-oldv": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-v3585": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "KAISER_CRAB_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "KAISER_CRAB_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill-noheur": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "KAISER_CRAB_BOSS",
+        "failed": false
+      }
+    },
+    {
+      "seed": "C3MT1X1RQNWV",
+      "incumbent": {
+        "outcome": "lost",
+        "floor": 17,
+        "act": 0,
+        "last_encounter": "THE_KIN_BOSS",
+        "failed": false
+      },
+      "compact-loop-3585": {
+        "outcome": "lost",
+        "floor": 17,
+        "act": 0,
+        "last_encounter": "THE_KIN_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-oldv": {
+        "outcome": "lost",
+        "floor": 17,
+        "act": 0,
+        "last_encounter": "THE_KIN_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-v3585": {
+        "outcome": "lost",
+        "floor": 24,
+        "act": 1,
+        "last_encounter": "ENTOMANCER_ELITE",
+        "failed": false
+      },
+      "c3585-f3585-vdistill": {
+        "outcome": "lost",
+        "floor": 29,
+        "act": 1,
+        "last_encounter": "DECIMILLIPEDE_ELITE",
+        "failed": false
+      },
+      "c3585-f3585-vdistill-noheur": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "KAISER_CRAB_BOSS",
+        "failed": false
+      }
+    },
+    {
+      "seed": "X2145ZSPL4PW",
+      "incumbent": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "ENTOMANCER_ELITE",
+        "failed": false
+      },
+      "compact-loop-3585": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "ENTOMANCER_ELITE",
+        "failed": false
+      },
+      "c3585-f3585-oldv": {
+        "outcome": "lost",
+        "floor": 35,
+        "act": 1,
+        "last_encounter": "KNOWLEDGE_DEMON_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-v3585": {
+        "outcome": "lost",
+        "floor": 44,
+        "act": 2,
+        "last_encounter": "KNIGHTS_ELITE",
+        "failed": false
+      },
+      "c3585-f3585-vdistill": {
+        "outcome": "lost",
+        "floor": 35,
+        "act": 1,
+        "last_encounter": "KNOWLEDGE_DEMON_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill-noheur": {
+        "outcome": "won",
+        "floor": 50,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      }
+    },
+    {
+      "seed": "H4GGRKWNSH70",
+      "incumbent": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      },
+      "compact-loop-3585": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-oldv": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-v3585": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "THE_INSATIABLE_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill-noheur": {
+        "outcome": "lost",
+        "floor": 42,
+        "act": 2,
+        "last_encounter": "SCROLLS_OF_BITING_NORMAL",
+        "failed": false
+      }
+    },
+    {
+      "seed": "8BFQKRPDQRTK",
+      "incumbent": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      },
+      "compact-loop-3585": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-oldv": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-v3585": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "KNOWLEDGE_DEMON_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill-noheur": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      }
+    },
+    {
+      "seed": "F5QUX9CZVQT6",
+      "incumbent": {
+        "outcome": "lost",
+        "floor": 23,
+        "act": 1,
+        "last_encounter": "THE_OBSCURA_NORMAL",
+        "failed": false
+      },
+      "compact-loop-3585": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-oldv": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-v3585": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "THE_INSATIABLE_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill-noheur": {
+        "outcome": "lost",
+        "floor": 17,
+        "act": 0,
+        "last_encounter": "THE_KIN_BOSS",
+        "failed": false
+      }
+    },
+    {
+      "seed": "UUK9B704PETN",
+      "incumbent": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "AEONGLASS_BOSS",
+        "failed": false
+      },
+      "compact-loop-3585": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "AEONGLASS_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-oldv": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "AEONGLASS_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-v3585": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "AEONGLASS_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "AEONGLASS_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill-noheur": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "AEONGLASS_BOSS",
+        "failed": false
+      }
+    },
+    {
+      "seed": "UA7N2R2PUEW0",
+      "incumbent": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      },
+      "compact-loop-3585": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-oldv": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "KAISER_CRAB_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-v3585": {
+        "outcome": "lost",
+        "floor": 46,
+        "act": 2,
+        "last_encounter": "MECHA_KNIGHT_ELITE",
+        "failed": false
+      },
+      "c3585-f3585-vdistill": {
+        "outcome": "lost",
+        "floor": 43,
+        "act": 2,
+        "last_encounter": "KNIGHTS_ELITE",
+        "failed": false
+      },
+      "c3585-f3585-vdistill-noheur": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "KAISER_CRAB_BOSS",
+        "failed": false
+      }
+    },
+    {
+      "seed": "KH6WWXWFSNHK",
+      "incumbent": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "KNOWLEDGE_DEMON_BOSS",
+        "failed": false
+      },
+      "compact-loop-3585": {
+        "outcome": "lost",
+        "floor": 29,
+        "act": 1,
+        "last_encounter": "CHOMPERS_NORMAL",
+        "failed": false
+      },
+      "c3585-f3585-oldv": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-v3585": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill": {
+        "outcome": "lost",
+        "floor": 17,
+        "act": 0,
+        "last_encounter": "CEREMONIAL_BEAST_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill-noheur": {
+        "outcome": "lost",
+        "floor": 17,
+        "act": 0,
+        "last_encounter": "CEREMONIAL_BEAST_BOSS",
+        "failed": false
+      }
+    },
+    {
+      "seed": "RAE08FJ0WMH6",
+      "incumbent": {
+        "outcome": "lost",
+        "floor": 46,
+        "act": 2,
+        "last_encounter": "AXEBOTS_NORMAL",
+        "failed": false
+      },
+      "compact-loop-3585": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-oldv": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-v3585": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill-noheur": {
+        "outcome": "lost",
+        "floor": 17,
+        "act": 0,
+        "last_encounter": "WATERFALL_GIANT_BOSS",
+        "failed": false
+      }
+    },
+    {
+      "seed": "M76QTUL024PC",
+      "incumbent": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      },
+      "compact-loop-3585": {
+        "outcome": "lost",
+        "floor": 15,
+        "act": 0,
+        "last_encounter": "TERROR_EEL_ELITE",
+        "failed": false
+      },
+      "c3585-f3585-oldv": {
+        "outcome": "lost",
+        "floor": 15,
+        "act": 0,
+        "last_encounter": "TERROR_EEL_ELITE",
+        "failed": false
+      },
+      "c3585-f3585-v3585": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "KNOWLEDGE_DEMON_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill": {
+        "outcome": "lost",
+        "floor": 15,
+        "act": 0,
+        "last_encounter": "TERROR_EEL_ELITE",
+        "failed": false
+      },
+      "c3585-f3585-vdistill-noheur": {
+        "outcome": "lost",
+        "floor": 15,
+        "act": 0,
+        "last_encounter": "TERROR_EEL_ELITE",
+        "failed": false
+      }
+    },
+    {
+      "seed": "P72K7GVVJJD9",
+      "incumbent": {
+        "outcome": "lost",
+        "floor": 17,
+        "act": 0,
+        "last_encounter": "THE_KIN_BOSS",
+        "failed": false
+      },
+      "compact-loop-3585": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-oldv": {
+        "outcome": "lost",
+        "floor": 17,
+        "act": 0,
+        "last_encounter": "THE_KIN_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-v3585": {
+        "outcome": "lost",
+        "floor": 17,
+        "act": 0,
+        "last_encounter": "THE_KIN_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill": {
+        "outcome": "lost",
+        "floor": 50,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill-noheur": {
+        "outcome": "lost",
+        "floor": 17,
+        "act": 0,
+        "last_encounter": "THE_KIN_BOSS",
+        "failed": false
+      }
+    },
+    {
+      "seed": "CWTCCJGB5DE9",
+      "incumbent": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      },
+      "compact-loop-3585": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-oldv": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-v3585": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill-noheur": {
+        "outcome": "lost",
+        "floor": 31,
+        "act": 1,
+        "last_encounter": "THE_OBSCURA_NORMAL",
+        "failed": false
+      }
+    },
+    {
+      "seed": "L79WD6B6LR0F",
+      "incumbent": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "KNOWLEDGE_DEMON_BOSS",
+        "failed": false
+      },
+      "compact-loop-3585": {
+        "outcome": "lost",
+        "floor": 27,
+        "act": 1,
+        "last_encounter": "DECIMILLIPEDE_ELITE",
+        "failed": false
+      },
+      "c3585-f3585-oldv": {
+        "outcome": "lost",
+        "floor": 27,
+        "act": 1,
+        "last_encounter": "DECIMILLIPEDE_ELITE",
+        "failed": false
+      },
+      "c3585-f3585-v3585": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "KNOWLEDGE_DEMON_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill-noheur": {
+        "outcome": "lost",
+        "floor": 7,
+        "act": 0,
+        "last_encounter": "PHROG_PARASITE_ELITE",
+        "failed": false
+      }
+    },
+    {
+      "seed": "YDXW30T141DC",
+      "incumbent": {
+        "outcome": "lost",
+        "floor": 7,
+        "act": 0,
+        "last_encounter": "GREMLIN_MERC_NORMAL",
+        "failed": false
+      },
+      "compact-loop-3585": {
+        "outcome": "lost",
+        "floor": 7,
+        "act": 0,
+        "last_encounter": "GREMLIN_MERC_NORMAL",
+        "failed": false
+      },
+      "c3585-f3585-oldv": {
+        "outcome": "lost",
+        "floor": 7,
+        "act": 0,
+        "last_encounter": "GREMLIN_MERC_NORMAL",
+        "failed": false
+      },
+      "c3585-f3585-v3585": {
+        "outcome": "lost",
+        "floor": 29,
+        "act": 1,
+        "last_encounter": "ENTOMANCER_ELITE",
+        "failed": false
+      },
+      "c3585-f3585-vdistill": {
+        "outcome": "lost",
+        "floor": 7,
+        "act": 0,
+        "last_encounter": "GREMLIN_MERC_NORMAL",
+        "failed": false
+      },
+      "c3585-f3585-vdistill-noheur": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      }
+    },
+    {
+      "seed": "0CTRHN2WLF39",
+      "incumbent": {
+        "outcome": "lost",
+        "floor": 27,
+        "act": 1,
+        "last_encounter": "DECIMILLIPEDE_ELITE",
+        "failed": false
+      },
+      "compact-loop-3585": {
+        "outcome": "lost",
+        "floor": 27,
+        "act": 1,
+        "last_encounter": "DECIMILLIPEDE_ELITE",
+        "failed": false
+      },
+      "c3585-f3585-oldv": {
+        "outcome": "lost",
+        "floor": 27,
+        "act": 1,
+        "last_encounter": "DECIMILLIPEDE_ELITE",
+        "failed": false
+      },
+      "c3585-f3585-v3585": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill": {
+        "outcome": "lost",
+        "floor": 17,
+        "act": 0,
+        "last_encounter": "LAGAVULIN_MATRIARCH_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill-noheur": {
+        "outcome": "lost",
+        "floor": 17,
+        "act": 0,
+        "last_encounter": "LAGAVULIN_MATRIARCH_BOSS",
+        "failed": false
+      }
+    },
+    {
+      "seed": "P1JJNQPC6A39",
+      "incumbent": {
+        "outcome": "lost",
+        "floor": 17,
+        "act": 0,
+        "last_encounter": "THE_KIN_BOSS",
+        "failed": false
+      },
+      "compact-loop-3585": {
+        "outcome": "lost",
+        "floor": 29,
+        "act": 1,
+        "last_encounter": "DECIMILLIPEDE_ELITE",
+        "failed": false
+      },
+      "c3585-f3585-oldv": {
+        "outcome": "lost",
+        "floor": 29,
+        "act": 1,
+        "last_encounter": "DECIMILLIPEDE_ELITE",
+        "failed": false
+      },
+      "c3585-f3585-v3585": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill-noheur": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      }
+    },
+    {
+      "seed": "MSDX4BW9LF9E",
+      "incumbent": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      },
+      "compact-loop-3585": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-oldv": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-v3585": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill-noheur": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      }
+    },
+    {
+      "seed": "K598Y7N175HC",
+      "incumbent": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      },
+      "compact-loop-3585": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-oldv": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-v3585": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill-noheur": {
+        "outcome": "lost",
+        "floor": 17,
+        "act": 0,
+        "last_encounter": "SOUL_FYSH_BOSS",
+        "failed": false
+      }
+    },
+    {
+      "seed": "1XWR9TLZL5C8",
+      "incumbent": {
+        "outcome": "lost",
+        "floor": 35,
+        "act": 1,
+        "last_encounter": "THE_INSATIABLE_BOSS",
+        "failed": false
+      },
+      "compact-loop-3585": {
+        "outcome": "lost",
+        "floor": 35,
+        "act": 1,
+        "last_encounter": "THE_INSATIABLE_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-oldv": {
+        "outcome": "lost",
+        "floor": 35,
+        "act": 1,
+        "last_encounter": "THE_INSATIABLE_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-v3585": {
+        "outcome": "lost",
+        "floor": 17,
+        "act": 0,
+        "last_encounter": "VANTOM_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill": {
+        "outcome": "lost",
+        "floor": 35,
+        "act": 1,
+        "last_encounter": "THE_INSATIABLE_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill-noheur": {
+        "outcome": "won",
+        "floor": 50,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      }
+    },
+    {
+      "seed": "ATWWHYKB9D79",
+      "incumbent": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      },
+      "compact-loop-3585": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-oldv": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-v3585": {
+        "outcome": "lost",
+        "floor": 17,
+        "act": 0,
+        "last_encounter": "THE_KIN_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill-noheur": {
+        "outcome": "lost",
+        "floor": 25,
+        "act": 1,
+        "last_encounter": "BOWLBUGS_NORMAL",
+        "failed": false
+      }
+    },
+    {
+      "seed": "YX43FH2ANCZE",
+      "incumbent": {
+        "outcome": "lost",
+        "floor": 24,
+        "act": 1,
+        "last_encounter": "SPINY_TOAD_NORMAL",
+        "failed": false
+      },
+      "compact-loop-3585": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-oldv": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-v3585": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "KAISER_CRAB_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill-noheur": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      }
+    },
+    {
+      "seed": "WA0E9EV2827C",
+      "incumbent": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "AEONGLASS_BOSS",
+        "failed": false
+      },
+      "compact-loop-3585": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "AEONGLASS_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-oldv": {
+        "outcome": "lost",
+        "floor": 25,
+        "act": 1,
+        "last_encounter": "OVICOPTER_NORMAL",
+        "failed": false
+      },
+      "c3585-f3585-v3585": {
+        "outcome": "lost",
+        "floor": 46,
+        "act": 2,
+        "last_encounter": "SOUL_NEXUS_ELITE",
+        "failed": false
+      },
+      "c3585-f3585-vdistill": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "KNOWLEDGE_DEMON_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill-noheur": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "AEONGLASS_BOSS",
+        "failed": false
+      }
+    },
+    {
+      "seed": "C2MXKZT0M228",
+      "incumbent": {
+        "outcome": "lost",
+        "floor": 17,
+        "act": 0,
+        "last_encounter": "SOUL_FYSH_BOSS",
+        "failed": false
+      },
+      "compact-loop-3585": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-oldv": {
+        "outcome": "lost",
+        "floor": 39,
+        "act": 2,
+        "last_encounter": "FROG_KNIGHT_NORMAL",
+        "failed": false
+      },
+      "c3585-f3585-v3585": {
+        "outcome": "lost",
+        "floor": 39,
+        "act": 2,
+        "last_encounter": "FROG_KNIGHT_NORMAL",
+        "failed": false
+      },
+      "c3585-f3585-vdistill": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "KNOWLEDGE_DEMON_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill-noheur": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      }
+    },
+    {
+      "seed": "MYM2U4RDBAX9",
+      "incumbent": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "THE_INSATIABLE_BOSS",
+        "failed": false
+      },
+      "compact-loop-3585": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-oldv": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-v3585": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "THE_INSATIABLE_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill-noheur": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      }
+    },
+    {
+      "seed": "SARJX4P612V4",
+      "incumbent": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "AEONGLASS_BOSS",
+        "failed": false
+      },
+      "compact-loop-3585": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "AEONGLASS_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-oldv": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "AEONGLASS_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-v3585": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "AEONGLASS_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "AEONGLASS_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill-noheur": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "AEONGLASS_BOSS",
+        "failed": false
+      }
+    },
+    {
+      "seed": "Q7VBE5N8Y6PM",
+      "incumbent": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "KAISER_CRAB_BOSS",
+        "failed": false
+      },
+      "compact-loop-3585": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "KAISER_CRAB_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-oldv": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "KAISER_CRAB_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-v3585": {
+        "outcome": "lost",
+        "floor": 25,
+        "act": 1,
+        "last_encounter": "INFESTED_PRISMS_ELITE",
+        "failed": false
+      },
+      "c3585-f3585-vdistill": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill-noheur": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      }
+    },
+    {
+      "seed": "5F8D1LEW1SYY",
+      "incumbent": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      },
+      "compact-loop-3585": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-oldv": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-v3585": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "KNOWLEDGE_DEMON_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "KNOWLEDGE_DEMON_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill-noheur": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      }
+    },
+    {
+      "seed": "FWGYZVJJ1EEJ",
+      "incumbent": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "THE_INSATIABLE_BOSS",
+        "failed": false
+      },
+      "compact-loop-3585": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "THE_INSATIABLE_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-oldv": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-v3585": {
+        "outcome": "lost",
+        "floor": 45,
+        "act": 2,
+        "last_encounter": "SOUL_NEXUS_ELITE",
+        "failed": false
+      },
+      "c3585-f3585-vdistill": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill-noheur": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      }
+    },
+    {
+      "seed": "2GGQ7AW83ZK4",
+      "incumbent": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "AEONGLASS_BOSS",
+        "failed": false
+      },
+      "compact-loop-3585": {
+        "outcome": "lost",
+        "floor": 24,
+        "act": 1,
+        "last_encounter": "INFESTED_PRISMS_ELITE",
+        "failed": false
+      },
+      "c3585-f3585-oldv": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "AEONGLASS_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-v3585": {
+        "outcome": "lost",
+        "floor": 46,
+        "act": 2,
+        "last_encounter": "KNIGHTS_ELITE",
+        "failed": false
+      },
+      "c3585-f3585-vdistill": {
+        "outcome": "lost",
+        "floor": 30,
+        "act": 1,
+        "last_encounter": "ENTOMANCER_ELITE",
+        "failed": false
+      },
+      "c3585-f3585-vdistill-noheur": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "KAISER_CRAB_BOSS",
+        "failed": false
+      }
+    },
+    {
+      "seed": "1CLHQBV903DL",
+      "incumbent": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "THE_INSATIABLE_BOSS",
+        "failed": false
+      },
+      "compact-loop-3585": {
+        "outcome": "lost",
+        "floor": 17,
+        "act": 0,
+        "last_encounter": "WATERFALL_GIANT_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-oldv": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "THE_INSATIABLE_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-v3585": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "THE_INSATIABLE_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill-noheur": {
+        "outcome": "lost",
+        "floor": 45,
+        "act": 2,
+        "last_encounter": "SLIMED_BERSERKER_NORMAL",
+        "failed": false
+      }
+    },
+    {
+      "seed": "GLZKCSMY2PNY",
+      "incumbent": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "KAISER_CRAB_BOSS",
+        "failed": false
+      },
+      "compact-loop-3585": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-oldv": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-v3585": {
+        "outcome": "lost",
+        "floor": 17,
+        "act": 0,
+        "last_encounter": "WATERFALL_GIANT_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill": {
+        "outcome": "lost",
+        "floor": 17,
+        "act": 0,
+        "last_encounter": "WATERFALL_GIANT_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill-noheur": {
+        "outcome": "lost",
+        "floor": 17,
+        "act": 0,
+        "last_encounter": "WATERFALL_GIANT_BOSS",
+        "failed": false
+      }
+    },
+    {
+      "seed": "S17491RL3B3J",
+      "incumbent": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      },
+      "compact-loop-3585": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-oldv": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "KNOWLEDGE_DEMON_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-v3585": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill-noheur": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      }
+    },
+    {
+      "seed": "9VM0XKSM7G3W",
+      "incumbent": {
+        "outcome": "lost",
+        "floor": 30,
+        "act": 1,
+        "last_encounter": "MYTES_NORMAL",
+        "failed": false
+      },
+      "compact-loop-3585": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "AEONGLASS_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-oldv": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "AEONGLASS_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-v3585": {
+        "outcome": "lost",
+        "floor": 46,
+        "act": 2,
+        "last_encounter": "OWL_MAGISTRATE_NORMAL",
+        "failed": false
+      },
+      "c3585-f3585-vdistill": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "AEONGLASS_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill-noheur": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "KAISER_CRAB_BOSS",
+        "failed": false
+      }
+    },
+    {
+      "seed": "UT1C1NHK3YWW",
+      "incumbent": {
+        "outcome": "lost",
+        "floor": 43,
+        "act": 2,
+        "last_encounter": "KNIGHTS_ELITE",
+        "failed": false
+      },
+      "compact-loop-3585": {
+        "outcome": "lost",
+        "floor": 17,
+        "act": 0,
+        "last_encounter": "CEREMONIAL_BEAST_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-oldv": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-v3585": {
+        "outcome": "lost",
+        "floor": 12,
+        "act": 0,
+        "last_encounter": "BYRDONIS_ELITE",
+        "failed": false
+      },
+      "c3585-f3585-vdistill": {
+        "outcome": "lost",
+        "floor": 29,
+        "act": 1,
+        "last_encounter": "EXOSKELETONS_NORMAL",
+        "failed": false
+      },
+      "c3585-f3585-vdistill-noheur": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "KAISER_CRAB_BOSS",
+        "failed": false
+      }
+    },
+    {
+      "seed": "P04V22HB666Q",
+      "incumbent": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      },
+      "compact-loop-3585": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-oldv": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-v3585": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill-noheur": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      }
+    },
+    {
+      "seed": "8YJ664892NZQ",
+      "incumbent": {
+        "outcome": "lost",
+        "floor": 17,
+        "act": 0,
+        "last_encounter": "LAGAVULIN_MATRIARCH_BOSS",
+        "failed": false
+      },
+      "compact-loop-3585": {
+        "outcome": "lost",
+        "floor": 17,
+        "act": 0,
+        "last_encounter": "LAGAVULIN_MATRIARCH_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-oldv": {
+        "outcome": "lost",
+        "floor": 17,
+        "act": 0,
+        "last_encounter": "LAGAVULIN_MATRIARCH_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-v3585": {
+        "outcome": "lost",
+        "floor": 11,
+        "act": 0,
+        "last_encounter": "PHANTASMAL_GARDENERS_ELITE",
+        "failed": false
+      },
+      "c3585-f3585-vdistill": {
+        "outcome": "lost",
+        "floor": 17,
+        "act": 0,
+        "last_encounter": "LAGAVULIN_MATRIARCH_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill-noheur": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      }
+    },
+    {
+      "seed": "L0C68RZN8DTW",
+      "incumbent": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      },
+      "compact-loop-3585": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-oldv": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-v3585": {
+        "outcome": "won",
+        "floor": 50,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill": {
+        "outcome": "won",
+        "floor": 50,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill-noheur": {
+        "outcome": "won",
+        "floor": 50,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      }
+    },
+    {
+      "seed": "5YSJCUQL4VLW",
+      "incumbent": {
+        "outcome": "lost",
+        "floor": 27,
+        "act": 1,
+        "last_encounter": "INFESTED_PRISMS_ELITE",
+        "failed": false
+      },
+      "compact-loop-3585": {
+        "outcome": "lost",
+        "floor": 27,
+        "act": 1,
+        "last_encounter": "INFESTED_PRISMS_ELITE",
+        "failed": false
+      },
+      "c3585-f3585-oldv": {
+        "outcome": "lost",
+        "floor": 27,
+        "act": 1,
+        "last_encounter": "INFESTED_PRISMS_ELITE",
+        "failed": false
+      },
+      "c3585-f3585-v3585": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill-noheur": {
+        "outcome": "lost",
+        "floor": 17,
+        "act": 0,
+        "last_encounter": "LAGAVULIN_MATRIARCH_BOSS",
+        "failed": false
+      }
+    },
+    {
+      "seed": "Z5V1C8QC83VQ",
+      "incumbent": {
+        "outcome": "lost",
+        "floor": 23,
+        "act": 1,
+        "last_encounter": "THE_OBSCURA_NORMAL",
+        "failed": false
+      },
+      "compact-loop-3585": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-oldv": {
+        "outcome": "lost",
+        "floor": 35,
+        "act": 2,
+        "last_encounter": "DEVOTED_SCULPTOR_WEAK",
+        "failed": false
+      },
+      "c3585-f3585-v3585": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill-noheur": {
+        "outcome": "failed",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": true
+      }
+    },
+    {
+      "seed": "1B5NNRV5FDVF",
+      "incumbent": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      },
+      "compact-loop-3585": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-oldv": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "THE_INSATIABLE_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-v3585": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill-noheur": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      }
+    },
+    {
+      "seed": "EY63DHSUYH95",
+      "incumbent": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "KAISER_CRAB_BOSS",
+        "failed": false
+      },
+      "compact-loop-3585": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "KAISER_CRAB_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-oldv": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-v3585": {
+        "outcome": "lost",
+        "floor": 35,
+        "act": 1,
+        "last_encounter": "KAISER_CRAB_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill": {
+        "outcome": "won",
+        "floor": 50,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill-noheur": {
+        "outcome": "won",
+        "floor": 50,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      }
+    },
+    {
+      "seed": "YBD0UFBHJKGL",
+      "incumbent": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      },
+      "compact-loop-3585": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-oldv": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-v3585": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "KAISER_CRAB_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "KAISER_CRAB_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill-noheur": {
+        "outcome": "lost",
+        "floor": 17,
+        "act": 0,
+        "last_encounter": "THE_KIN_BOSS",
+        "failed": false
+      }
+    },
+    {
+      "seed": "U3QXHZHJY7CZ",
+      "incumbent": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      },
+      "compact-loop-3585": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-oldv": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-v3585": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill-noheur": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      }
+    },
+    {
+      "seed": "CGWUYX17HAKE",
+      "incumbent": {
+        "outcome": "lost",
+        "floor": 6,
+        "act": 0,
+        "last_encounter": "TWO_TAILED_RATS_NORMAL",
+        "failed": false
+      },
+      "compact-loop-3585": {
+        "outcome": "lost",
+        "floor": 4,
+        "act": 0,
+        "last_encounter": "SLUDGE_SPINNER_WEAK",
+        "failed": false
+      },
+      "c3585-f3585-oldv": {
+        "outcome": "lost",
+        "floor": 4,
+        "act": 0,
+        "last_encounter": "SLUDGE_SPINNER_WEAK",
+        "failed": false
+      },
+      "c3585-f3585-v3585": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "AEONGLASS_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "KAISER_CRAB_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill-noheur": {
+        "outcome": "lost",
+        "floor": 17,
+        "act": 0,
+        "last_encounter": "SOUL_FYSH_BOSS",
+        "failed": false
+      }
+    },
+    {
+      "seed": "R3X9PPZV0EZ5",
+      "incumbent": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "KAISER_CRAB_BOSS",
+        "failed": false
+      },
+      "compact-loop-3585": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "KAISER_CRAB_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-oldv": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "KAISER_CRAB_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-v3585": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "KAISER_CRAB_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "KAISER_CRAB_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill-noheur": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      }
+    },
+    {
+      "seed": "9H464MHJKG6L",
+      "incumbent": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      },
+      "compact-loop-3585": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-oldv": {
+        "outcome": "lost",
+        "floor": 46,
+        "act": 2,
+        "last_encounter": "GLOBE_HEAD_NORMAL",
+        "failed": false
+      },
+      "c3585-f3585-v3585": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "KAISER_CRAB_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill-noheur": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      }
+    },
+    {
+      "seed": "58F3U5QKZ42Z",
+      "incumbent": {
+        "outcome": "lost",
+        "floor": 15,
+        "act": 0,
+        "last_encounter": "MAWLER_NORMAL",
+        "failed": false
+      },
+      "compact-loop-3585": {
+        "outcome": "lost",
+        "floor": 17,
+        "act": 0,
+        "last_encounter": "CEREMONIAL_BEAST_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-oldv": {
+        "outcome": "lost",
+        "floor": 17,
+        "act": 0,
+        "last_encounter": "CEREMONIAL_BEAST_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-v3585": {
+        "outcome": "lost",
+        "floor": 14,
+        "act": 0,
+        "last_encounter": "BYGONE_EFFIGY_ELITE",
+        "failed": false
+      },
+      "c3585-f3585-vdistill": {
+        "outcome": "won",
+        "floor": 50,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill-noheur": {
+        "outcome": "won",
+        "floor": 50,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      }
+    },
+    {
+      "seed": "PNM09388J79E",
+      "incumbent": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      },
+      "compact-loop-3585": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-oldv": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-v3585": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill": {
+        "outcome": "failed",
+        "floor": 44,
+        "act": 2,
+        "last_encounter": "SLIMED_BERSERKER_NORMAL",
+        "failed": true
+      },
+      "c3585-f3585-vdistill-noheur": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      }
+    },
+    {
+      "seed": "SM19FUHY0484",
+      "incumbent": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "THE_INSATIABLE_BOSS",
+        "failed": false
+      },
+      "compact-loop-3585": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-oldv": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-v3585": {
+        "outcome": "lost",
+        "floor": 47,
+        "act": 2,
+        "last_encounter": "SOUL_NEXUS_ELITE",
+        "failed": false
+      },
+      "c3585-f3585-vdistill": {
+        "outcome": "won",
+        "floor": 50,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill-noheur": {
+        "outcome": "won",
+        "floor": 50,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      }
+    },
+    {
+      "seed": "W9GJZUDHNLAL",
+      "incumbent": {
+        "outcome": "lost",
+        "floor": 9,
+        "act": 0,
+        "last_encounter": "SEAPUNK_NORMAL",
+        "failed": false
+      },
+      "compact-loop-3585": {
+        "outcome": "lost",
+        "floor": 9,
+        "act": 0,
+        "last_encounter": "SEAPUNK_NORMAL",
+        "failed": false
+      },
+      "c3585-f3585-oldv": {
+        "outcome": "lost",
+        "floor": 9,
+        "act": 0,
+        "last_encounter": "SEAPUNK_NORMAL",
+        "failed": false
+      },
+      "c3585-f3585-v3585": {
+        "outcome": "lost",
+        "floor": 50,
+        "act": 2,
+        "last_encounter": "AEONGLASS_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill": {
+        "outcome": "lost",
+        "floor": 35,
+        "act": 1,
+        "last_encounter": "KNOWLEDGE_DEMON_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill-noheur": {
+        "outcome": "lost",
+        "floor": 17,
+        "act": 0,
+        "last_encounter": "LAGAVULIN_MATRIARCH_BOSS",
+        "failed": false
+      }
+    },
+    {
+      "seed": "6SJ4KA8N0UBY",
+      "incumbent": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      },
+      "compact-loop-3585": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-oldv": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-v3585": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill-noheur": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      }
+    },
+    {
+      "seed": "9EZC4B47MBDE",
+      "incumbent": {
+        "outcome": "lost",
+        "floor": 23,
+        "act": 1,
+        "last_encounter": "OVICOPTER_NORMAL",
+        "failed": false
+      },
+      "compact-loop-3585": {
+        "outcome": "lost",
+        "floor": 17,
+        "act": 0,
+        "last_encounter": "WATERFALL_GIANT_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-oldv": {
+        "outcome": "lost",
+        "floor": 24,
+        "act": 1,
+        "last_encounter": "SPINY_TOAD_NORMAL",
+        "failed": false
+      },
+      "c3585-f3585-v3585": {
+        "outcome": "lost",
+        "floor": 17,
+        "act": 0,
+        "last_encounter": "WATERFALL_GIANT_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill": {
+        "outcome": "lost",
+        "floor": 25,
+        "act": 1,
+        "last_encounter": "OVICOPTER_NORMAL",
+        "failed": false
+      },
+      "c3585-f3585-vdistill-noheur": {
+        "outcome": "lost",
+        "floor": 17,
+        "act": 0,
+        "last_encounter": "WATERFALL_GIANT_BOSS",
+        "failed": false
+      }
+    },
+    {
+      "seed": "3TSFR0QZ21Y3",
+      "incumbent": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "AEONGLASS_BOSS",
+        "failed": false
+      },
+      "compact-loop-3585": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "THE_INSATIABLE_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-oldv": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "THE_INSATIABLE_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-v3585": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "AEONGLASS_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "AEONGLASS_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill-noheur": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "AEONGLASS_BOSS",
+        "failed": false
+      }
+    },
+    {
+      "seed": "7E7QA0LJQH0L",
+      "incumbent": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "KNOWLEDGE_DEMON_BOSS",
+        "failed": false
+      },
+      "compact-loop-3585": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-oldv": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-v3585": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill-noheur": {
+        "outcome": "lost",
+        "floor": 25,
+        "act": 1,
+        "last_encounter": "ENTOMANCER_ELITE",
+        "failed": false
+      }
+    },
+    {
+      "seed": "Z55K1XVJDJ8N",
+      "incumbent": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "KAISER_CRAB_BOSS",
+        "failed": false
+      },
+      "compact-loop-3585": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-oldv": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-v3585": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "KAISER_CRAB_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill-noheur": {
+        "outcome": "lost",
+        "floor": 17,
+        "act": 0,
+        "last_encounter": "CEREMONIAL_BEAST_BOSS",
+        "failed": false
+      }
+    },
+    {
+      "seed": "4BU892XDBEWP",
+      "incumbent": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      },
+      "compact-loop-3585": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-oldv": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-v3585": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "KNOWLEDGE_DEMON_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill-noheur": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      }
+    },
+    {
+      "seed": "X6DX7MBVFRUU",
+      "incumbent": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "THE_INSATIABLE_BOSS",
+        "failed": false
+      },
+      "compact-loop-3585": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-oldv": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-v3585": {
+        "outcome": "lost",
+        "floor": 30,
+        "act": 1,
+        "last_encounter": "DECIMILLIPEDE_ELITE",
+        "failed": false
+      },
+      "c3585-f3585-vdistill": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill-noheur": {
+        "outcome": "lost",
+        "floor": 17,
+        "act": 0,
+        "last_encounter": "CEREMONIAL_BEAST_BOSS",
+        "failed": false
+      }
+    },
+    {
+      "seed": "1B2LFSDQEMGV",
+      "incumbent": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      },
+      "compact-loop-3585": {
+        "outcome": "lost",
+        "floor": 30,
+        "act": 1,
+        "last_encounter": "DECIMILLIPEDE_ELITE",
+        "failed": false
+      },
+      "c3585-f3585-oldv": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-v3585": {
+        "outcome": "lost",
+        "floor": 46,
+        "act": 2,
+        "last_encounter": "MECHA_KNIGHT_ELITE",
+        "failed": false
+      },
+      "c3585-f3585-vdistill": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill-noheur": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      }
+    },
+    {
+      "seed": "ABWRC31KEGXN",
+      "incumbent": {
+        "outcome": "lost",
+        "floor": 22,
+        "act": 1,
+        "last_encounter": "HUNTER_KILLER_NORMAL",
+        "failed": false
+      },
+      "compact-loop-3585": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "AEONGLASS_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-oldv": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "AEONGLASS_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-v3585": {
+        "outcome": "failed",
+        "floor": 19,
+        "act": 1,
+        "last_encounter": "EXOSKELETONS_WEAK",
+        "failed": true
+      },
+      "c3585-f3585-vdistill": {
+        "outcome": "failed",
+        "floor": 19,
+        "act": 1,
+        "last_encounter": "EXOSKELETONS_WEAK",
+        "failed": true
+      },
+      "c3585-f3585-vdistill-noheur": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "KNOWLEDGE_DEMON_BOSS",
+        "failed": false
+      }
+    },
+    {
+      "seed": "FGKEK83EDBKP",
+      "incumbent": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "KAISER_CRAB_BOSS",
+        "failed": false
+      },
+      "compact-loop-3585": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-oldv": {
+        "outcome": "lost",
+        "floor": 45,
+        "act": 2,
+        "last_encounter": "SOUL_NEXUS_ELITE",
+        "failed": false
+      },
+      "c3585-f3585-v3585": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "KAISER_CRAB_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "KAISER_CRAB_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill-noheur": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      }
+    },
+    {
+      "seed": "8B43JTHXHNJU",
+      "incumbent": {
+        "outcome": "won",
+        "floor": 50,
+        "act": 2,
+        "last_encounter": "AEONGLASS_BOSS",
+        "failed": false
+      },
+      "compact-loop-3585": {
+        "outcome": "won",
+        "floor": 50,
+        "act": 2,
+        "last_encounter": "AEONGLASS_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-oldv": {
+        "outcome": "won",
+        "floor": 50,
+        "act": 2,
+        "last_encounter": "AEONGLASS_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-v3585": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "KNOWLEDGE_DEMON_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill": {
+        "outcome": "won",
+        "floor": 50,
+        "act": 2,
+        "last_encounter": "AEONGLASS_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill-noheur": {
+        "outcome": "won",
+        "floor": 50,
+        "act": 2,
+        "last_encounter": "AEONGLASS_BOSS",
+        "failed": false
+      }
+    },
+    {
+      "seed": "CHTSRYKRFJ6V",
+      "incumbent": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      },
+      "compact-loop-3585": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-oldv": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-v3585": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "KAISER_CRAB_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill-noheur": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      }
+    },
+    {
+      "seed": "DCZS8FCUKHUZ",
+      "incumbent": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      },
+      "compact-loop-3585": {
+        "outcome": "lost",
+        "floor": 17,
+        "act": 0,
+        "last_encounter": "WATERFALL_GIANT_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-oldv": {
+        "outcome": "lost",
+        "floor": 17,
+        "act": 0,
+        "last_encounter": "WATERFALL_GIANT_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-v3585": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill-noheur": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      }
+    },
+    {
+      "seed": "C93KRGCVGMPF",
+      "incumbent": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "THE_INSATIABLE_BOSS",
+        "failed": false
+      },
+      "compact-loop-3585": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "THE_INSATIABLE_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-oldv": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "THE_INSATIABLE_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-v3585": {
+        "outcome": "lost",
+        "floor": 28,
+        "act": 1,
+        "last_encounter": "DECIMILLIPEDE_ELITE",
+        "failed": false
+      },
+      "c3585-f3585-vdistill": {
+        "outcome": "lost",
+        "floor": 17,
+        "act": 0,
+        "last_encounter": "WATERFALL_GIANT_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill-noheur": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "AEONGLASS_BOSS",
+        "failed": false
+      }
+    },
+    {
+      "seed": "8GQGJYBGKD82",
+      "incumbent": {
+        "outcome": "won",
+        "floor": 50,
+        "act": 2,
+        "last_encounter": "AEONGLASS_BOSS",
+        "failed": false
+      },
+      "compact-loop-3585": {
+        "outcome": "lost",
+        "floor": 17,
+        "act": 0,
+        "last_encounter": "VANTOM_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-oldv": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "AEONGLASS_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-v3585": {
+        "outcome": "lost",
+        "floor": 17,
+        "act": 0,
+        "last_encounter": "VANTOM_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill": {
+        "outcome": "won",
+        "floor": 50,
+        "act": 2,
+        "last_encounter": "AEONGLASS_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill-noheur": {
+        "outcome": "won",
+        "floor": 50,
+        "act": 2,
+        "last_encounter": "AEONGLASS_BOSS",
+        "failed": false
+      }
+    },
+    {
+      "seed": "ZPPRC558GMVL",
+      "incumbent": {
+        "outcome": "lost",
+        "floor": 17,
+        "act": 0,
+        "last_encounter": "SOUL_FYSH_BOSS",
+        "failed": false
+      },
+      "compact-loop-3585": {
+        "outcome": "lost",
+        "floor": 17,
+        "act": 0,
+        "last_encounter": "SOUL_FYSH_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-oldv": {
+        "outcome": "lost",
+        "floor": 17,
+        "act": 0,
+        "last_encounter": "SOUL_FYSH_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-v3585": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "THE_INSATIABLE_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "THE_INSATIABLE_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill-noheur": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      }
+    },
+    {
+      "seed": "Z4B43N8TNMZZ",
+      "incumbent": {
+        "outcome": "lost",
+        "floor": 13,
+        "act": 0,
+        "last_encounter": "FLYCONID_NORMAL",
+        "failed": false
+      },
+      "compact-loop-3585": {
+        "outcome": "lost",
+        "floor": 30,
+        "act": 1,
+        "last_encounter": "SLUMBERING_BEETLE_NORMAL",
+        "failed": false
+      },
+      "c3585-f3585-oldv": {
+        "outcome": "lost",
+        "floor": 30,
+        "act": 1,
+        "last_encounter": "SLUMBERING_BEETLE_NORMAL",
+        "failed": false
+      },
+      "c3585-f3585-v3585": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "THE_INSATIABLE_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill-noheur": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      }
+    },
+    {
+      "seed": "DT6KHMWYGCYE",
+      "incumbent": {
+        "outcome": "lost",
+        "floor": 29,
+        "act": 1,
+        "last_encounter": "SLUMBERING_BEETLE_NORMAL",
+        "failed": false
+      },
+      "compact-loop-3585": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "AEONGLASS_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-oldv": {
+        "outcome": "lost",
+        "floor": 31,
+        "act": 1,
+        "last_encounter": "BOWLBUGS_NORMAL",
+        "failed": false
+      },
+      "c3585-f3585-v3585": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "THE_INSATIABLE_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill": {
+        "outcome": "lost",
+        "floor": 17,
+        "act": 0,
+        "last_encounter": "WATERFALL_GIANT_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill-noheur": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "AEONGLASS_BOSS",
+        "failed": false
+      }
+    },
+    {
+      "seed": "KMENU4JHMAY1",
+      "incumbent": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "THE_INSATIABLE_BOSS",
+        "failed": false
+      },
+      "compact-loop-3585": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "AEONGLASS_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-oldv": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "THE_INSATIABLE_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-v3585": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "AEONGLASS_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill": {
+        "outcome": "lost",
+        "floor": 17,
+        "act": 0,
+        "last_encounter": "CEREMONIAL_BEAST_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill-noheur": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "AEONGLASS_BOSS",
+        "failed": false
+      }
+    },
+    {
+      "seed": "T2A6USS4WBSB",
+      "incumbent": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      },
+      "compact-loop-3585": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-oldv": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-v3585": {
+        "outcome": "lost",
+        "floor": 17,
+        "act": 0,
+        "last_encounter": "THE_KIN_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill-noheur": {
+        "outcome": "lost",
+        "floor": 17,
+        "act": 0,
+        "last_encounter": "THE_KIN_BOSS",
+        "failed": false
+      }
+    },
+    {
+      "seed": "U1608E1ZCRF8",
+      "incumbent": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      },
+      "compact-loop-3585": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-oldv": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-v3585": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "KAISER_CRAB_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "KAISER_CRAB_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill-noheur": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "KAISER_CRAB_BOSS",
+        "failed": false
+      }
+    },
+    {
+      "seed": "67T1Y8GUV2V5",
+      "incumbent": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      },
+      "compact-loop-3585": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-oldv": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-v3585": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill-noheur": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      }
+    },
+    {
+      "seed": "EJ9KZWBPAEFA",
+      "incumbent": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "THE_INSATIABLE_BOSS",
+        "failed": false
+      },
+      "compact-loop-3585": {
+        "outcome": "lost",
+        "floor": 12,
+        "act": 0,
+        "last_encounter": "RUBY_RAIDERS_NORMAL",
+        "failed": false
+      },
+      "c3585-f3585-oldv": {
+        "outcome": "lost",
+        "floor": 12,
+        "act": 0,
+        "last_encounter": "RUBY_RAIDERS_NORMAL",
+        "failed": false
+      },
+      "c3585-f3585-v3585": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "THE_INSATIABLE_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill": {
+        "outcome": "lost",
+        "floor": 17,
+        "act": 0,
+        "last_encounter": "VANTOM_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill-noheur": {
+        "outcome": "lost",
+        "floor": 17,
+        "act": 0,
+        "last_encounter": "VANTOM_BOSS",
+        "failed": false
+      }
+    },
+    {
+      "seed": "371C4YY5X8FA",
+      "incumbent": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "KAISER_CRAB_BOSS",
+        "failed": false
+      },
+      "compact-loop-3585": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-oldv": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-v3585": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "KAISER_CRAB_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill-noheur": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      }
+    },
+    {
+      "seed": "57X7JL70DN58",
+      "incumbent": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      },
+      "compact-loop-3585": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-oldv": {
+        "outcome": "lost",
+        "floor": 17,
+        "act": 0,
+        "last_encounter": "THE_KIN_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-v3585": {
+        "outcome": "lost",
+        "floor": 11,
+        "act": 0,
+        "last_encounter": "RUBY_RAIDERS_NORMAL",
+        "failed": false
+      },
+      "c3585-f3585-vdistill": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill-noheur": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "KNOWLEDGE_DEMON_BOSS",
+        "failed": false
+      }
+    },
+    {
+      "seed": "HCJ79EPVXZJ4",
+      "incumbent": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      },
+      "compact-loop-3585": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "THE_INSATIABLE_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-oldv": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "THE_INSATIABLE_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-v3585": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "THE_INSATIABLE_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill-noheur": {
+        "outcome": "lost",
+        "floor": 9,
+        "act": 0,
+        "last_encounter": "PHROG_PARASITE_ELITE",
+        "failed": false
+      }
+    },
+    {
+      "seed": "RP0RA2JQCB4A",
+      "incumbent": {
+        "outcome": "lost",
+        "floor": 23,
+        "act": 1,
+        "last_encounter": "EXOSKELETONS_NORMAL",
+        "failed": false
+      },
+      "compact-loop-3585": {
+        "outcome": "lost",
+        "floor": 25,
+        "act": 1,
+        "last_encounter": "MYTES_NORMAL",
+        "failed": false
+      },
+      "c3585-f3585-oldv": {
+        "outcome": "lost",
+        "floor": 25,
+        "act": 1,
+        "last_encounter": "MYTES_NORMAL",
+        "failed": false
+      },
+      "c3585-f3585-v3585": {
+        "outcome": "lost",
+        "floor": 17,
+        "act": 0,
+        "last_encounter": "WATERFALL_GIANT_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "KNOWLEDGE_DEMON_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill-noheur": {
+        "outcome": "lost",
+        "floor": 25,
+        "act": 1,
+        "last_encounter": "EXOSKELETONS_NORMAL",
+        "failed": false
+      }
+    },
+    {
+      "seed": "ECSJF457Z55A",
+      "incumbent": {
+        "outcome": "lost",
+        "floor": 17,
+        "act": 0,
+        "last_encounter": "SOUL_FYSH_BOSS",
+        "failed": false
+      },
+      "compact-loop-3585": {
+        "outcome": "lost",
+        "floor": 17,
+        "act": 0,
+        "last_encounter": "SOUL_FYSH_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-oldv": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "AEONGLASS_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-v3585": {
+        "outcome": "lost",
+        "floor": 17,
+        "act": 0,
+        "last_encounter": "SOUL_FYSH_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "KAISER_CRAB_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill-noheur": {
+        "outcome": "lost",
+        "floor": 9,
+        "act": 0,
+        "last_encounter": "PHANTASMAL_GARDENERS_ELITE",
+        "failed": false
+      }
+    },
+    {
+      "seed": "GCNDVSE1FKV7",
+      "incumbent": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "THE_INSATIABLE_BOSS",
+        "failed": false
+      },
+      "compact-loop-3585": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-oldv": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-v3585": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill": {
+        "outcome": "lost",
+        "floor": 31,
+        "act": 1,
+        "last_encounter": "SLUMBERING_BEETLE_NORMAL",
+        "failed": false
+      },
+      "c3585-f3585-vdistill-noheur": {
+        "outcome": "lost",
+        "floor": 17,
+        "act": 0,
+        "last_encounter": "CEREMONIAL_BEAST_BOSS",
+        "failed": false
+      }
+    },
+    {
+      "seed": "UH9DKLWXYW84",
+      "incumbent": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      },
+      "compact-loop-3585": {
+        "outcome": "lost",
+        "floor": 31,
+        "act": 1,
+        "last_encounter": "DECIMILLIPEDE_ELITE",
+        "failed": false
+      },
+      "c3585-f3585-oldv": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-v3585": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill": {
+        "outcome": "lost",
+        "floor": 45,
+        "act": 2,
+        "last_encounter": "AXEBOTS_NORMAL",
+        "failed": false
+      },
+      "c3585-f3585-vdistill-noheur": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      }
+    },
+    {
+      "seed": "S84R172TC1D9",
+      "incumbent": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      },
+      "compact-loop-3585": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-oldv": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-v3585": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "THE_INSATIABLE_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill-noheur": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      }
+    },
+    {
+      "seed": "144WAB06299A",
+      "incumbent": {
+        "outcome": "lost",
+        "floor": 12,
+        "act": 0,
+        "last_encounter": "SEAPUNK_NORMAL",
+        "failed": false
+      },
+      "compact-loop-3585": {
+        "outcome": "lost",
+        "floor": 15,
+        "act": 0,
+        "last_encounter": "TERROR_EEL_ELITE",
+        "failed": false
+      },
+      "c3585-f3585-oldv": {
+        "outcome": "lost",
+        "floor": 12,
+        "act": 0,
+        "last_encounter": "SEAPUNK_NORMAL",
+        "failed": false
+      },
+      "c3585-f3585-v3585": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill-noheur": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      }
+    },
+    {
+      "seed": "HWRDMXY4F946",
+      "incumbent": {
+        "outcome": "lost",
+        "floor": 24,
+        "act": 1,
+        "last_encounter": "INFESTED_PRISMS_ELITE",
+        "failed": false
+      },
+      "compact-loop-3585": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "THE_INSATIABLE_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-oldv": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "THE_INSATIABLE_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-v3585": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "THE_INSATIABLE_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill-noheur": {
+        "outcome": "lost",
+        "floor": 24,
+        "act": 1,
+        "last_encounter": "MYTES_NORMAL",
+        "failed": false
+      }
+    },
+    {
+      "seed": "F9MRFTRW10C4",
+      "incumbent": {
+        "outcome": "lost",
+        "floor": 7,
+        "act": 0,
+        "last_encounter": "TWO_TAILED_RATS_NORMAL",
+        "failed": false
+      },
+      "compact-loop-3585": {
+        "outcome": "lost",
+        "floor": 7,
+        "act": 0,
+        "last_encounter": "TWO_TAILED_RATS_NORMAL",
+        "failed": false
+      },
+      "c3585-f3585-oldv": {
+        "outcome": "lost",
+        "floor": 7,
+        "act": 0,
+        "last_encounter": "TWO_TAILED_RATS_NORMAL",
+        "failed": false
+      },
+      "c3585-f3585-v3585": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill": {
+        "outcome": "lost",
+        "floor": 7,
+        "act": 0,
+        "last_encounter": "TWO_TAILED_RATS_NORMAL",
+        "failed": false
+      },
+      "c3585-f3585-vdistill-noheur": {
+        "outcome": "lost",
+        "floor": 7,
+        "act": 0,
+        "last_encounter": "TWO_TAILED_RATS_NORMAL",
+        "failed": false
+      }
+    },
+    {
+      "seed": "KMR7HUPQSRAZ",
+      "incumbent": {
+        "outcome": "lost",
+        "floor": 17,
+        "act": 0,
+        "last_encounter": "VANTOM_BOSS",
+        "failed": false
+      },
+      "compact-loop-3585": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "AEONGLASS_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-oldv": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "KAISER_CRAB_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-v3585": {
+        "outcome": "lost",
+        "floor": 17,
+        "act": 0,
+        "last_encounter": "VANTOM_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill": {
+        "outcome": "failed",
+        "floor": 31,
+        "act": 1,
+        "last_encounter": "SLUMBERING_BEETLE_NORMAL",
+        "failed": true
+      },
+      "c3585-f3585-vdistill-noheur": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "AEONGLASS_BOSS",
+        "failed": false
+      }
+    },
+    {
+      "seed": "V2ZTF2TCSDSK",
+      "incumbent": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "AEONGLASS_BOSS",
+        "failed": false
+      },
+      "compact-loop-3585": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "KAISER_CRAB_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-oldv": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "KAISER_CRAB_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-v3585": {
+        "outcome": "lost",
+        "floor": 17,
+        "act": 0,
+        "last_encounter": "SOUL_FYSH_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "KAISER_CRAB_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill-noheur": {
+        "outcome": "lost",
+        "floor": 7,
+        "act": 0,
+        "last_encounter": "PHANTASMAL_GARDENERS_ELITE",
+        "failed": false
+      }
+    },
+    {
+      "seed": "AACU2JK0U00X",
+      "incumbent": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      },
+      "compact-loop-3585": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-oldv": {
+        "outcome": "lost",
+        "floor": 46,
+        "act": 2,
+        "last_encounter": "MECHA_KNIGHT_ELITE",
+        "failed": false
+      },
+      "c3585-f3585-v3585": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "THE_INSATIABLE_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill-noheur": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      }
+    },
+    {
+      "seed": "96GMLKJ2R3VD",
+      "incumbent": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "THE_INSATIABLE_BOSS",
+        "failed": false
+      },
+      "compact-loop-3585": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "THE_INSATIABLE_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-oldv": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-v3585": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "THE_INSATIABLE_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill-noheur": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      }
+    },
+    {
+      "seed": "WSGDU0WRTN0Z",
+      "incumbent": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      },
+      "compact-loop-3585": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-oldv": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-v3585": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "KAISER_CRAB_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "KAISER_CRAB_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill-noheur": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "KAISER_CRAB_BOSS",
+        "failed": false
+      }
+    },
+    {
+      "seed": "67QZR90DUAFK",
+      "incumbent": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      },
+      "compact-loop-3585": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-oldv": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-v3585": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "THE_INSATIABLE_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "THE_INSATIABLE_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill-noheur": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "TEST_SUBJECT_BOSS",
+        "failed": false
+      }
+    },
+    {
+      "seed": "MF31DQS2WXQW",
+      "incumbent": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      },
+      "compact-loop-3585": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-oldv": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "QUEEN_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-v3585": {
+        "outcome": "lost",
+        "floor": 33,
+        "act": 1,
+        "last_encounter": "KNOWLEDGE_DEMON_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill": {
+        "outcome": "lost",
+        "floor": 44,
+        "act": 2,
+        "last_encounter": "KNIGHTS_ELITE",
+        "failed": false
+      },
+      "c3585-f3585-vdistill-noheur": {
+        "outcome": "lost",
+        "floor": 17,
+        "act": 0,
+        "last_encounter": "SOUL_FYSH_BOSS",
+        "failed": false
+      }
+    },
+    {
+      "seed": "LC7TWRR3T0JD",
+      "incumbent": {
+        "outcome": "lost",
+        "floor": 27,
+        "act": 1,
+        "last_encounter": "MYTES_NORMAL",
+        "failed": false
+      },
+      "compact-loop-3585": {
+        "outcome": "lost",
+        "floor": 28,
+        "act": 1,
+        "last_encounter": "DECIMILLIPEDE_ELITE",
+        "failed": false
+      },
+      "c3585-f3585-oldv": {
+        "outcome": "lost",
+        "floor": 28,
+        "act": 1,
+        "last_encounter": "DECIMILLIPEDE_ELITE",
+        "failed": false
+      },
+      "c3585-f3585-v3585": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "AEONGLASS_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill": {
+        "outcome": "won",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "AEONGLASS_BOSS",
+        "failed": false
+      },
+      "c3585-f3585-vdistill-noheur": {
+        "outcome": "lost",
+        "floor": 48,
+        "act": 2,
+        "last_encounter": "AEONGLASS_BOSS",
+        "failed": false
+      }
+    }
+  ]
+}

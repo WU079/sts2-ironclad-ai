@@ -149,7 +149,50 @@ def future_targets(starts: list[dict], end: dict) -> list[list[tuple[float, floa
     return labels
 
 
-def read_log(i: int, log: str, runs: dict, encoder, *, future: bool = False) -> tuple[list[dict], int]:
+def _enemy_hp_ratio(obs: dict) -> float:
+    """Total live enemy HP divided by total enemy max HP, clamped to [0, 1]."""
+    enemies = obs.get("enemies") or []
+    max_hp = sum(max(1, int(e.get("max_hp") or 0)) for e in enemies)
+    if max_hp <= 0:
+        return 0.0
+    hp = sum(max(0, int(e.get("hp") or 0)) for e in enemies)
+    return max(0.0, min(1.0, hp / max_hp))
+
+
+def dynamics_targets(starts: list[dict], end: dict, horizons: int = 4) -> list[list[tuple[float, float, float, float]]]:
+    """Per-horizon (1..horizons) combat dynamics targets: (player_hp_loss, dead, enemy_hp_ratio, combat_over).
+
+    Negative values mark missing/unobserved targets for masking:
+    - a missing intermediate round masks all targets (dead = -1, enemy_ratio = -1, over = -1);
+    - after a death, enemy_hp_ratio is unknown (-1) while hp_loss, dead=1, over=1 remain valid;
+    - after a win, enemy_hp_ratio=0, dead=0, over=1.
+    """
+    by_round = {s["obs"]["round"]: s["obs"] for s in starts}
+    final_round = max(by_round)
+    final_hp = 0 if end["died"] else end["hp"]
+    labels = []
+    for s in starts:
+        current = s["obs"]["round"]
+        player = s["obs"]["player"]
+        row = []
+        for step in range(1, horizons + 1):
+            target = current + step
+            if target > final_round:
+                hp_loss = share(player["hp"] - final_hp, player["max_hp"])
+                dead = float(end["died"])
+                enemy_ratio = -1.0 if end["died"] else 0.0
+                row.append((hp_loss, dead, enemy_ratio, 1.0))
+            elif target in by_round:
+                t_obs = by_round[target]
+                hp_loss = share(player["hp"] - t_obs["player"]["hp"], player["max_hp"])
+                row.append((hp_loss, 0.0, _enemy_hp_ratio(t_obs), 0.0))
+            else:
+                row.append((0.0, -1.0, -1.0, -1.0))
+        labels.append(row)
+    return labels
+
+
+def read_log(i: int, log: str, runs: dict, encoder, *, future: bool = False, dynamics_steps: int = 0) -> tuple[list[dict], int]:
     """The round starts of the I-th log of a list as samples, each keyed (i, run), and how many of its runs were
     skipped (read below)."""
     samples, skipped = [], 0
@@ -169,22 +212,25 @@ def read_log(i: int, log: str, runs: dict, encoder, *, future: bool = False) -> 
             if end is None or (not end["died"] and fight["after"] is None):
                 continue
             labels = future_targets(fight["starts"], end) if future else None
+            dyn = dynamics_targets(fight["starts"], end, dynamics_steps) if dynamics_steps > 0 else None
             for j, start in enumerate(fight["starts"]):
                 row = sample(run, start, end, fight["after"]) | {"key": (i, run)}
                 if labels is not None:
                     row["future"] = labels[j]
+                if dyn is not None:
+                    row["dynamics"] = dyn[j]
                 samples.append(row)
     return samples, skipped
 
 
-def read(logs: str, records: str, encoder, workers: int = 0, *, future: bool = False) -> tuple[list[dict], int]:
+def read(logs: str, records: str, encoder, workers: int = 0, *, future: bool = False, dynamics_steps: int = 0) -> tuple[list[dict], int]:
     """The round starts of the logs' combats as samples, and how many runs were skipped: those whose combats do not
     match their record's (a log cut short, a combat logged apart). The run's last combat in a lost run counts as a death
     even with no `end` in its record; a win with no run view after it is left out. WORKERS processes read the logs
     (workers.each)."""
     samples, skipped = [], 0
     pairs = ((i, log, runs) for i, (log, runs) in enumerate(runs_by_log(logs, records)))
-    for got, n in each(partial(read_log, future=future), pairs, encoder, workers):
+    for got, n in each(partial(read_log, future=future, dynamics_steps=dynamics_steps), pairs, encoder, workers):
         samples += got
         skipped += n
     return samples, skipped

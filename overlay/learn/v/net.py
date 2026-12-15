@@ -71,9 +71,12 @@ class Body(nn.Module):
     DIM, HIDDEN, BODY = 64, 256, 512
     SUM_SCALE = 1 / 16  # the deck's sum next to its mean, scaled to about a mean's size
 
-    def __init__(self, sizes: dict[str, int]):
+    def __init__(self, sizes: dict[str, int], *, dim: int | None = None, hidden: int | None = None, body: int | None = None):
         super().__init__()
-        d, h = self.DIM, self.HIDDEN
+        d = self.DIM if dim is None else dim
+        h = self.HIDDEN if hidden is None else hidden
+        body_dim = self.BODY if body is None else body
+        self.dim, self.hidden, self.body_dim = d, h, body_dim
         self.cards = nn.Embedding(sizes["cards"], d)
         self.card_up = nn.Embedding(sizes["cards"], d)
         self.card_damage = nn.Embedding(sizes["cards"], d)
@@ -101,7 +104,8 @@ class Body(nn.Module):
         # the deck's mean and scaled sum, the bags, the state, the kept cards' sum, then the event option's key, cards'
         # sum, relics, potions and numbers
         width = 2 * h + len(spec.BAGS) * d + len(spec.STATE) + h + d + h + 3 * d
-        self.body = nn.Sequential(nn.Linear(width, self.BODY), nn.ReLU(), nn.Linear(self.BODY, self.BODY), nn.ReLU())
+        self.enc_width = width
+        self.body = nn.Sequential(nn.Linear(width, body_dim), nn.ReLU(), nn.Linear(body_dim, body_dim), nn.ReLU())
 
     def card_x(self, cards, ups, mods, mod_mask, mod_amounts, numbers):
         """A card's reading before the card encoder: its id's row, its upgrade level, damage, block and growth times
@@ -125,8 +129,8 @@ class Body(nn.Module):
             + self.relic_status(status)
         )
 
-    def encoded(self, *inputs):
-        """The body's output, which the heads read (inputs as spec.INPUTS)."""
+    def encode_features(self, *inputs):
+        """Concatenated pre-body run features (inputs as spec.INPUTS)."""
         x = dict(zip(spec.INPUTS, inputs, strict=True))
         p = spec.PEND
         h = self.phi(self.card_x(*(x[k] for k in ("cards", "ups", "mods", "mod_mask", "mod_amounts", "numbers"))))
@@ -150,18 +154,112 @@ class Body(nn.Module):
         potions = self.bags["potions"](x[p + "potions"]) + x[p + "potions_owned"][..., None] * self.pend_potion_owned
         parts.append((potions * x[p + "potion_mask"][..., None]).sum(1))
         parts.append((self.event_vars(x[p + "vars"]) * (x[p + "var_values"] * x[p + "var_mask"])[..., None]).sum(1))
-        return self.body(torch.cat(parts, 1))
+        return torch.cat(parts, 1)
+
+    def encoded(self, *inputs):
+        """The body's output, which the heads read (inputs as spec.INPUTS)."""
+        return self.body(self.encode_features(*inputs))
+
+
+class CompactLoopBody(Body):
+    """Compact weight-tied recurrent run encoder for V and f with pre-body input injection and gated updates."""
+
+    def __init__(
+        self,
+        sizes: dict[str, int],
+        *,
+        dim: int = 32,
+        hidden: int = 96,
+        body: int = 160,
+        loop_hidden: int = 256,
+        steps: int = 3,
+        dropout: float = 0.15,
+    ):
+        super().__init__(sizes, dim=dim, hidden=hidden, body=body)
+        del self.body
+        self.steps = steps
+        self.loop_hidden = loop_hidden
+        self.dropout = dropout
+        self.body_in = nn.Linear(self.enc_width, self.body_dim)
+        self.norm_h = nn.LayerNorm(self.body_dim, elementwise_affine=False)
+        self.norm_c = nn.LayerNorm(self.body_dim, elementwise_affine=False)
+        self.loop_in = nn.Linear(2 * self.body_dim, loop_hidden)
+        self.loop_out = nn.Linear(loop_hidden, self.body_dim)
+        self.loop_gate = nn.Linear(2 * self.body_dim, self.body_dim)
+        nn.init.zeros_(self.loop_out.weight)
+        nn.init.zeros_(self.loop_out.bias)
+        nn.init.constant_(self.loop_gate.bias, -1.0)
+
+    def step_once(self, h: torch.Tensor, c0: torch.Tensor) -> torch.Tensor:
+        inp = torch.cat([self.norm_h(h), self.norm_c(c0)], dim=1)
+        mid = nn.functional.silu(self.loop_in(inp))
+        if self.dropout > 0.0 and self.training:
+            mid = nn.functional.dropout(mid, p=self.dropout, training=True)
+        delta = self.loop_out(mid)
+        gate = torch.sigmoid(self.loop_gate(inp))
+        return h + gate * delta
+
+    def encoded_steps(self, *inputs, steps: int | None = None) -> list[torch.Tensor]:
+        u = self.encode_features(*inputs)
+        if self.dropout > 0.0 and self.training:
+            u = nn.functional.dropout(u, p=self.dropout * 0.5, training=True)
+        c0 = self.body_in(u)
+        h = nn.functional.silu(c0)
+        k_steps = self.steps if steps is None else steps
+        states = []
+        for _ in range(k_steps):
+            h = self.step_once(h, c0)
+            states.append(h)
+        return states
+
+    def encoded(self, *inputs):
+        return self.encoded_steps(*inputs)[-1]
+
+
+class CompactLoopNet(CompactLoopBody):
+    """Compact looped V: shared gated body with hazards, next-combats aux, and act-2 reach heads."""
+
+    def __init__(
+        self,
+        sizes: dict[str, int],
+        floors: int,
+        *,
+        dim: int = 32,
+        hidden: int = 96,
+        body: int = 160,
+        loop_hidden: int = 256,
+        steps: int = 3,
+        dropout: float = 0.15,
+    ):
+        super().__init__(sizes, dim=dim, hidden=hidden, body=body, loop_hidden=loop_hidden, steps=steps, dropout=dropout)
+        self.head = nn.Linear(self.body_dim, floors)
+        self.aux_head = nn.Linear(self.body_dim, AUX)
+        self.reach_head = nn.Linear(self.body_dim, 1)
+
+    def forward(self, *inputs):
+        return self.head(self.encoded(*inputs))
+
+    def both(self, *inputs):
+        x = self.encoded(*inputs)
+        return self.head(x), self.aux_head(x)
+
+    def heads(self, *inputs):
+        x = self.encoded(*inputs)
+        return self.head(x), self.aux_head(x), self.reach_head(x)[:, 0]
+
+    def heads_steps(self, *inputs, steps: int | None = None):
+        return [(self.head(x), self.aux_head(x), self.reach_head(x)[:, 0]) for x in self.encoded_steps(*inputs, steps=steps)]
 
 
 class Net(Body):
     """V: the body, the hazards' head and the second head."""
 
-    def __init__(self, sizes: dict[str, int], floors: int):
-        super().__init__(sizes)
-        self.head = nn.Linear(self.BODY, floors)
-        self.aux_head = nn.Linear(self.BODY, AUX)
+    def __init__(self, sizes: dict[str, int], floors: int, *, dim: int | None = None, hidden: int | None = None, body: int | None = None):
+        super().__init__(sizes, dim=dim, hidden=hidden, body=body)
+        self.head = nn.Linear(self.body_dim, floors)
+        self.aux_head = nn.Linear(self.body_dim, AUX)
         # Training only, like the second head: whether the run gets past the first act's boss (data.ACT2).
-        self.reach_head = nn.Linear(self.BODY, 1)
+        self.reach_head = nn.Linear(self.body_dim, 1)
 
     def forward(self, *inputs):
         """Per sample and floor, the logit of dying on that floor if alive there (inputs as spec.INPUTS)."""
@@ -210,3 +308,4 @@ def hazard_loss(logits, b: Batch):
 def aux_loss(aux_logits, b: Batch):
     """Per sample, the squared error of the second head over the targets it has."""
     return ((torch.sigmoid(aux_logits) - b.aux) ** 2 * b.aux_mask).sum(1)
+

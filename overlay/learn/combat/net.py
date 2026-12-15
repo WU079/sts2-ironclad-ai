@@ -44,9 +44,12 @@ class Net(nn.Module):
     N_PLAYER, N_EXTRA = 8, 6
     CLOSED = -1e4  # the logit of an ending the state rules out: no weight in float32's softmax
 
-    def __init__(self, sizes: dict[str, int]):
+    def __init__(self, sizes: dict[str, int], *, dim: int | None = None, hidden: int | None = None, body: int | None = None):
         super().__init__()
-        d, h = self.DIM, self.HIDDEN
+        d = self.DIM if dim is None else dim
+        h = self.HIDDEN if hidden is None else hidden
+        body_dim = self.BODY if body is None else body
+        self.dim, self.hidden, self.body_dim = d, h, body_dim
         for table in spec.TABLES:
             if table != "powers":
                 setattr(self, table, nn.Embedding(sizes[table], d))
@@ -84,9 +87,10 @@ class Net(nn.Module):
         self.ally_scalars = nn.Linear(4, d)
         self.ally_phi = mlp(d + h, h)
         width = len(spec.PILES) * h + self.N_PLAYER + h + 2 * h + 4 * d + h + self.N_EXTRA
-        self.body = mlp(width, self.BODY, self.BODY)
-        self.head = nn.Linear(self.BODY, 1 + BUCKETS)
-        self.potion_head = nn.Linear(self.BODY, POTION_GROUPS * sizes["potions"])
+        self.enc_width = width
+        self.body = mlp(width, body_dim, body_dim)
+        self.head = nn.Linear(body_dim, 1 + BUCKETS)
+        self.potion_head = nn.Linear(body_dim, POTION_GROUPS * sizes["potions"])
         self.register_buffer("bottoms", LOSS_MIN + torch.arange(BUCKETS) * WIDTH)
 
     def power_sum(self, ids, amounts, mask, stacks=None, cards=None, card_mask=None, details=None):
@@ -114,7 +118,7 @@ class Net(nn.Module):
         wins = logits[:, 1:]
         return torch.cat([logits[:, :1], torch.where(open_, wins, torch.full_like(wins, self.CLOSED))], 1)
 
-    def encode(
+    def encode_features(
         self, cards, ups, piles, mods, mod_mask, powers, power_amounts, power_mask, player,
         enemies, enemy_scalars, enemy_mask, enemy_powers, enemy_power_amounts, enemy_power_mask,
         intents, intent_values, intent_mask, relics, relic_mask, potions, potion_mask, context, context_mask,
@@ -122,7 +126,7 @@ class Net(nn.Module):
         orbs, orb_mask, allies, ally_scalars, ally_mask, ally_powers, ally_power_amounts, ally_power_mask, extra,
         costs, mod_amounts, relic_values, relic_status, damages, orb_values, numbers, power_details, enemy_power_details,
     ):  # fmt: skip
-        """The body's vector of each sample."""
+        """The concatenated pre-body entity features of each sample."""
         x = (
             self.cards(cards)
             + ups[..., None] * self.card_up(cards)
@@ -194,7 +198,11 @@ class Net(nn.Module):
             )
         )
         parts += [(ally * ally_mask[..., None]).sum(1), extra]
-        return self.body(torch.cat(parts, 1))
+        return torch.cat(parts, 1)
+
+    def encode(self, *inputs):
+        """The body's vector of each sample."""
+        return self.body(self.encode_features(*inputs))
 
 
 class LoopNet(Net):
@@ -239,6 +247,115 @@ class LoopNet(Net):
         is_elite = self.elite[context].any(dim=1, keepdim=True)
         blended = original + self.hard_strength * (refined - original)
         return torch.where(is_boss | is_elite, blended, original)
+
+
+class CompactLoopNet(Net):
+    """Compact weight-tied recurrent combat net with pre-body input injection and gated residual updates.
+
+    Replaces the wide 2-layer body with a compact projection followed by K iterations of a shared gated
+    FFN block that always receives the projected pre-body input c0. Supports arbitrary test-time depth K
+    and per-step deep/dynamics supervision.
+    """
+
+    def __init__(
+        self,
+        sizes: dict[str, int],
+        *,
+        dim: int = 24,
+        hidden: int = 48,
+        body: int = 128,
+        loop_hidden: int = 192,
+        steps: int = 4,
+        dropout: float = 0.15,
+    ):
+        super().__init__(sizes, dim=dim, hidden=hidden, body=body)
+        del self.body
+        self.steps = steps
+        self.loop_hidden = loop_hidden
+        self.dropout = dropout
+        self.body_in = nn.Linear(self.enc_width, self.body_dim)
+        self.norm_h = nn.LayerNorm(self.body_dim, elementwise_affine=False)
+        self.norm_c = nn.LayerNorm(self.body_dim, elementwise_affine=False)
+        self.loop_in = nn.Linear(2 * self.body_dim, loop_hidden)
+        self.loop_out = nn.Linear(loop_hidden, self.body_dim)
+        self.loop_gate = nn.Linear(2 * self.body_dim, self.body_dim)
+        nn.init.zeros_(self.loop_out.weight)
+        nn.init.zeros_(self.loop_out.bias)
+        nn.init.constant_(self.loop_gate.bias, -1.0)
+
+    def step_once(self, h: torch.Tensor, c0: torch.Tensor) -> torch.Tensor:
+        inp = torch.cat([self.norm_h(h), self.norm_c(c0)], dim=1)
+        mid = nn.functional.silu(self.loop_in(inp))
+        if self.dropout > 0.0 and self.training:
+            mid = nn.functional.dropout(mid, p=self.dropout, training=True)
+        delta = self.loop_out(mid)
+        gate = torch.sigmoid(self.loop_gate(inp))
+        return h + gate * delta
+
+    def encode_steps(self, *inputs, steps: int | None = None) -> list[torch.Tensor]:
+        u = self.encode_features(*inputs)
+        if self.dropout > 0.0 and self.training:
+            u = nn.functional.dropout(u, p=self.dropout * 0.5, training=True)
+        c0 = self.body_in(u)
+        h = nn.functional.silu(c0)
+        k_steps = self.steps if steps is None else steps
+        states = []
+        for _ in range(k_steps):
+            h = self.step_once(h, c0)
+            states.append(h)
+        return states
+
+    def encode(self, *inputs):
+        return self.encode_steps(*inputs)[-1]
+
+
+class CompactUntiedNet(Net):
+    """Parameter-matched non-weight-shared depth-D residual baseline with pre-body input injection."""
+
+    def __init__(
+        self,
+        sizes: dict[str, int],
+        *,
+        dim: int = 24,
+        hidden: int = 48,
+        body: int = 128,
+        block_hidden: int = 68,
+        steps: int = 4,
+        dropout: float = 0.15,
+    ):
+        super().__init__(sizes, dim=dim, hidden=hidden, body=body)
+        del self.body
+        self.steps = steps
+        self.block_hidden = block_hidden
+        self.dropout = dropout
+        self.body_in = nn.Linear(self.enc_width, self.body_dim)
+        self.norm_h = nn.LayerNorm(self.body_dim, elementwise_affine=False)
+        self.norm_c = nn.LayerNorm(self.body_dim, elementwise_affine=False)
+        self.blocks_in = nn.ModuleList([nn.Linear(2 * self.body_dim, block_hidden) for _ in range(steps)])
+        self.blocks_out = nn.ModuleList([nn.Linear(block_hidden, self.body_dim) for _ in range(steps)])
+        for out_layer in self.blocks_out:
+            nn.init.zeros_(out_layer.weight)
+            nn.init.zeros_(out_layer.bias)
+
+    def encode_steps(self, *inputs, steps: int | None = None) -> list[torch.Tensor]:
+        u = self.encode_features(*inputs)
+        if self.dropout > 0.0 and self.training:
+            u = nn.functional.dropout(u, p=self.dropout * 0.5, training=True)
+        c0 = self.body_in(u)
+        h = nn.functional.silu(c0)
+        k_steps = self.steps if steps is None else min(steps, self.steps)
+        states = []
+        for i in range(k_steps):
+            inp = torch.cat([self.norm_h(h), self.norm_c(c0)], dim=1)
+            mid = nn.functional.silu(self.blocks_in[i](inp))
+            if self.dropout > 0.0 and self.training:
+                mid = nn.functional.dropout(mid, p=self.dropout, training=True)
+            h = h + self.blocks_out[i](mid)
+            states.append(h)
+        return states
+
+    def encode(self, *inputs):
+        return self.encode_steps(*inputs)[-1]
 
 
 class Outcome(nn.Module):

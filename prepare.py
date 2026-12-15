@@ -13,22 +13,36 @@ COMMIT = "fdbfe56b538d7b9323aa55ea25ab401b61a857d4"
 
 def verify():
     entries = (ROOT / "SHA256SUMS").read_text(encoding="ascii").splitlines()
-    if len(entries) != 5:
-        raise SystemExit("Expected five models in SHA256SUMS")
+    if len(entries) != 8:
+        raise SystemExit(f"Expected eight models in SHA256SUMS, got {len(entries)}")
     for line in entries:
         expected, rel = line.split("  ", 1)
         if hashlib.sha256((ROOT / rel).read_bytes()).hexdigest() != expected:
             raise SystemExit(f"Invalid checksum for {rel}")
         print("OK", rel)
+
+    # Verify original 32-seed paired report
     report = json.loads((ROOT / "results/summary.json").read_text(encoding="utf-8"))
     seeds = (ROOT / "runs/a0-ironclad/loop-paired-115-32/seeds.txt").read_text().splitlines()
     if len(set(seeds)) != 32 or [g["seed"] for g in report["games"]] != seeds:
-        raise SystemExit("Seed list and paired report differ")
+        raise SystemExit("Seed list and paired 32-seed report differ")
     for tag, row in report["summary"].items():
         wins = sum(g[tag]["outcome"] == "won" for g in report["games"])
         if wins != row["wins"] or len(seeds) != row["games"]:
-            raise SystemExit("Invalid paired count")
-        print(tag, wins, "/", row["games"])
+            raise SystemExit("Invalid paired 32-seed count")
+        print("32-seed", tag, wins, "/", row["games"])
+
+    # Verify CompactLoop 128-seed paired report
+    report128 = json.loads((ROOT / "results/compact-loop-128.json").read_text(encoding="utf-8"))
+    seeds128 = (ROOT / "runs/a0-ironclad/compact-loop-3585/seeds.txt").read_text().splitlines()
+    if len(set(seeds128)) != 128 or [g["seed"] for g in report128["games"]] != seeds128:
+        raise SystemExit("Seed list and paired 128-seed report differ")
+    for tag, row in report128["summary"].items():
+        wins = sum(g[tag]["outcome"] == "won" for g in report128["games"])
+        fails = sum(bool(g[tag]["failed"]) for g in report128["games"])
+        if wins != row["wins"] or fails != row["failed"] or len(seeds128) != row["games"]:
+            raise SystemExit(f"Invalid paired 128-seed count for {tag}")
+        print("128-seed", tag, wins, "/", row["games"], f"(failed={fails})")
 
 
 def prepare(source):
