@@ -12,3 +12,6 @@ c4ef8f5325568624137e6efdda30ea167474977f770b0ed953de65680eeb83bb  runs/a0-ironcl
 29339400cb162e2f66ce2261cef0a1374b1eb4c03b81c5fe889462bdaea22bce  runs/a0-ironclad/sz-distill-compact-loop/c-sz-ultra-loop.json.gz
 c454f5317f0994fc2132e86bf10004b1637a75dd21cd2dcd2861251d5cf33a66  runs/a0-ironclad/sz-distill-compact-loop/f-sz-ultra-loop.json.gz
 d0b5940dc7ff1182b83d9eb2548fabf5aeade278c82cf3e6cb2c1b53c1b8a0a3  runs/a0-ironclad/sz-distill-compact-loop/v-sz-ultra-loop.json.gz
+973fa3bcc39d617b24daa7136b7496c044d0e177d0a7f5309af18401a2268710  alphadefect-compact-loop/weights/compact_ad_d192_dagger_fp16.pt
+443c342f37301b23074b2a63ce674bd4397d5fc5231b55d12ac49c122b1e41d6  alphadefect-compact-loop/weights/compact_ad_d192_s3_fb_fp16.pt
+5facdfe56382f1ad5dea504dc1f572de7012a41596c7f40fbc6d218931a34d28  alphadefect-compact-loop/weights/compact_ad_d192_ppo_pilot_fp16_ema_final.pt

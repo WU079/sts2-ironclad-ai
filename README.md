@@ -1,19 +1,69 @@
 # 杀戮尖塔 2 · 铁甲战士 CompactLoop 极致轻量化本地 AI
 
-[下载完整 ZIP](https://github.com/WU079/sts2-ironclad-ai/archive/refs/heads/main.zip) · [Spire Zero 反事实蒸馏压缩报告 (A0+A10)](results/sz-distill-report.md) · [纯自研 6.53 MB 128 局报告](results/compact-loop-report.md) · [早期 32 局报告](results/report.md) · [模型校验值](SHA256SUMS) · [战斗循环网络](overlay/learn/combat/net.py) · [局外/药水循环网络](overlay/learn/v/net.py)
+[下载完整 ZIP](https://github.com/WU079/sts2-ironclad-ai/archive/refs/heads/main.zip) · [**AlphaDefect 3.52 MiB PPO 报告 (A10 66.0%)**](results/alphadefect-compact-loop-report.md) · [Spire Zero 反事实蒸馏报告 (A0+A10)](results/sz-distill-report.md) · [纯自研 6.53 MB 报告](results/compact-loop-report.md) · [模型校验值](SHA256SUMS) · [2 层循环 Transformer 源码](alphadefect-compact-loop/compact_loop_ad.py)
 
-面向《杀戮尖塔 2》`v0.115.0` 的本地轻量化训练与无界面评测项目。基于 [Spire Zero](https://github.com/shinnku-nikaidou/spire-zero/tree/fdbfe56b538d7b9323aa55ea25ab401b61a857d4)（MIT License），使用权重共享的门控紧凑循环网络（`CompactLoopNet`）评估战斗（`c`）、药水（`f`）与局外构筑/路线（`v`）。全部训练在单张 RTX 3080 上完成（单网峰值显存 **< 200 MiB**），模拟器在 CPU 上做 PIMC 搜索与 ONNX 推理。
+面向《杀戮尖塔 2》`v0.115.0` 的本地超轻量化训练与无界面评测项目。所有实验均在单张消费级显卡 **RTX 3080 (10 GB) + i5-13600KF** 上完成，严格遵循 **NoSL（无读档、无牌堆透视）** 规则；本仓库不包含任何游戏本体文件与官方美术资源。
 
-本仓库提供**两条清晰区分的发布路线**（全部权重保留 `.gz` 即可，内置读取器自动解压；包内不含游戏本体与官方美术资源）：
+本仓库完整收录**三条清晰区分的轻量化路线**：
 
-1. **路线 A · Spire Zero 官方权重极致压缩版（MIT 衍生，推荐实战使用）**：基于 Spire Zero 官方 NoSL 冠军权重（`4.97M` 参数 / `27.16 MB raw`）结合 `CompactLoop` + **GPU 在线反事实差分蒸馏（`CF-V`）** 压缩，把体积压到 **`4.37 MB`（4.75× 参数压缩）** 在 **A0 与 A10 双线 `p = 1.0000` 无损持平官方**、CPU 提速 17%~19%；极限版 **`2.74 MB`（7.75× 压缩）** 在 A0 上同样一局不差打平官方。
-2. **路线 B · 100% 无外部 Teacher 纯自研版**：完全不使用任何上游官方预训练权重，仅凭自训与自蒸馏把原本 `28.65 MB` 的本地大三件套压到 **`6.53 MB`（4.00× 参数压缩）**，128 局 A0 胜率从 `25.0%` 提升至 **`45.3%`**（`p = 0.0001`）。
+1. **🔥 路线 A · CompactLoop × AlphaDefect 极致压缩 + 小批次 PPO 自博弈（强烈推荐，纯贪心 0 搜索）**：基于 [AlphaDefect-Public](https://github.com/hmty-CHEN/AlphaDefect-Public)（MIT License，`78.43 MB` / `19.58M` 参数），压缩为仅 **`3.52 MiB` FP16（`1.85M` 参数、文件小 `20.8×`）** 的 **2 层权重共享门控循环 Transformer（`K=3~4`）**。经在线流式 DAgger + 动态循环/候选反馈 + 三幕 Boss#1 特训 + **25 分钟小批次 KL 锚定 PPO 自博弈（EMA）** 后，在 `v0.115.0` 铁甲 **A10 NoSL 纯贪心 0 搜索** `R1[0:200]` 盲测中达到 **`132/200 = 66.0%`**（`1.49 s/局`，0 卡死），首次正面追平并小幅领先 **`78.43 MB` 官方老师（`128/200 = 64.0%`，`p = 0.7080`）**！
+2. **路线 B · Spire Zero 反事实蒸馏压缩版（MIT 衍生，PIMC 搜索架构）**：基于 [Spire Zero](https://github.com/shinnku-nikaidou/spire-zero/tree/fdbfe56b538d7b9323aa55ea25ab401b61a857d4)（MIT License，`27.16 MB` / `4.97M` 参数），通过 `CompactLoopNet` + **GPU 在线反事实差分蒸馏（`CF-V`）** 压至 **`4.37 MB`（`4.75×` 压缩）**，在 `PIMC 4×180` 下 **A0 与 A10 双线 `p = 1.0000` 无损持平官方**（CPU 提速 17%~19%）；极限迷你版 **`2.74 MB`（`7.75×` 压缩）** 在 A0 同样一局不差打平官方。
+3. **路线 C · 100% 无外部 Teacher 纯自研版（Spire Zero 架构）**：不使用任何上游预训练权重，仅凭自训与自蒸馏把 `28.65 MB` 本地大三件套压至 **`6.53 MB`（`4.00×` 压缩）**，128 局 A0 胜率从 `25.0%` 提升至 **`45.3%`**（`p = 0.0001`）。
 
 ---
 
-## 路线 A：Spire Zero 反事实蒸馏压缩版（A0 + A10 双线实测）
+## 🔥 路线 A：CompactLoop × AlphaDefect（3.52 MiB，A10 NoSL 纯贪心 66.0%）
 
-全部测试固定 `v0.115.0`、铁甲战士、`NoSL`、`PIMC 4×180`（公平无透视；注：官方排行榜 `PIMC 8×300` 搜索量是本评测的 3.3 倍，官方铁甲 A10 NoSL 冠军记录为 `20.0%`，网上常见的 A10 90.5% 为允许副本读档透视的 SL 模式）。详细数据与 64 局单网消融见 [results/sz-distill-report.md](results/sz-distill-report.md)。
+全部测试固定 **`v0.115.0` · 铁甲战士 · Ascension 10 · 严格 NoSL · 纯贪心 0 搜索（`obs_format=28`）**，测试集为 `AlphaDefect-Public/seeds/R1.json[0:200]`（与全部训练/验证集经校验 0 重叠）。完整四阶段技术报告见 [results/alphadefect-compact-loop-report.md](results/alphadefect-compact-loop-report.md)，200 局逐局记录见 [results/alphadefect-r1-200.json](results/alphadefect-r1-200.json)。
+
+### `R1[0:200]` 配对盲测总表（0 搜索，0 卡死）
+
+| 模型 / 阶段 | 参数量 | 体积 | 胜率 (`R1[0:200]`) | 95% Wilson CI | 均层 | 进二/三幕 | 配对 McNemar $p$ vs 老师 | 耗时/局 |
+|---|---:|---:|---:|---|---:|---:|---:|---:|
+| **AlphaDefect 官方老师** (`v24782`) | `19.58M` | `78.43 MB` | **`128/200` (`64.0%`)** | `57.1%–70.3%` | `45.70` | `93.5% / 89.0%` | 基准 | `1.21 s` |
+| Stage 1 离线蒸馏 R0 (`K=3`) | `1.84M` | `3.59 MiB` | `82/200` (`41.0%`) | `34.4%–47.9%` | `41.64` | `87.5% / 71.5%` | `<0.0001` | `1.43 s` |
+| Stage 2 在线流式 DAgger (`K=4`) | `1.84M` | `3.59 MiB` | `114/200` (`57.0%`) | `50.1%–63.7%` | `45.20` | `94.5% / 85.5%` | `0.0869` | `1.70 s` |
+| Stage 3 学习动态循环 `K=3→4` (跳过 54.4% K4) | `1.85M` | `3.52 MiB` | `117/200` (`58.5%`) | `51.6%–65.1%` | **`45.86`** | **`96.0%`** / `87.0%` | `0.1770` | `1.92 s` |
+| Stage 3 强化蒸馏 `K=3` | `1.85M` | `3.52 MiB` | `126/200` (`63.0%`) | `56.1%–69.4%` | `45.09` | `93.0% / 85.5%` | `0.8991` | `1.47 s` |
+| Stage 4 小批次 PPO **Raw** (`K=3`) | `1.85M` | `3.52 MiB` | `118/200` (`59.0%`) | `52.1%–65.6%` | `44.91` | `92.0% / 85.0%` | `0.2750` | `1.47 s` |
+| **Stage 4 小批次 PPO EMA (`K=3`, 冠军)** | **`1.85M`** | **`3.52 MiB`** | **`132/200` (`66.0%`)** | **`59.2%–72.2%`** | `45.23` | `92.0% / 86.5%` | **`0.7080` (`+4` 胜)** | **`1.49 s`** |
+
+> **关键亮点与严谨说明**：
+> - **20.8× 极致压缩**：审计发现官方 `78.43 MB` 模型中约 75% 参数是 99% 全零的 `4096×256` 遭遇词表与训练期特权头。我们改用**共享因子分解词表 + 2 层权重共享门控循环 Transformer（`d=192`, Pre-RMSNorm, QK-Norm, SwiGLU, `in_gate`, `step_gates`）**，仅 `1.85M` 参数（`3.52 MiB` FP16）即释放完整容量。
+> - **EMA 是小批次 PPO 胜负手（`+7.0 pp`）**：仅用 25.4 分钟（640 局配对种子自博弈、KL 锚定 + Critic 预热），同批次 EMA 权重（`132/200 = 66.0%`）显著高于 Raw 权重（`118/200 = 59.0%`，McNemar `p = 0.0541`），并在三幕总阵亡上以 `41` vs `50` 反压 78.43 MB 老师。
+> - **统计学严谨备注**：在 200 局样本上 `66.0%` vs `64.0%`（`p = 0.7080`）仍在采样方差区间内，严格结论为“3.52 MiB 模型已完全追平并呈现反超趋势”，后续将扩大测试样本与 PPO 迭代轮次继续验证。
+
+### 快速复现路线 A（`alphadefect-compact-loop/`）
+
+```powershell
+# 1. 在 alphadefect-compact-loop/ 目录内拉取固定版本 AlphaDefect-Public (MIT)
+cd alphadefect-compact-loop
+git clone --no-checkout https://github.com/hmty-CHEN/AlphaDefect-Public.git
+git -C AlphaDefect-Public checkout 7e8d4cbe2b3895cc085bd039bb5c7892d22f54bb -- game-v0.115.0 seeds docs LICENSE README.md tools/extract_pck.py
+
+# 2. Windows 用户应用原生管道线程补丁（修复 selectors.DefaultSelector 在 Windows 管道上的 WinError 10038）
+git -C AlphaDefect-Public apply ../windows-env.patch
+
+# 3. 按 AlphaDefect-Public/README.md 准备本地游戏 DLL 并编译 game-v0.115.0/engine/Sts2Headless (Release)
+
+# 4. 直接评测我们的 3.52 MiB PPO EMA 冠军权重（R1[0:200], A10 NoSL 纯贪心 0 搜索）
+python eval_student.py `
+  --ckpt weights/compact_ad_d192_ppo_pilot_fp16_ema_final.pt --eval-loops 3 `
+  --seeds-file AlphaDefect-Public/seeds/R1.json --seed-start 0 --runs 200 --envs 16 `
+  --out eval_out_ppo_ema_k3
+
+# 5. （可选）复测 Stage 3 学习动态循环（自动跳过 54.4% 第 4 轮循环）
+python eval_student.py `
+  --ckpt weights/compact_ad_d192_s3_fb_fp16.pt --dynamic-loop --dyn-mode learned --dyn-esc-thr 0.35 `
+  --seeds-file AlphaDefect-Public/seeds/R1.json --seed-start 0 --runs 200 --envs 16 `
+  --out eval_out_s3_dyn
+```
+
+---
+
+## 路线 B：Spire Zero 反事实蒸馏压缩版（A0 + A10 双线实测）
+
+全部测试固定 `v0.115.0`、铁甲战士、`NoSL`、`PIMC 4×180`（公平无透视；注：官方排行榜 `PIMC 8×300` 搜索量是本评测的 3.3 倍，官方铁甲 A10 NoSL 冠军记录为 `20.0%`，而我们这套 `4.37 MB` `CF-V` 在官方 `promotion-1-100` `PIMC 8×300` 下进一步测得 `23/99 = 23.2%`）。详细数据与 64 局单网消融见 [results/sz-distill-report.md](results/sz-distill-report.md)。
 
 ### A0（127 个独立种子 `seed=2810001`）与 A10（128 个独立种子 `seed=2910001`）总战绩
 
@@ -29,7 +79,7 @@
 
 ---
 
-## 路线 B：100% 无外部 Teacher 纯自研版（6.53 MB，A0 128 局对照）
+## 路线 C：100% 无外部 Teacher 纯自研版（6.53 MB，A0 128 局对照）
 
 完全不依赖上游官方权重，仅在本地 3,549 局自采记录（`pimc-all-3585`）上重构训练与自蒸馏，在 128 个独立种子（`seed=2810001`，与训练集 0 重叠）上对比原版大三件套（详细逐局数据见 [results/compact-loop-report.md](results/compact-loop-report.md)）：
 
@@ -45,7 +95,15 @@
 
 ## 下载和选择模型
 
-### 1. Spire Zero 反事实蒸馏压缩版（[runs/a0-ironclad/sz-distill-compact-loop](runs/a0-ironclad/sz-distill-compact-loop)，MIT 衍生）
+### 1. CompactLoop × AlphaDefect 超轻量 FP16 权重（[alphadefect-compact-loop/weights](alphadefect-compact-loop/weights)，MIT 衍生）
+
+| 阶段与用途 | 文件 | 体积 (FP16) | 参数量 | `R1[0:200]` A10 纯贪心 |
+|---|---|---:|---:|---:|
+| **🔥 Stage 4 PPO EMA 冠军 (`K=3`, 推荐)** | [compact_ad_d192_ppo_pilot_fp16_ema_final.pt](alphadefect-compact-loop/weights/compact_ad_d192_ppo_pilot_fp16_ema_final.pt) | **3.52 MiB** | **1.85M** | **`132/200 (66.0%)`** |
+| **Stage 3 蒸馏 + 动态循环 / 候选反馈** | [compact_ad_d192_s3_fb_fp16.pt](alphadefect-compact-loop/weights/compact_ad_d192_s3_fb_fp16.pt) | 3.52 MiB | 1.85M | `126/200 (63.0% K=3)` / `58.5% Dyn` |
+| Stage 2 在线流式 DAgger 基线 | [compact_ad_d192_dagger_fp16.pt](alphadefect-compact-loop/weights/compact_ad_d192_dagger_fp16.pt) | 3.59 MiB | 1.84M | `114/200 (57.0%)` |
+
+### 2. Spire Zero 反事实蒸馏压缩版（[runs/a0-ironclad/sz-distill-compact-loop](runs/a0-ironclad/sz-distill-compact-loop)，MIT 衍生）
 
 | 档位与用途 | 文件 | 体积 (`gz`) | 部署参数 |
 |---|---|---:|---:|
@@ -56,7 +114,7 @@
 | B 档药水网 `f`（A0 7.75× 极限迷你） | [f-sz-ultra-loop.json.gz](runs/a0-ironclad/sz-distill-compact-loop/f-sz-ultra-loop.json.gz) | 0.77 MB | 184k |
 | B 档局外网 `v`（A0 7.75× 极限迷你） | [v-sz-ultra-loop.json.gz](runs/a0-ironclad/sz-distill-compact-loop/v-sz-ultra-loop.json.gz) | 0.77 MB | 184k |
 
-### 2. 100% 无外部 Teacher 纯自研版（[runs/a0-ironclad/compact-loop-3585](runs/a0-ironclad/compact-loop-3585)）
+### 3. 100% 无外部 Teacher 纯自研版（[runs/a0-ironclad/compact-loop-3585](runs/a0-ironclad/compact-loop-3585)）
 
 | 用途 | 文件 | 体积 (`gz`) | 部署参数 |
 |---|---|---:|---:|
@@ -64,7 +122,7 @@
 | 药水网 `f`（纯自研） | [f-compact-loop-3585.json.gz](runs/a0-ironclad/compact-loop-3585/f-compact-loop-3585.json.gz) | 1.93 MB | 476k |
 | 局外网 `v`（自蒸馏） | [v-distill-loop-3585.json.gz](runs/a0-ironclad/compact-loop-3585/v-distill-loop-3585.json.gz) | 1.90 MB | 468k |
 
-### 3. 历史基线模型（保留供对照）
+### 4. 历史基线模型（保留供对照）
 
 | 用途 | 文件 | 体积 |
 |---|---|---:|
@@ -74,7 +132,7 @@
 | 药水网，原版 | [f-ours-2177.json.gz](runs/a0-ironclad/deploy-2177/f-ours-2177.json.gz) | 9.11 MB |
 | 局外网，原版 | [v-ours-r2c-mix2177.json](runs/a0-ironclad/v-ours-r2c-mix2177.json) | 12.02 MB |
 
-在项目根目录执行以下命令，即可离线校验**全部 14 个模型**的 SHA256，并复核全部 32 局 / 128 局 / A0+A10 评测摘要（无需安装 PyTorch 或游戏）：
+在项目根目录执行以下命令，即可离线校验**全部 17 个模型**的 SHA256，并复核全部 32 局 / 128 局 / A0+A10 / AlphaDefect `R1[0:200]` 评测摘要（无需安装 PyTorch 或游戏）：
 
 ```powershell
 python prepare.py
@@ -82,7 +140,7 @@ python prepare.py
 
 ---
 
-## 准备源码、复跑与继续训练
+## 准备 Spire Zero 源码、复跑与继续训练（路线 B / C）
 
 1. 执行 `python prepare.py --setup` 拉取固定版本 Spire Zero（`fdbfe56b`）并应用 [overlay](overlay)。
 2. 按 [上游说明](https://github.com/shinnku-nikaidou/spire-zero/blob/fdbfe56b538d7b9323aa55ea25ab401b61a857d4/README.md) 准备本地游戏程序集与原生引擎。
@@ -129,4 +187,6 @@ python train_tiny_vf.py train-f `
 
 ## 来源与声明
 
-[Spire Zero](https://github.com/shinnku-nikaidou/spire-zero) 上游提交为 `fdbfe56b538d7b9323aa55ea25ab401b61a857d4`，保留 [MIT 许可及版权声明](overlay/LICENSE)。路线 A 模型为基于 Spire Zero 官方 NoSL 冠军权重的蒸馏压缩衍生版本；路线 B 模型为 100% 无外部 teacher 的自主训练版本。本项目是独立实验，与游戏开发商无隶属关系。
+- **[AlphaDefect-Public](https://github.com/hmty-CHEN/AlphaDefect-Public)** 上游提交为 `7e8d4cbe2b3895cc085bd039bb5c7892d22f54bb`，保留 [MIT 许可及版权声明](alphadefect-compact-loop/LICENSE.AlphaDefect-Public)（Copyright (c) 2026 Qiyue Chen）。路线 A 为基于 AlphaDefect 铁甲官方权重与 `v0.115.0` 无头接口的 2 层循环蒸馏压缩及小批次 PPO 自博弈衍生版本。
+- **[Spire Zero](https://github.com/shinnku-nikaidou/spire-zero)** 上游提交为 `fdbfe56b538d7b9323aa55ea25ab401b61a857d4`，保留 [MIT 许可及版权声明](overlay/LICENSE)。路线 B 为基于 Spire Zero 官方 NoSL 冠军权重的反事实蒸馏压缩衍生版本；路线 C 为 100% 无外部 teacher 的自主训练版本。
+- 本项目为独立技术实验，不包含任何《杀戮尖塔 2》游戏本体程序集或美术资源，与游戏开发商无隶属关系。

@@ -13,8 +13,8 @@ COMMIT = "fdbfe56b538d7b9323aa55ea25ab401b61a857d4"
 
 def verify():
     entries = (ROOT / "SHA256SUMS").read_text(encoding="ascii").splitlines()
-    if len(entries) != 14:
-        raise SystemExit(f"Expected 14 models in SHA256SUMS, got {len(entries)}")
+    if len(entries) != 17:
+        raise SystemExit(f"Expected 17 models in SHA256SUMS, got {len(entries)}")
     for line in entries:
         expected, rel = line.split("  ", 1)
         if hashlib.sha256((ROOT / rel).read_bytes()).hexdigest() != expected:
@@ -60,6 +60,18 @@ def verify():
             if wins != row["wins"] or fails != row["failed"] or expected_n != row["games"]:
                 raise SystemExit(f"Invalid count for {key}/{tag}")
             print(key, tag, wins, "/", row["games"], f"(failed={fails})")
+
+    # Verify AlphaDefect CompactLoop R1[0:200] A10 NoSL paired benchmark
+    ad_bench = json.loads((ROOT / "results/alphadefect-r1-200.json").read_text(encoding="utf-8"))
+    ad_seeds = (ROOT / "alphadefect-compact-loop/seeds-r1-200.txt").read_text(encoding="ascii").splitlines()
+    if len(set(ad_seeds)) != 200 or [g["seed"] for g in ad_bench["games"]] != ad_seeds:
+        raise SystemExit("Seed list mismatch for alphadefect-r1-200")
+    for tag, row in ad_bench["summary"].items():
+        wins = sum(bool(g[tag]["win"]) for g in ad_bench["games"])
+        stuck = sum(bool(g[tag]["stuck"]) for g in ad_bench["games"])
+        if wins != row["wins"] or stuck != row["stuck"] or 200 != row["games"]:
+            raise SystemExit(f"Invalid count for alphadefect-r1-200/{tag}")
+        print("ad-r1-200", tag, wins, "/", row["games"], f"(stuck={stuck})")
 
 
 def prepare(source):

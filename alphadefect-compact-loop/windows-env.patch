@@ -1,0 +1,118 @@
+diff --git a/game-v0.115.0/python/sts2env/env.py b/game-v0.115.0/python/sts2env/env.py
+index f3e3cd6..a335d61 100644
+--- a/game-v0.115.0/python/sts2env/env.py
++++ b/game-v0.115.0/python/sts2env/env.py
+@@ -3,9 +3,12 @@ from __future__ import annotations
+ 
+ import json
+ import os
++import queue
+ import selectors
++import shutil
+ import struct
+ import subprocess
++import threading
+ from pathlib import Path
+ from typing import Any, Sequence
+ 
+@@ -13,7 +16,8 @@ from .protocol import Obs, parse
+ 
+ REPO = Path(__file__).resolve().parents[2]
+ DEFAULT_DLL = REPO / "engine" / "Sts2Headless" / "bin" / "Release" / "net9.0" / "Sts2Headless.dll"
+-DOTNET = Path.home() / ".dotnet" / "dotnet"
++_dotnet_env = os.environ.get("STS2_DOTNET") or shutil.which("dotnet")
++DOTNET = Path(_dotnet_env) if _dotnet_env else (Path.home() / ".dotnet" / "dotnet")
+ # Rust 引擎（rust-engine/，`sts2-serve frames` 与 C# 的 serve 同协议）；租用机上放 musl 静态版，用 STS2_RUST_BIN 指定
+ RUST_BIN = Path(os.environ.get("STS2_RUST_BIN", REPO / "rust-engine" / "target" / "release" / "sts2-serve"))
+ ENGINES = ("csharp", "rust")
+@@ -164,6 +168,8 @@ class VecEnv:
+         self.envs = [Sts2Env(*self._args) for _ in range(n)]
+         self._pending: set[int] = set()
+         self._sel: selectors.BaseSelector | None = None
++        self._q: queue.Queue | None = None
++        self._win_gen: list[int] = [0] * n
+         self._failed: dict[int, EngineError] = {}      # 请求发不出去（进程已退出）的，下一次 recv_ready 当作引擎报错返回
+ 
+     def __len__(self) -> int:
+@@ -202,7 +208,7 @@ class VecEnv:
+         except OSError as e:
+             # 引擎进程在两次请求之间退出了（被外面结束等）：写管道报 BrokenPipeError。原来异常一路抛出、整轮评测作废；
+             # 现在换一个新进程，这一局在下一次 recv_ready 里按引擎报错返回（调用方结束这一局、照常开下一局）
+-            if self._sel is not None:
++            if self._sel is not None or self._q is not None:
+                 self._respawn(i)
+             else:
+                 self.envs[i] = Sts2Env(*self._args)
+@@ -212,6 +218,24 @@ class VecEnv:
+     def send_step(self, i: int, action: int) -> None:
+         self.send(i, {"op": "step", "action": int(action)})
+ 
++    def _start_win_reader(self, i: int) -> None:
++        proc = self.envs[i]._proc
++        gen = self._win_gen[i]
++        q = self._q
++        def _run():
++            while self._win_gen[i] == gen:
++                try:
++                    obs = parse(proc.recv())
++                    q.put((i, gen, obs))
++                except EngineError as e:
++                    q.put((i, gen, e))
++                    if proc.p.poll() is not None:
++                        break
++                except Exception as e:
++                    q.put((i, gen, EngineError(str(e))))
++                    break
++        threading.Thread(target=_run, daemon=True).start()
++
+     def recv_ready(self, timeout: float | None = None) -> list[tuple[int, Obs | EngineError]]:
+         """等到至少一个进程有结果，返回所有已就绪的 (进程下标, 观测)。
+         引擎报错时观测换成 EngineError（调用方结束这一局、重新开局即可）；进程已退出的先换一个新进程。"""
+@@ -224,6 +248,30 @@ class VecEnv:
+                 self._pending.discard(i)
+             if out:
+                 return out
++        if os.name == "nt":
++            if self._q is None:
++                self._q = queue.Queue()
++                for i in range(len(self.envs)):
++                    self._start_win_reader(i)
++            out = []
++            try:
++                first = self._q.get(timeout=timeout)
++            except queue.Empty:
++                return []
++            items = [first]
++            while True:
++                try:
++                    items.append(self._q.get_nowait())
++                except queue.Empty:
++                    break
++            for i, gen, res in items:
++                if gen != self._win_gen[i] or i not in self._pending:
++                    continue
++                self._pending.discard(i)
++                if isinstance(res, EngineError) and self.envs[i]._proc.p.poll() is not None:
++                    self._respawn(i)
++                out.append((i, res))
++            return out
+         if self._sel is None:
+             self._sel = selectors.DefaultSelector()
+             for i, e in enumerate(self.envs):
+@@ -242,6 +290,16 @@ class VecEnv:
+         return out
+ 
+     def _respawn(self, i: int) -> None:
++        if os.name == "nt":
++            self._win_gen[i] += 1
++            try:
++                self.envs[i].close()
++            except Exception:
++                pass
++            self.envs[i] = Sts2Env(*self._args)
++            if self._q is not None:
++                self._start_win_reader(i)
++            return
+         self._sel.unregister(self.envs[i]._proc.p.stdout)
+         self.envs[i] = Sts2Env(*self._args)
+         self._sel.register(self.envs[i]._proc.p.stdout, selectors.EVENT_READ, i)

@@ -1,3 +1,4 @@
 * text=auto eol=lf
 *.gz binary
+*.pt binary
 /runs/**/v-ours-r2c-mix2177.json binary
